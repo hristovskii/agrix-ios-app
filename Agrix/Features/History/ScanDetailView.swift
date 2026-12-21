@@ -6,6 +6,7 @@ struct ScanDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
+    @Environment(AppContainer.self) private var container
     @Query private var matches: [ScanRecord]
     @State private var confirmDelete = false
 
@@ -51,6 +52,7 @@ struct ScanDetailView: View {
         }
         .confirmationDialog("Delete this scan?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
+                container.notifications.cancelFollowUp(for: scan.id)
                 modelContext.delete(scan)
                 modelContext.saveNow()
                 dismiss()

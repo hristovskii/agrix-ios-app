@@ -2,7 +2,7 @@
 
 A native SwiftUI app that identifies plants and crop diseases from a photo, gives treatment and prevention guidance, shows your scans on a map, and reminds you to follow up. It ports the Agrix Flutter app (FINKI Mobile Applications final project).
 
-> Status: Phase 5 (map). See `docs/PLAN.md` for progress.
+> Status: Phase 6 (notifications and deep links). See `docs/PLAN.md` for progress.
 
 ## Requirements
 
@@ -46,7 +46,7 @@ The toggle in Settings takes effect immediately. Notifications, maps, location a
 Before you start, in the Simulator menu:
 
 - **Features › Face ID › Enrolled**
-- **Features › Location › Custom Location…**, for example 41.9981, 21.4254 (Skopje)
+- **Features › Location › Custom Location…**, for example 41.9981, 21.4254 (Skopje). Set it again if scans save without a location: the simulator sometimes drops it after a relaunch.
 
 Steps:
 
@@ -63,7 +63,7 @@ Steps:
    - Send the app to the background (⇧⌘H), then reopen it.
    - Choose **Features › Face ID › Matching Face** to unlock (REQ-3).
    - Try **Send test notification** and **Simulate disease alert nearby**.
-9. Deep link from the terminal: `xcrun simctl openurl booted agrix://scan/<uuid>`.
+9. Deep link from the terminal: `xcrun simctl openurl booted agrix://scan/<uuid>`, then confirm "Open in Agrix". The scan id can be read from the app's SwiftData store (`hex(ZID)` in `ZSCANRECORD`).
 
 `REQUIREMENTS_MAP.md` lists the file and line for every requirement (in Macedonian).
 

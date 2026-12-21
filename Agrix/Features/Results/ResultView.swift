@@ -92,6 +92,9 @@ struct ResultView: View {
         do {
             try modelContext.save()
             savedRecord = record
+            if record.kind == .disease {
+                await container.scheduleFollowUpIfAllowed(for: record)
+            }
         } catch {
             modelContext.delete(record)
             errorMessage = error.localizedDescription

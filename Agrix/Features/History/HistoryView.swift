@@ -53,6 +53,7 @@ struct HistoryView: View {
 
 // [REQ-8] SwiftData: @Query with a #Predicate built from the chosen filter
 private struct HistoryList: View {
+    @Environment(AppContainer.self) private var container
     @Environment(\.modelContext) private var modelContext
     @Query private var scans: [ScanRecord]
     private let isFiltered: Bool
@@ -89,6 +90,7 @@ private struct HistoryList: View {
                             }
                             .swipeActions {
                                 Button("Delete", systemImage: "trash", role: .destructive) {
+                                    container.notifications.cancelFollowUp(for: scan.id)
                                     modelContext.delete(scan)
                                     modelContext.saveNow()
                                 }

@@ -28,18 +28,28 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         manager.requestWhenInUseAuthorization()
     }
 
-    /// The current position, or nil when permission is denied or the fix fails.
+    /// The current position, or nil when permission is denied or no fix arrives in time.
     /// Asks for permission first if the user has not decided yet.
-    func currentLocation() async -> CLLocation? {
+    func currentLocation(timeout: Duration = .seconds(5)) async -> CLLocation? {
+        // A fix from the last two minutes is good enough for weather and scan pins, and instant.
+        if let lastLocation, lastLocation.timestamp.timeIntervalSinceNow > -120 {
+            return lastLocation
+        }
         switch authorizationStatus {
         case .denied, .restricted:
             return nil
         case .notDetermined:
+            // No timeout here: the user is looking at the permission prompt.
             manager.requestWhenInUseAuthorization()
         default:
             manager.requestLocation()
+            // Core Location only gives up after about 10 s; never make a save wait that long.
+            Task {
+                try? await Task.sleep(for: timeout)
+                finish(with: nil)
+            }
         }
-        // Resumed by the delegate callbacks below.
+        // Resumed by the delegate callbacks below, or by the timeout.
         return await withCheckedContinuation { waiting.append($0) }
     }
 

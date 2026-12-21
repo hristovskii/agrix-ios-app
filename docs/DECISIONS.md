@@ -23,3 +23,6 @@
 | 19 | 2026-12-21 | Home never triggers the location prompt: it shows Skopje weather with a "Use my location" button until permission is granted; the first prompt otherwise comes from saving a scan. | Ask for permission when its benefit is visible, not at launch. |
 | 20 | 2026-12-21 | Segmented filters sit inside the List (Library) or use an inline title (History). | A `safeAreaInset` bar hid the large navigation title on iOS 26. |
 | 21 | 2026-12-21 | Nearby stores = two MKLocalSearch queries ("agricultural supply", "garden center") merged; re-searched when the map moves ~1 km. | Apple Maps has no agro-store category; two queries returned 26 relevant shops in Skopje. |
+| 22 | 2026-12-21 | Notification permission is requested after the first disease scan is saved; afterwards the in-app "Notifications" switch decides. | The follow-up is the first moment a notification clearly helps the user. |
+| 23 | 2026-12-21 | Notification delegate methods are `nonisolated` and hop to the main actor with plain values (scan id, route). | The system may call them off the main thread; `UNNotificationResponse` is not Sendable. |
+| 24 | 2026-12-21 | Location requests time out after 5 s and reuse a fix under 2 minutes old. | Core Location's own timeout is ~10 s, which blocked Save. |

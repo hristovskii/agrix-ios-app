@@ -32,6 +32,22 @@ final class AppRouter {
         selectedTab = .map
     }
 
+    // [REQ-2] Deep links: one entry point for notification taps and agrix://scan/<id> URLs
+    /// Shows a saved scan on top of Home › History, whatever tab was open.
+    func open(scanID: UUID) {
+        homePath = [.history, .scan(scanID)]
+        selectedTab = .home
+    }
+
+    /// Handles `agrix://scan/<uuid>`; returns false for anything else.
+    @discardableResult
+    func open(url: URL) -> Bool {
+        guard url.scheme == "agrix", url.host() == "scan",
+              let scanID = UUID(uuidString: url.lastPathComponent) else { return false }
+        open(scanID: scanID)
+        return true
+    }
+
     func startScan(kind: ScanKind) {
         requestedScanKind = kind
         selectedTab = .scan

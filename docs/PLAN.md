@@ -59,10 +59,14 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build gate, commit
 
 ## Phase 6 — Notifications and deep links
-- [ ] `NotificationService` with permission request, foreground banners, tap handling
-- [ ] Disease follow-up, daily watering reminder, test notification, simulated disease alert
-- [ ] `agrix://scan/<uuid>` with `onOpenURL`, routed through `AppRouter`
-- [ ] Build gate, commit
+- [x] `NotificationService` with permission request, foreground banners, tap handling
+- [x] Disease follow-up, daily watering reminder, test notification, simulated disease alert
+- [x] `agrix://scan/<uuid>` with `onOpenURL`, routed through `AppRouter`
+- [x] Watering, test and simulated-alert notifications implemented in `NotificationService`; their Settings buttons come in Phase 7
+- [x] Follow-up cancelled when its scan is deleted
+- [x] `LocationService.currentLocation` reuses a fix under 2 minutes old and times out after 5 s (saving waited 10 s when the simulator lost its location)
+- [x] Checked in the simulator: permission prompt after the first disease save, banner in the foreground ~10 s later, tap opens the scan; `simctl openurl agrix://scan/<uuid>` opens the scan
+- [x] Build gate, commit
 
 ## Phase 7 — Onboarding, auth, Face ID, Profile
 - [ ] Onboarding pages
