@@ -23,13 +23,22 @@ struct LiveScanAnalysisService: ScanAnalysisService {
     var client = APIClient()
 
     func analyse(kind: ScanKind, matches: [IdentificationMatch]) async throws -> [AnalysisSection] {
-        let language = Bundle.main.preferredLocalizations.first == "mk" ? "Macedonian (Cyrillic script)" : "English"
-        let request = try GeminiRequest.make(apiKey: apiKey, kind: kind, matches: matches, language: language)
-        do {
-            return try await client.send(request, as: GeminiResponse.self).sections(for: kind)
-        } catch let error as APIError {
-            throw AnalysisError(error)
+        let inMacedonian = Bundle.main.preferredLocalizations.first == "mk"
+        let language = inMacedonian
+            ? "standard Macedonian, using only Macedonian words, spelling and letters, never Russian, Serbian or Bulgarian ones"
+            : "English"
+        var failure = AnalysisError.unavailable
+        for model in GeminiRequest.models {
+            let request = try GeminiRequest.make(model: model, apiKey: apiKey, kind: kind, matches: matches, language: language)
+            do {
+                return try await client.send(request, as: GeminiResponse.self).sections(for: kind, inMacedonian: inMacedonian)
+            } catch let error as APIError {
+                failure = AnalysisError(error)
+                // The next model would refuse the same key.
+                if failure == .keyRejected { break }
+            }
         }
+        throw failure
     }
 }
 

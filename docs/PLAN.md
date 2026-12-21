@@ -103,4 +103,4 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Macedonian: every text, crops, disease advice, demo results, notifications and permission messages; language choice in Profile; every main screen checked
 - [x] Dark mode following iOS; `ContrastTests` measures every text, icon and fill pairing in both modes
 - [x] AI analysis with Gemini: demo text, no key and an invalid key checked in the simulator
-- [ ] AI analysis with a valid Gemini key (needs a key)
+- [x] AI analysis with a valid Gemini key: real plant and disease scans, English and Macedonian, saved scan and PDF

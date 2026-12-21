@@ -290,11 +290,12 @@ It is a simplified rule of thumb, based on the fact that leaf wetness and mild t
 
 ## 6. Google Gemini — explanation of a result
 
-`POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent`, key in the `x-goog-api-key` header.
+`POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`, key in the `x-goog-api-key` header.
 
+- **Models:** `gemini-3.5-flash-lite`, once more if that fails, then `gemini-3.8-flash` (25 s timeout each, `thinkingLevel: medium`).
 - **Sent:** a prompt with the names, codes and scores of up to three matches. Not the photo, the location or the notes.
 - **Requested:** `generationConfig.responseFormat.text` with a JSON schema that has one string per topic. Diseases: `overview`, `cause`, `symptoms`, `treatment`, `prevention`. Plants: `overview`, `growing`, `water`, `sunlight`, `harvest`, `kitchen`.
-- **Received:** the JSON is text inside `candidates[0].content.parts[].text`. Blocked, cut-off or empty answers count as errors.
-- **Errors:** an invalid key gives 400 (`API_KEY_INVALID`), a used-up quota 429. The scan and the stored advice stay on screen either way.
+- **Received:** the JSON is text inside `candidates[0].content.parts[].text`. Blocked, cut-off or empty answers count as errors, and so do Macedonian answers with letters Macedonian does not have.
+- **Errors:** an invalid key gives 400 (`API_KEY_INVALID`), a used-up quota 429, an overloaded model 503. The scan and the stored advice stay on screen either way.
 
 Sample texts for demo mode: `ai_analysis.json` and `ai_analysis_mk.json`.
