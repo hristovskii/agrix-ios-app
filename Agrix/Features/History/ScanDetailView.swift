@@ -5,6 +5,7 @@ import SwiftUI
 struct ScanDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
     @Query private var matches: [ScanRecord]
     @State private var confirmDelete = false
 
@@ -66,6 +67,12 @@ struct ScanDetailView: View {
             if let latitude = scan.latitude, let longitude = scan.longitude {
                 Label(String(format: "%.4f, %.4f", latitude, longitude), systemImage: "location")
                     .accessibilityLabel("Location saved")
+                Button("Show on map", systemImage: "map") {
+                    router.showOnMap(scanID: scan.id)
+                }
+                .font(.agrixLabel)
+                .foregroundStyle(Color.agrixPrimary)
+                .padding(.top, Spacing.xs)
             } else {
                 Label("No location saved", systemImage: "location.slash")
             }

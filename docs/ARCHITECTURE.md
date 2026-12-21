@@ -116,6 +116,10 @@ protocol AuthService {
 
 Photo sources: `CameraPicker` (shown only when `UIImagePickerController.isSourceTypeAvailable(.camera)`), `PhotosPicker` (no library permission needed, it runs out of process), and bundled sample photos.
 
+## Map
+
+`ScanMapView` uses the iOS 17 `Map(position:)` API: `UserAnnotation`, one `Annotation` per scan with coordinates (`@Query` with a `latitude != nil` predicate; tapping pushes `.scan(id)` on `mapPath`), and `Marker`s for stores. `AgroStoreSearch` runs two `MKLocalSearch` queries ("agricultural supply", "garden center") for the visible region and merges them; the search re-runs via `.task(id:)` when the map centre moves by about 0.01° (≈1 km). Pins use a different icon as well as a different colour.
+
 ## Custom views (REQ-5)
 
 - `ConfidenceRingView(score:)`: a background ring plus a trimmed `Circle` stroked with an `AngularGradient` (error → accent → confidence fill). `trim(to:)` animates from 0 to the score, and the percentage counts up through an `Animatable` text modifier. Accessibility element: "Confidence 87 percent". With reduce motion, the final value shows with no animation.

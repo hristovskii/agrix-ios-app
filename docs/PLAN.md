@@ -52,9 +52,11 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build gate, commit
 
 ## Phase 5 — Map
-- [ ] `Map` with `UserAnnotation`, scan pins coloured by health, tap → detail
-- [ ] "Nearby agro stores" toggle via `MKLocalSearch`
-- [ ] Build gate, commit
+- [x] `Map` with `UserAnnotation`, scan pins coloured by health, tap → detail
+- [x] "Nearby agro stores" toggle via `MKLocalSearch`
+- [x] "Show on map" in scan detail (`AppRouter.showOnMap`), legend with icons as well as colours, location prompt when the Map tab first opens
+- [x] Checked in the simulator: disease pin over Skopje, 26 stores found, pin opens the scan, "Show on map" zooms to it
+- [x] Build gate, commit
 
 ## Phase 6 — Notifications and deep links
 - [ ] `NotificationService` with permission request, foreground banners, tap handling

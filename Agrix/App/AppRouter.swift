@@ -23,6 +23,15 @@ final class AppRouter {
     /// Set by "Check for disease" on a crop; the Scan tab applies it once and clears it.
     var requestedScanKind: ScanKind?
 
+    /// Set by "Show on map"; the Map tab centres on this scan once and clears it.
+    var mapFocusScanID: UUID?
+
+    func showOnMap(scanID: UUID) {
+        mapFocusScanID = scanID
+        mapPath = []
+        selectedTab = .map
+    }
+
     func startScan(kind: ScanKind) {
         requestedScanKind = kind
         selectedTab = .scan

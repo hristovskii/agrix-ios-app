@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 import SwiftData
 
@@ -41,6 +42,12 @@ final class ScanRecord {
     }
 
     var kind: ScanKind { ScanKind(rawValue: kindRaw) ?? .plant }
+
+    /// Where the scan was taken, if location was available when it was saved.
+    var coordinate: CLLocationCoordinate2D? {
+        guard let latitude, let longitude else { return nil }
+        return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    }
 
     var topMatch: IdentificationMatch? { matches.max { $0.score < $1.score } }
 
