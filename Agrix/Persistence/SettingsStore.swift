@@ -16,6 +16,10 @@ final class SettingsStore {
     var useMockServices: Bool {
         didSet { defaults.set(useMockServices, forKey: Key.useMockServices) }
     }
+    /// Send identification through the optional Agrix server instead of straight to Pl@ntNet.
+    var useAgrixServer: Bool {
+        didSet { defaults.set(useAgrixServer, forKey: Key.useAgrixServer) }
+    }
     var faceIDEnabled: Bool {
         didSet { defaults.set(faceIDEnabled, forKey: Key.faceIDEnabled) }
     }
@@ -48,6 +52,7 @@ final class SettingsStore {
         hasCompletedOnboarding = defaults.bool(forKey: Key.hasCompletedOnboarding)
         signedInEmail = defaults.string(forKey: Key.signedInEmail)
         useMockServices = defaults.bool(forKey: Key.useMockServices)
+        useAgrixServer = defaults.bool(forKey: Key.useAgrixServer)
         faceIDEnabled = defaults.bool(forKey: Key.faceIDEnabled)
         notificationsEnabled = defaults.bool(forKey: Key.notificationsEnabled)
         wateringReminderEnabled = defaults.bool(forKey: Key.wateringReminderEnabled)
@@ -60,6 +65,7 @@ final class SettingsStore {
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let signedInEmail = "signedInEmail"
         static let useMockServices = "useMockServices"
+        static let useAgrixServer = "useAgrixServer"
         static let faceIDEnabled = "faceIDEnabled"
         static let notificationsEnabled = "notificationsEnabled"
         static let wateringReminderEnabled = "wateringReminderEnabled"

@@ -15,11 +15,12 @@ struct MockPlantIdentificationService: PlantIdentificationService {
 
 // [REQ-4] External API: Pl@ntNet plant identification (multipart image upload)
 struct LivePlantIdentificationService: PlantIdentificationService {
-    let apiKey: String
+    var baseURL = PlantNetRequest.baseURL
+    let apiKey: String?
     var client = APIClient()
 
     func identify(image: Data, organ: Organ) async throws -> [IdentificationMatch] {
-        let request = PlantNetRequest.make(path: "identify/all", apiKey: apiKey, image: image, organ: organ)
+        let request = PlantNetRequest.make(baseURL: baseURL, path: "identify/all", apiKey: apiKey, image: image, organ: organ)
         return try await client.send(request, as: PlantNetIdentifyResponse.self).matches
     }
 }

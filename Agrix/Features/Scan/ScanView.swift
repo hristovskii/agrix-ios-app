@@ -17,8 +17,8 @@ struct ScanView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    if container.isUsingMockFallback {
-                        MockBanner(text: "No Pl@ntNet API key is set, so scans use demo data.")
+                    if let notice = container.scanNotice {
+                        MockBanner(text: notice)
                     }
                     pickers(model: model)
                     sourceButtons
@@ -43,6 +43,8 @@ struct ScanView: View {
                 CameraPicker { model.identify($0, using: container) }
                     .ignoresSafeArea()
             }
+            // Also runs each time the tab opens, so the banner is right before the first scan.
+            .task(id: container.settings.useAgrixServer) { await container.refreshServerMode() }
             .onChange(of: router.requestedScanKind, initial: true) { _, kind in
                 // "Check for disease" on a crop preselects the mode.
                 guard let kind else { return }

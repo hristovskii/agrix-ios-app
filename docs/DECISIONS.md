@@ -34,3 +34,4 @@
 | 30 | 2026-12-21 | Text that iOS styles `.secondary` (list headings, footers, values, empty states) is mapped to the brand grey #5C5C5C. | The system grey is about 3.4:1 on the cream background, below AA for normal text. |
 | 31 | 2026-12-21 | `REQUIREMENTS_MAP.md` is generated, never edited: it points at the declaration under each `// [REQ-n]` comment. | Line numbers then stay right after every change; the script fails on a requirement with no marker. |
 | 32 | 2026-12-21 | `LocationService` no longer reads `manager.authorizationStatus` in `init`; the delegate callback supplies it. | That getter is a synchronous call to the location daemon on the main thread; in the simulator it froze launch on a white screen for 15+ s. |
+| 33 | 2026-12-21 | The optional Agrix server mirrors Pl@ntNet's paths and JSON, and is off by default. | The app reuses its request and decoding code, and building or running it never depends on a server. |

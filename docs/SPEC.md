@@ -30,7 +30,7 @@ Tabs: **Home · Scan · Map · Library · Profile**. History opens from Home ("V
 | Crop detail | Image, scientific name, Info & Care rows (watering, planting/harvest season, sunlight, family, origin, nutrition), description, culinary uses | Favourite; "Check for disease" opens Scan in disease mode. |
 | Profile | Avatar initials, name, email, links to History and Edit profile | Sign out (confirmation). |
 | Edit profile | Name, phone | Saves to SwiftData. |
-| Settings (inside Profile) | Face ID lock toggle, notifications toggle, daily watering reminder (toggle + time), follow-up delay, Mock services toggle, "Send test notification", "Simulate disease alert nearby", About | Writes `SettingsStore`. |
+| Settings (inside Profile) | Face ID lock toggle, notifications toggle, daily watering reminder (toggle + time), follow-up delay, demo data toggle, Agrix server toggle (only when demo data is off), "Send test notification", "Simulate disease alert nearby", About | Writes `SettingsStore`. |
 
 States on every data screen: loading (`ProgressView` or `ScanPulseView`), empty (`EmptyStateView`), error (message + Retry).
 
@@ -55,6 +55,7 @@ Derived: `ScanRecord.topMatch`, `isDiseased` (`kind == .disease && topMatch.scor
 | `hasCompletedOnboarding` | Bool | false |
 | `signedInEmail` | String? | nil |
 | `useMockServices` | Bool | true |
+| `useAgrixServer` | Bool | false |
 | `faceIDEnabled` | Bool | false |
 | `notificationsEnabled` | Bool | false |
 | `wateringReminderEnabled` | Bool | false |

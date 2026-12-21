@@ -89,3 +89,9 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Map script verified independently: 40 links, each matches its declaration line; all 40 markers present
 - [x] Launch freeze found during the final `simctl` run (white screen 15+ s; `sample` showed `LocationService.init` blocked on the location daemon) and fixed; fresh install now shows the app within 3 s and it stays alive with no faults logged
 - [x] Final commit
+
+## Phase 9 — Optional server
+- [x] `agrix-server` (Swift, Hummingbird) in its own repo, with tests
+- [x] "Use Agrix server" setting, off by default; falls back to demo data with a banner
+- [x] Checked in the simulator: server in demo mode, stopped, with an invalid key, and switched off
+- [ ] Real identification with a valid Pl@ntNet key (needs a key)

@@ -31,14 +31,14 @@ final class ScanViewModel {
         // Capture the choices now so changing the pickers mid-request cannot mix them up.
         let kind = kind
         let organ = organ
-        let usedMock = container.usesMockIdentification
 
         task = Task {
             do {
                 guard let jpeg = await ImagePreparer.jpegData(from: image) else { throw APIError.badRequest }
+                let source = await container.identificationSource()
                 let matches = switch kind {
-                case .plant: try await container.plantIdentifier.identify(image: jpeg, organ: organ)
-                case .disease: try await container.diseaseIdentifier.identify(image: jpeg, organ: organ)
+                case .plant: try await container.plantIdentifier(for: source).identify(image: jpeg, organ: organ)
+                case .disease: try await container.diseaseIdentifier(for: source).identify(image: jpeg, organ: organ)
                 }
                 guard !matches.isEmpty else { throw APIError.notFound }
                 draft = ScanDraft(
@@ -46,7 +46,7 @@ final class ScanViewModel {
                     organ: organ,
                     imageData: jpeg,
                     matches: matches.sorted { $0.score > $1.score },
-                    usedMock: usedMock
+                    usedMock: source.isDemo
                 )
                 phase = .idle
             } catch is CancellationError {

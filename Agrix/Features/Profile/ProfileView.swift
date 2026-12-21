@@ -40,6 +40,11 @@ struct ProfileView: View {
                     Toggle(isOn: $settings.useMockServices) {
                         Label("Use demo data", systemImage: "shippingbox")
                     }
+                    if !settings.useMockServices {
+                        Toggle(isOn: $settings.useAgrixServer) {
+                            Label("Use Agrix server", systemImage: "server.rack")
+                        }
+                    }
                 } header: {
                     Text("Data").foregroundStyle(Color.agrixTextSecondary)
                 } footer: {
@@ -138,7 +143,10 @@ struct ProfileView: View {
         if settings.useMockServices {
             return "Identification and weather use bundled sample data, so the app works offline and without an API key."
         }
-        return container.isUsingMockFallback
+        if settings.useAgrixServer {
+            return "Weather is live. Identification goes through the Agrix server on your Mac (localhost:8080). If it is not running, scans use sample data."
+        }
+        return AppSecrets.plantNetAPIKey == nil
             ? "Weather is live. No Pl@ntNet API key is set, so identification still uses sample data."
             : "Identification uses Pl@ntNet and weather uses Open-Meteo."
     }

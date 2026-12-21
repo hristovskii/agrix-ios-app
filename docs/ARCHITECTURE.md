@@ -68,9 +68,14 @@ agrix-ios-app/
 - `notifications: NotificationService`
 - `biometrics: BiometricService`
 - `auth: AuthService` (Mock only for now, see DECISIONS)
-- computed `plantIdentifier`, `diseaseIdentifier` and `weather`, which return Mock or Live on each call based on `settings.useMockServices`. Identification also checks `AppSecrets.plantNetAPIKey != nil`, and `isUsingMockFallback` tells the UI to show `MockBanner`.
+- computed `weather`, which returns Mock or Live on each call based on `settings.useMockServices`
+- `identificationSource()`, which decides per scan: bundled demo data, Pl@ntNet with the app's key, or the optional Agrix server. `plantIdentifier(for:)` and `diseaseIdentifier(for:)` return the matching service, and `scanNotice` is the `MockBanner` text when scans use demo data unexpectedly (no key, server stopped or keyless)
 
 Resolving on each call means the Settings toggle takes effect immediately, with no restart.
+
+## Optional Agrix server
+
+[agrix-server](https://github.com/hristovskii/agrix-server) is a separate Swift project that keeps the Pl@ntNet key off the device. It has the same paths and JSON as Pl@ntNet, so the Live services only get another `baseURL` and no key. It is off by default (`settings.useAgrixServer`). When on, `AgrixServer.currentMode()` asks `/health` (2 s timeout) before each scan; if there is no answer, bundled data is used. `NSAllowsLocalNetworking` permits plain HTTP to `localhost`.
 
 ## Service protocols
 
@@ -116,7 +121,7 @@ protocol AuthService {
 
 ## Scan flow
 
-`ScanView` → `ScanViewModel.identify(_:using:)` → `ImagePreparer.jpegData` (`@concurrent`, off the main actor, max 1600 px) → `container.plantIdentifier` / `diseaseIdentifier` → `ScanDraft` (unsaved result, `Hashable` by id) → `navigationDestination(item:)` pushes `ResultView`. Saving asks `LocationService` for a fix (the first save triggers the permission prompt) and inserts a `ScanRecord`. `ScanResultContent` renders the report and is reused by the saved-scan detail screen.
+`ScanView` → `ScanViewModel.identify(_:using:)` → `ImagePreparer.jpegData` (`@concurrent`, off the main actor, max 1600 px) → `container.identificationSource()` → `plantIdentifier(for:)` / `diseaseIdentifier(for:)` → `ScanDraft` (unsaved result, `Hashable` by id) → `navigationDestination(item:)` pushes `ResultView`. Saving asks `LocationService` for a fix (the first save triggers the permission prompt) and inserts a `ScanRecord`. `ScanResultContent` renders the report and is reused by the saved-scan detail screen.
 
 Photo sources: `CameraPicker` (shown only when `UIImagePickerController.isSourceTypeAvailable(.camera)`), `PhotosPicker` (no library permission needed, it runs out of process), and bundled sample photos.
 

@@ -14,8 +14,16 @@ final class AppContainer {
     /// True while the Face ID lock screen covers the app.
     var isLocked: Bool
 
-    init(settings: SettingsStore = SettingsStore()) {
+    /// Result of the last server check; nil before the first one.
+    private(set) var serverMode: AgrixServer.Mode?
+    private let checkServer: () async -> AgrixServer.Mode
+
+    init(
+        settings: SettingsStore = SettingsStore(),
+        checkServer: @escaping () async -> AgrixServer.Mode = AgrixServer.currentMode
+    ) {
         self.settings = settings
+        self.checkServer = checkServer
         self.auth = MockAuthService(settings: settings)
         self.notifications = NotificationService(router: router)
         isLocked = settings.faceIDEnabled && settings.signedInEmail != nil
@@ -73,29 +81,58 @@ final class AppContainer {
 
     // Services are resolved on every access, so the mock toggle in Settings applies immediately.
 
-    /// Live mode is on but no Pl@ntNet key is configured: identification quietly uses mock data
-    /// and the UI shows a banner saying so.
-    var isUsingMockFallback: Bool {
-        !settings.useMockServices && AppSecrets.plantNetAPIKey == nil
+    /// Where identification results come from.
+    enum IdentificationSource: Equatable {
+        case bundled
+        case plantNet(apiKey: String)
+        case server(isDemo: Bool)
+
+        /// True when the result is sample data, not an analysis of the photo.
+        var isDemo: Bool { self == .bundled || self == .server(isDemo: true) }
     }
 
-    /// True when identification results come from bundled mock data.
-    var usesMockIdentification: Bool {
-        settings.useMockServices || AppSecrets.plantNetAPIKey == nil
-    }
-
-    var plantIdentifier: any PlantIdentificationService {
-        guard !settings.useMockServices, let key = AppSecrets.plantNetAPIKey else {
-            return MockPlantIdentificationService()
+    /// Checks the server first when it is switched on; if it is stopped, bundled data is used.
+    func identificationSource() async -> IdentificationSource {
+        if settings.useMockServices { return .bundled }
+        if settings.useAgrixServer {
+            await refreshServerMode()
+            return serverMode == .live || serverMode == .demo ? .server(isDemo: serverMode == .demo) : .bundled
         }
-        return LivePlantIdentificationService(apiKey: key)
+        return AppSecrets.plantNetAPIKey.map { .plantNet(apiKey: $0) } ?? .bundled
     }
 
-    var diseaseIdentifier: any DiseaseIdentificationService {
-        guard !settings.useMockServices, let key = AppSecrets.plantNetAPIKey else {
-            return MockDiseaseIdentificationService()
+    func refreshServerMode() async {
+        guard settings.useAgrixServer, !settings.useMockServices else { return }
+        serverMode = await checkServer()
+    }
+
+    /// Why scans use demo data although "Use demo data" is off; nil when they do not.
+    var scanNotice: String? {
+        if settings.useMockServices { return nil }
+        if settings.useAgrixServer {
+            return switch serverMode {
+            case .unreachable: "The Agrix server is not running, so scans use demo data."
+            case .demo: "The Agrix server has no Pl@ntNet API key, so scans use demo data."
+            case .live, nil: nil
+            }
         }
-        return LiveDiseaseIdentificationService(apiKey: key)
+        return AppSecrets.plantNetAPIKey == nil ? "No Pl@ntNet API key is set, so scans use demo data." : nil
+    }
+
+    func plantIdentifier(for source: IdentificationSource) -> any PlantIdentificationService {
+        switch source {
+        case .bundled: MockPlantIdentificationService()
+        case .plantNet(let key): LivePlantIdentificationService(apiKey: key)
+        case .server: LivePlantIdentificationService(baseURL: AgrixServer.baseURL.appending(path: "v2/"), apiKey: nil)
+        }
+    }
+
+    func diseaseIdentifier(for source: IdentificationSource) -> any DiseaseIdentificationService {
+        switch source {
+        case .bundled: MockDiseaseIdentificationService()
+        case .plantNet(let key): LiveDiseaseIdentificationService(apiKey: key)
+        case .server: LiveDiseaseIdentificationService(baseURL: AgrixServer.baseURL.appending(path: "v2/"), apiKey: nil)
+        }
     }
 
     var weather: any WeatherService {

@@ -31,6 +31,12 @@ The app works without a key in Mock mode. To use real identification:
 
 If Live mode is on but the key is missing, the app falls back to mock results and shows a banner saying so.
 
+## Backend
+
+**No backend is needed.** The app calls Pl@ntNet and Open-Meteo directly and stores its data on the device.
+
+There is an optional companion server, [agrix-server](https://github.com/hristovskii/agrix-server), which keeps the Pl@ntNet key out of the app. To try it, start it with `swift run`, then in the simulator open **Profile › Data**, turn **Use demo data** off and **Use Agrix server** on.
+
 ## Mock vs Live
 
 | Service | Mock | Live |
