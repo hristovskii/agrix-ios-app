@@ -29,10 +29,11 @@ agrix-ios-app/
     Theme/        AgrixColor.swift, AgrixFont.swift, Spacing.swift
     Models/       ScanRecord.swift, Crop.swift, UserProfile.swift, IdentificationMatch.swift, Organ.swift, ScanKind.swift
     Persistence/  SettingsStore.swift, LibrarySeeder.swift
-    Networking/   APIClient.swift, MultipartFormData.swift, PlantNetDTOs.swift, OpenMeteoDTOs.swift, AppSecrets.swift, BundleJSON.swift
+    Networking/   APIClient.swift, APIError.swift, MultipartFormData.swift, PlantNetRequest.swift, PlantNetDTOs.swift,
+                  OpenMeteoDTOs.swift, AppSecrets.swift, BundleJSON.swift
     Services/
       Identification/  PlantIdentificationService.swift (protocol + Mock + Live), DiseaseIdentificationService.swift, DiseaseCareGuide.swift
-      Weather/         WeatherService.swift, FungalRisk.swift
+      Weather/         WeatherService.swift (protocol + Mock + Live, CurrentWeather), WeatherCondition.swift, FungalRisk.swift
       Location/        LocationService.swift, AgroStoreSearch.swift
       Auth/            AuthService.swift
       Notifications/   NotificationService.swift
@@ -41,9 +42,10 @@ agrix-ios-app/
       Onboarding/ Auth/ Lock/ Home/ Scan/ Results/ History/ Map/ Library/ Profile/
     Components/   ConfidenceRingView.swift, ScanPulseView.swift, WeatherRiskCard.swift, ScanRow.swift,
                   EmptyStateView.swift, MockBanner.swift, RemoteImage.swift, CameraPicker.swift
-    Resources/    Assets.xcassets, Fonts/PublicSans-{Regular,SemiBold}.ttf, MockData/*.json, crops.json, disease_care.json
+    Resources/    Assets.xcassets, Fonts/PublicSans-{Regular,SemiBold}.ttf, MockData/*.json, Data/{crops,disease_care}.json
+                  (synchronized folders copy resources flat into the bundle, so every file name must be unique)
     Info.plist    UIAppFonts, PlantNetAPIKey = $(PLANTNET_API_KEY)
-  AgrixTests/     DecodingTests.swift, FungalRiskTests.swift, MultipartFormDataTests.swift
+  AgrixTests/     DecodingTests, FungalRiskTests, NetworkingTests, PersistenceTests, SettingsStoreTests (Swift Testing)
 ```
 
 ## App entry and dependency container
@@ -76,11 +78,16 @@ Resolving on each call means the Settings toggle takes effect immediately, with 
 protocol PlantIdentificationService { func identify(image: Data, organ: Organ) async throws -> [IdentificationMatch] }
 protocol DiseaseIdentificationService { func identify(image: Data, organ: Organ) async throws -> [IdentificationMatch] }
 protocol WeatherService { func current(latitude: Double, longitude: Double) async throws -> CurrentWeather }
-protocol AuthService { func signIn(email: String, password: String) throws -> UserProfile; func register(...) throws -> UserProfile; func signOut() }
+protocol AuthService {
+    func signIn(email: String, password: String, in context: ModelContext) throws -> UserProfile
+    func register(displayName: String, email: String, phone: String, password: String, in context: ModelContext) throws -> UserProfile
+    func signOut()
+}
 ```
 
-- Live identification: JPEG (resized to max 1600 px, quality 0.8) → `MultipartFormData` (`images`, `organs`) → `POST https://my-api.plantnet.org/v2/identify/all` or `/v2/diseases/identify` with `api-key`, `lang=en`, `nb-results=3`, `include-related-images=true`.
-- `APIClient` maps HTTP status to `APIError` (`.notFound` → "No plant recognised", `.rateLimited` → "Daily quota reached", `.unauthorized` → "Invalid API key", `.network`, `.decoding`).
+- Live identification: JPEG (resized in the Scan flow to max 1600 px, quality 0.8) → `PlantNetRequest.make` → `MultipartFormData` (`images`, `organs`) → `POST https://my-api.plantnet.org/v2/identify/all` or `/v2/diseases/identify` with `api-key`, `lang=en`, `nb-results=3`, `include-related-images=true`.
+- `APIClient` maps HTTP status to `APIError` (`.notFound` → "No plant recognised", `.rateLimited` → "Daily quota reached", `.unauthorized` → "Invalid API key", `.service(reason)` for Open-Meteo's error body, `.network`, `.decoding`). URL cancellation becomes `CancellationError` so leaving a screen never shows an error.
+- Mock services decode the bundled JSON with the same DTOs as Live, so the mock path also exercises the real mapping code.
 - `LocationService` is not Mock/Live: it is Apple's framework. In Mock mode the weather card uses the location if it is available, otherwise Skopje (41.9981, 21.4254). On the simulator the location comes from Features › Location.
 - `NotificationService` and `BiometricService` wrap the system frameworks directly. Local notifications are the assignment's "mock notifications".
 

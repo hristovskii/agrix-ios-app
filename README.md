@@ -2,7 +2,7 @@
 
 A native SwiftUI app that identifies plants and crop diseases from a photo, gives treatment and prevention guidance, shows your scans on a map, and reminds you to follow up. It ports the Agrix Flutter app (FINKI Mobile Applications final project).
 
-> Status: Phase 1 (foundation). See `docs/PLAN.md` for progress.
+> Status: Phase 2 (services and data). See `docs/PLAN.md` for progress.
 
 ## Requirements
 

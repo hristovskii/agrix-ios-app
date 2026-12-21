@@ -1,0 +1,18 @@
+{
+  "PHYTIN": {
+    "treatment": "Remove and destroy infected leaves, stems and fruit right away; do not compost them. Water at the base in the morning so leaves dry quickly. If the weather stays wet, apply a copper-based fungicide registered for late blight on your crop, exactly as the label says.",
+    "prevention": "Grow resistant varieties, space and stake plants for airflow, and rotate crops so tomatoes and potatoes are not in the same bed for at least three years. Remove volunteer potato plants, which carry the disease over winter."
+  },
+  "ALTESO": {
+    "treatment": "Prune the lower leaves that show target-like brown spots and dispose of them. Mulch the soil so rain does not splash spores onto leaves. If it keeps spreading, use a fungicide registered for early blight in your country, following the label.",
+    "prevention": "Rotate crops for two to three years, water at soil level, stake and prune for airflow, and keep plants well fed: stressed and older plants are hit hardest. Clear plant debris at the end of the season."
+  },
+  "SEPTLY": {
+    "treatment": "Pick off spotted lower leaves as soon as you see them and keep them out of the compost. Avoid handling plants while they are wet. A copper-based fungicide registered for Septoria leaf spot can slow it down if applied early.",
+    "prevention": "Remove all tomato debris after harvest, rotate crops for three years, control nightshade weeds, and mulch to keep soil off the leaves. Leave space between plants so foliage dries fast."
+  },
+  "default": {
+    "treatment": "Isolate the affected plant if you can and remove badly damaged leaves. Avoid overhead watering. Before using any product, confirm the diagnosis with an agronomist or your local extension service.",
+    "prevention": "Rotate crops, keep good spacing for airflow, water at the base, clear plant debris at the end of the season, and check plants weekly so problems are caught early."
+  }
+}

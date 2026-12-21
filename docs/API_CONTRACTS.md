@@ -6,7 +6,7 @@ Sources:
 - The backend models in `agrix-backend/Domain/Models` and `Web/Response`.
 - Open-Meteo docs (open-meteo.com/en/docs).
 
-The JSON samples below are the exact content of `Agrix/Resources/MockData/*.json`. Mock services and decoding tests both read those files, so **change a sample here and in the file together**.
+The JSON samples below are the exact content of `Agrix/Resources/MockData/*.json` (extracted from this file in Phase 2). Mock services and decoding tests both read those files, so **change a sample here and in the file together**.
 
 Reference image URLs in the mocks point at Wikimedia Commons, because the real `bs.plantnet.org` URLs need a live request. Unknown JSON fields are ignored: the DTOs decode only what the app uses.
 

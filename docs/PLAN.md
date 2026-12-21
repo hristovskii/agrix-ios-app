@@ -22,14 +22,15 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build gate, commit
 
 ## Phase 2 — Services and data
-- [ ] `crops.json` (8 crops), `disease_care.json`, `LibrarySeeder`
-- [ ] Mock JSON files (identical to API_CONTRACTS)
-- [ ] `APIClient`, `MultipartFormData`, `APIError`, `AppSecrets`
-- [ ] Plant / Disease identification: protocol + Mock + Live
-- [ ] Weather: protocol + Mock + Live, `FungalRisk`
-- [ ] `LocationService`, `AuthService` (mock)
-- [ ] Tests: decoding fixtures, fungal risk, multipart body
-- [ ] Build + test gate, commit
+- [x] `crops.json` (8 crops), `disease_care.json`, `LibrarySeeder`
+- [x] Mock JSON files (identical to API_CONTRACTS)
+- [x] `APIClient`, `MultipartFormData`, `APIError`, `AppSecrets`
+- [x] Plant / Disease identification: protocol + Mock + Live
+- [x] Weather: protocol + Mock + Live, `FungalRisk`
+- [x] `LocationService`, `AuthService` (mock)
+- [x] Tests: decoding fixtures, fungal risk, multipart body, request builder, error mapping, mock auth, seeder
+- [x] EPPO codes PHYTIN, ALTESO, SEPTLY confirmed on gd.eppo.int
+- [x] Build + test gate, commit
 
 ## Phase 3 — Scan flow
 - [ ] Mode + organ picker, camera availability check

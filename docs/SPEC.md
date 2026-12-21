@@ -74,7 +74,7 @@ All files live in `Agrix/Resources/MockData/` and match `docs/API_CONTRACTS.md` 
 
 Mock latency: identification 1.5 s, weather 0.6 s (the values the Flutter config defined).
 
-Bundled content files (`Agrix/Resources/`):
+Bundled content files (`Agrix/Resources/Data/`):
 
 - `crops.json`: 8 crops (Apple, Banana, Strawberry, Mango, Tomato, Carrot, Spinach, Broccoli), seeded into SwiftData on first launch.
 - `disease_care.json`: treatment and prevention text keyed by EPPO code, plus a `default` entry for unknown codes.

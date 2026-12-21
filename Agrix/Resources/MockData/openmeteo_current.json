@@ -1,0 +1,27 @@
+{
+  "latitude": 42.0,
+  "longitude": 21.42,
+  "generationtime_ms": 0.0431,
+  "utc_offset_seconds": 3600,
+  "timezone": "Europe/Skopje",
+  "timezone_abbreviation": "CET",
+  "elevation": 245.0,
+  "current_units": {
+    "time": "iso8601",
+    "interval": "seconds",
+    "temperature_2m": "°C",
+    "relative_humidity_2m": "%",
+    "precipitation": "mm",
+    "weather_code": "wmo code",
+    "wind_speed_10m": "km/h"
+  },
+  "current": {
+    "time": "2026-12-21T12:15",
+    "interval": 900,
+    "temperature_2m": 18.4,
+    "relative_humidity_2m": 88,
+    "precipitation": 0.2,
+    "weather_code": 61,
+    "wind_speed_10m": 9.7
+  }
+}
