@@ -4,6 +4,14 @@ import SwiftUI
 struct WeatherRiskCard: View {
     let weather: CurrentWeather
     let placeName: String
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Side by side normally; stacked at accessibility text sizes so nothing wraps letter by letter.
+    private var rowLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Spacing.md))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -29,10 +37,10 @@ struct WeatherRiskCard: View {
                     .foregroundStyle(.white)
                     .accessibilityHidden(true)
             }
-            HStack(spacing: Spacing.md) {
-                metric("humidity", "\(Int(weather.humidity))%")
-                metric("wind", "\(Int(weather.windKmh.rounded())) km/h")
-                metric("cloud.rain", "\(weather.precipitationMM.formatted(.number.precision(.fractionLength(1)))) mm")
+            rowLayout {
+                metric("humidity", "Humidity", "\(Int(weather.humidity))%")
+                metric("wind", "Wind", "\(Int(weather.windKmh.rounded())) km/h")
+                metric("cloud.rain", "Precipitation", "\(weather.precipitationMM.formatted(.number.precision(.fractionLength(1)))) mm")
             }
             riskSection
         }
@@ -44,19 +52,20 @@ struct WeatherRiskCard: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func metric(_ symbol: String, _ value: String) -> some View {
+    private func metric(_ symbol: String, _ name: String, _ value: String) -> some View {
         Label(value, systemImage: symbol)
             .font(.agrixCallout)
             .foregroundStyle(.white)
+            .accessibilityLabel("\(name) \(value)")
     }
 
     private var riskSection: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack(spacing: Spacing.sm) {
+            rowLayout {
                 Text("Fungal disease risk")
                     .font(.agrixHeadline)
                     .foregroundStyle(Color.agrixTextPrimary)
-                Spacer()
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 // The level is written out, so the badge colour is never the only signal.
                 Text(weather.fungalRisk.title)
                     .font(.agrixLabel)

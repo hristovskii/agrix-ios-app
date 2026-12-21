@@ -67,6 +67,7 @@ struct HomeView: View {
         switch weather.state {
         case .loading:
             ProgressView("Loading weather…")
+                .foregroundStyle(Color.agrixTextPrimary, Color.agrixTextSecondary)
                 .frame(maxWidth: .infinity, minHeight: 160)
                 .background(Color.agrixSurfaceAlt, in: RoundedRectangle(cornerRadius: Radius.lg))
         case .loaded(let current):

@@ -19,6 +19,7 @@ struct ScanDetailView: View {
             content(scan)
         } else {
             ContentUnavailableView("Scan not found", systemImage: "questionmark.folder", description: Text("It may have been deleted."))
+                .agrixEmptyState()
         }
     }
 

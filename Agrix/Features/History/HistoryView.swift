@@ -78,12 +78,11 @@ private struct HistoryList: View {
                 systemImage: "clock.arrow.circlepath",
                 description: Text(isFiltered ? "Try another filter." : "Take your first photo in the Scan tab to get started.")
             )
-            .frame(maxHeight: .infinity)
-            .background(Color.agrixBackground)
+            .agrixEmptyState()
         } else {
             List {
                 ForEach(groupedByDay, id: \.day) { group in
-                    Section(Self.title(for: group.day)) {
+                    Section {
                         ForEach(group.scans) { scan in
                             NavigationLink(value: Route.scan(scan.id)) {
                                 ScanRow(scan: scan)
@@ -96,6 +95,9 @@ private struct HistoryList: View {
                                 }
                             }
                         }
+                    } header: {
+                        Text(Self.title(for: group.day))
+                            .foregroundStyle(Color.agrixTextSecondary)
                     }
                 }
             }

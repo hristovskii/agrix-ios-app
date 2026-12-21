@@ -14,9 +14,9 @@ extension Color {
     static let agrixTextMuted = Color(hex: 0x6B6B6B)
     static let agrixDivider = Color(hex: 0xE5E5E0)
     static let agrixConfidence = Color(hex: 0x5D8E5D)
-    static let agrixDisease = Color(hex: 0xE67E22)
+    /// Darker than the Flutter #E67E22 so a white icon on it reaches 4.5:1.
+    static let agrixDisease = Color(hex: 0xB85A00)
     static let agrixError = Color(hex: 0xC0392B)
-    static let agrixSuccess = Color(hex: 0x27AE60)
 
     init(hex: UInt32) {
         self.init(

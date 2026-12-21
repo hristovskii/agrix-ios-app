@@ -2,6 +2,7 @@ import SwiftUI
 
 /// A saved scan in a list: thumbnail, best match, type and time.
 struct ScanRow: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let scan: ScanRecord
 
     var body: some View {
@@ -17,7 +18,8 @@ struct ScanRow: View {
                 Text(scan.topMatch?.title ?? "No match")
                     .font(.agrixHeadline)
                     .foregroundStyle(Color.agrixTextPrimary)
-                    .lineLimit(2)
+                    // Two lines keep the list scannable; at accessibility sizes the full name matters more.
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 Label(scan.kind.title, systemImage: scan.kind == .plant ? "leaf" : "cross.case")
                     .font(.agrixCaption)
                     .foregroundStyle(scan.isDiseased ? Color.agrixError : Color.agrixAccent)

@@ -8,6 +8,7 @@ struct ProfileView: View {
     @Environment(SettingsStore.self) private var settings
     @Query private var profiles: [UserProfile]
     @State private var confirmSignOut = false
+    @ScaledMetric(relativeTo: .title3) private var avatarSize: CGFloat = 56
 
     private var profile: UserProfile? {
         profiles.first { $0.email == settings.signedInEmail }
@@ -40,15 +41,17 @@ struct ProfileView: View {
                         Label("Use demo data", systemImage: "shippingbox")
                     }
                 } header: {
-                    Text("Data")
+                    Text("Data").foregroundStyle(Color.agrixTextSecondary)
                 } footer: {
-                    Text(dataFooter)
+                    Text(dataFooter).foregroundStyle(Color.agrixTextSecondary)
                 }
 
-                Section("About") {
+                Section {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
                     LabeledContent("Plant and disease ID", value: "Pl@ntNet")
                     LabeledContent("Weather", value: "Open-Meteo")
+                } header: {
+                    Text("About").foregroundStyle(Color.agrixTextSecondary)
                 }
 
                 Section {
@@ -62,6 +65,8 @@ struct ProfileView: View {
                 }
             }
             .font(.agrixBody)
+            // Row values (LabeledContent) use the secondary style; the system grey fails AA here.
+            .foregroundStyle(Color.agrixTextPrimary, Color.agrixTextSecondary)
             .scrollContentBackground(.hidden)
             .background(Color.agrixBackground)
             .navigationTitle("Profile")
@@ -75,7 +80,7 @@ struct ProfileView: View {
             Text(initials)
                 .font(.agrixTitle3)
                 .foregroundStyle(.white)
-                .frame(width: 56, height: 56)
+                .frame(width: avatarSize, height: avatarSize)
                 .background(Color.agrixAccent, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -106,11 +111,12 @@ struct ProfileView: View {
             }
             .disabled(!container.biometrics.canAuthenticate && !settings.faceIDEnabled)
         } header: {
-            Text("Security")
+            Text("Security").foregroundStyle(Color.agrixTextSecondary)
         } footer: {
             Text(container.biometrics.canAuthenticate
                  ? "Agrix asks for \(method) when it opens and when you come back to it."
                  : "Set up Face ID or a passcode in iOS Settings to lock Agrix.")
+                .foregroundStyle(Color.agrixTextSecondary)
         }
     }
 

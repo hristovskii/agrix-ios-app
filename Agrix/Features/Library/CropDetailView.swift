@@ -16,6 +16,7 @@ struct CropDetailView: View {
             content(crop)
         } else {
             ContentUnavailableView("Crop not found", systemImage: "leaf")
+                .agrixEmptyState()
         }
     }
 

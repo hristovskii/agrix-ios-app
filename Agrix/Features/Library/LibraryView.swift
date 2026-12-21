@@ -91,8 +91,10 @@ struct LibraryView: View {
     private var emptyState: some View {
         if section == .favourites && searchText.isEmpty {
             ContentUnavailableView("No favourites yet", systemImage: "heart", description: Text("Tap the heart on a crop to keep it here."))
+                .agrixEmptyState()
         } else {
             ContentUnavailableView.search(text: searchText)
+                .agrixEmptyState()
         }
     }
 }
@@ -100,9 +102,14 @@ struct LibraryView: View {
 /// A crop in the library list (layout from the Flutter `PlantCard`).
 private struct CropRow: View {
     let crop: Crop
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: Spacing.md) {
+        // At accessibility sizes the names get the full width instead of a narrow column.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Spacing.md))
+        layout {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(crop.name)
                     .font(.agrixHeadline)

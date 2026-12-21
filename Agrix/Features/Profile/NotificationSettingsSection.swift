@@ -54,9 +54,9 @@ struct NotificationSettingsSection: View {
                 .accessibilityHint("Sends a made-up alert about a disease near you")
             }
         } header: {
-            Text("Notifications")
+            Text("Notifications").foregroundStyle(Color.agrixTextSecondary)
         } footer: {
-            footer
+            footer.foregroundStyle(Color.agrixTextSecondary)
         }
         .onChange(of: settings.wateringReminderEnabled) { Task { await container.syncWateringReminder() } }
         .onChange(of: settings.wateringReminderMinutes) { Task { await container.syncWateringReminder() } }

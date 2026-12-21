@@ -7,14 +7,16 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     /// Skopje, used for weather when the location is unavailable.
     static let fallbackCoordinate = CLLocationCoordinate2D(latitude: 41.9981, longitude: 21.4254)
 
-    private(set) var authorizationStatus: CLAuthorizationStatus
+    /// Filled in by `locationManagerDidChangeAuthorization`, which Core Location calls as soon as
+    /// the delegate is set. Reading `manager.authorizationStatus` in `init` blocks the main thread
+    /// on a call to the location daemon and froze launch for seconds.
+    private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
     private(set) var lastLocation: CLLocation?
 
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private var waiting: [CheckedContinuation<CLLocation?, Never>] = []
 
     override init() {
-        authorizationStatus = manager.authorizationStatus
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters

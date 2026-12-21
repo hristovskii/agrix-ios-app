@@ -11,6 +11,9 @@ struct ScanMapView: View {
 
     @Environment(AppContainer.self) private var container
     @Environment(AppRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Grows with Dynamic Type, like the symbol inside it.
+    @ScaledMetric(relativeTo: .caption2) private var legendIconSize: CGFloat = 20
     @Query(
         filter: #Predicate<ScanRecord> { $0.latitude != nil && $0.longitude != nil },
         sort: \.createdAt,
@@ -120,7 +123,7 @@ struct ScanMapView: View {
             Image(systemName: symbol)
                 .font(.caption2.bold())
                 .foregroundStyle(.white)
-                .frame(width: 20, height: 20)
+                .frame(width: legendIconSize, height: legendIconSize)
                 .background(color, in: Circle())
         }
     }
@@ -148,7 +151,7 @@ struct ScanMapView: View {
 
     private func focus(on scanID: UUID?) {
         guard let scanID, let coordinate = scans.first(where: { $0.id == scanID })?.coordinate else { return }
-        withAnimation {
+        withAnimation(reduceMotion ? nil : .default) {
             position = .region(MKCoordinateRegion(center: coordinate, span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)))
         }
         router.mapFocusScanID = nil

@@ -15,12 +15,12 @@ struct EditProfileView: View {
         Form {
             Section {
                 LabeledContent("Name") {
-                    TextField("Name", text: $name)
+                    TextField("Name", text: $name, prompt: Text(""))
                         .textContentType(.name)
                         .multilineTextAlignment(.trailing)
                 }
                 LabeledContent("Phone") {
-                    TextField("Phone", text: $phone)
+                    TextField("Phone", text: $phone, prompt: Text(""))
                         .textContentType(.telephoneNumber)
                         .keyboardType(.phonePad)
                         .multilineTextAlignment(.trailing)
@@ -28,9 +28,12 @@ struct EditProfileView: View {
                 LabeledContent("Email", value: profile.email)
             } footer: {
                 Text("The email is your sign-in name and cannot be changed.")
+                    .foregroundStyle(Color.agrixTextSecondary)
             }
         }
         .font(.agrixBody)
+        // Row values (LabeledContent) use the secondary style; the system grey fails AA here.
+        .foregroundStyle(Color.agrixTextPrimary, Color.agrixTextSecondary)
         .scrollContentBackground(.hidden)
         .background(Color.agrixBackground)
         .navigationTitle("Edit profile")

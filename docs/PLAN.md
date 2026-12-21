@@ -78,9 +78,14 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build gate, commit
 
 ## Phase 8 — Polish and delivery
-- [ ] Accessibility pass: labels/hints, Dynamic Type at XXXL, reduce motion, contrast, decorative images hidden
-- [ ] Empty, error and loading states everywhere
-- [ ] `scripts/generate_requirements_map.sh` → `REQUIREMENTS_MAP.md` (Macedonian), with line numbers spot-checked
-- [ ] README and CLAUDE.md refresh, no TODOs or dead code
-- [ ] Clean build + tests, `simctl` boot/install/launch, screenshot, check the app stays alive
-- [ ] Final commit
+- [x] Accessibility pass: labels/hints, Dynamic Type at XXXL, reduce motion, contrast, decorative images hidden
+- [x] Empty, error and loading states everywhere
+- [x] `scripts/generate_requirements_map.sh` → `REQUIREMENTS_MAP.md` (Macedonian), with line numbers spot-checked
+- [x] README and CLAUDE.md refresh, no TODOs or dead code
+- [x] Clean build + tests, `simctl` boot/install/launch, screenshot, check the app stays alive
+- [x] Contrast measured (WCAG formula) for every colour pair in use; fixed: disease orange (#E67E22 → #B85A00, white icon 2.85 → 4.67:1), list headings/footers/values and empty states (system grey 3.4:1 → brand grey 6.2:1)
+- [x] Dynamic Type checked at Accessibility XXXL on Home, Scan, Map, Library, Profile; fixed: weather figures and risk badge stack, scan names wrap fully, crop rows stack, legend circles and avatar scale
+- [x] VoiceOver: weather card reads as one sentence with named figures; map zoom respects Reduce Motion
+- [x] Map script verified independently: 40 links, each matches its declaration line; all 40 markers present
+- [x] Launch freeze found during the final `simctl` run (white screen 15+ s; `sample` showed `LocationService.init` blocked on the location daemon) and fixed; fresh install now shows the app within 3 s and it stays alive with no faults logged
+- [x] Final commit

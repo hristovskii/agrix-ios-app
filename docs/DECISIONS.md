@@ -30,3 +30,7 @@
 | 26 | 2026-12-21 | The lock is a `ZStack` overlay over the tabs, not a replacement view. | An unfinished scan or open screen survives the lock; tabs are hidden from VoiceOver meanwhile. |
 | 27 | 2026-12-21 | Password fields have no `.password`/`.newPassword` content type. | The mock password is never used; iOS should not offer to generate a strong password for it. iOS may still offer "Save Password?" after sign-in, which the user can decline. |
 | 28 | 2026-12-21 | Turning the Face ID lock on asks for Face ID first. | Proves it works before the user can be locked out. |
+| 29 | 2026-12-21 | Disease orange darkened to #B85A00. | White "!" on #E67E22 was 2.85:1, below the 3:1 for graphics; #B85A00 gives 4.67:1 and still reads as orange. |
+| 30 | 2026-12-21 | Text that iOS styles `.secondary` (list headings, footers, values, empty states) is mapped to the brand grey #5C5C5C. | The system grey is about 3.4:1 on the cream background, below AA for normal text. |
+| 31 | 2026-12-21 | `REQUIREMENTS_MAP.md` is generated, never edited: it points at the declaration under each `// [REQ-n]` comment. | Line numbers then stay right after every change; the script fails on a requirement with no marker. |
+| 32 | 2026-12-21 | `LocationService` no longer reads `manager.authorizationStatus` in `init`; the delegate callback supplies it. | That getter is a synchronous call to the location daemon on the main thread; in the simulator it froze launch on a white screen for 15+ s. |

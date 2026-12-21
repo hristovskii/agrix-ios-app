@@ -2,7 +2,7 @@
 
 A native SwiftUI app that identifies plants and crop diseases from a photo, gives treatment and prevention guidance, shows your scans on a map, and reminds you to follow up. It ports the Agrix Flutter app (FINKI Mobile Applications final project).
 
-> Status: Phase 7 (onboarding, sign-in, Face ID lock, profile and settings). See `docs/PLAN.md` for progress.
+> Status: complete (Phases 0–8). `docs/PLAN.md` records what was built and checked in each phase.
 
 ## Requirements
 
@@ -27,9 +27,9 @@ The app works without a key in Mock mode. To use real identification:
 
 1. Get a free key at https://my.plantnet.org (account → API keys).
 2. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and set `PLANTNET_API_KEY = <your key>`. This file is gitignored.
-3. Rebuild, then turn off **Profile › Settings › Use mock services**.
+3. Rebuild, then turn off **Profile › Data › Use demo data**.
 
-If Live mode is on but the key is missing, the app falls back to mock results and shows a "Demo data" banner.
+If Live mode is on but the key is missing, the app falls back to mock results and shows a banner saying so.
 
 ## Mock vs Live
 
@@ -66,7 +66,23 @@ Steps:
    - Try **Send test notification** and **Simulate disease alert nearby**.
 9. Deep link from the terminal: `xcrun simctl openurl booted agrix://scan/<uuid>`, then confirm "Open in Agrix". The scan id can be read from the app's SwiftData store (`hex(ZID)` in `ZSCANRECORD`).
 
-`REQUIREMENTS_MAP.md` lists the file and line for every requirement (in Macedonian).
+## Requirements map
+
+`REQUIREMENTS_MAP.md` (in Macedonian) lists the file and line of every place a requirement is implemented. It is generated from the `// [REQ-n]` comments in the code; regenerate it after code changes:
+
+```bash
+agrix-ios-app/scripts/generate_requirements_map.sh
+```
+
+The script fails if a requirement has no marker or a marker is not directly above a declaration.
+
+## Accessibility
+
+- Every icon-only button has a VoiceOver label; decorative images are hidden; the weather card and list rows read as one sentence each.
+- Text uses Public Sans through `Font.custom(_:size:relativeTo:)`, so it follows Dynamic Type. At accessibility sizes the weather figures, crop rows and map legend stack vertically instead of squeezing.
+- Animations (confidence ring, scan pulse, onboarding, map zoom) respect Reduce Motion.
+- Text colours meet WCAG AA (4.5:1) on the app's backgrounds; list headings, footers and empty states use the brand grey because the system grey is about 3.4:1 on cream. The disease orange is #B85A00 (not the Flutter #E67E22) so the white "!" on map pins is readable.
+- Meaning never depends on colour alone: pins, risk badges and scan types also differ by icon or text.
 
 ## Project docs
 
