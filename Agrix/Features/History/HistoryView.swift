@@ -39,6 +39,12 @@ struct HistoryView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink(value: Route.statistics) {
+                        Image(systemName: "chart.bar")
+                    }
+                    .accessibilityLabel("Statistics")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         favouritesOnly.toggle()
                     } label: {

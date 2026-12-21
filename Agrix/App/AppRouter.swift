@@ -4,6 +4,7 @@ import Observation
 /// Screens that can be pushed onto any tab's navigation stack.
 enum Route: Hashable {
     case history
+    case statistics
     case scan(UUID)
     case crop(Int)
 }

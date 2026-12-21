@@ -14,7 +14,7 @@
 | [REQ-4](#req-4) | Повик до надворешен API и приказ на резултатот | 3 |
 | [REQ-5](#req-5) | Сопствен приказ со изглед и анимација дефинирани во код | 2 |
 | [REQ-6](#req-6) | Библиотека од трета страна | 1 |
-| [REQ-7](#req-7) | Повеќе прикази (views) | 12 |
+| [REQ-7](#req-7) | Повеќе прикази (views) | 13 |
 | [REQ-8](#req-8) | Зачувување на состојба со SwiftData и UserDefaults | 8 |
 
 ## REQ-1
@@ -38,7 +38,7 @@
 
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
-| [Agrix/App/AppRouter.swift:46](Agrix/App/AppRouter.swift#L46) | `func open(scanID: UUID)` | Deep links: one entry point for notification taps and agrix://scan/&lt;id&gt; URLs |
+| [Agrix/App/AppRouter.swift:47](Agrix/App/AppRouter.swift#L47) | `func open(scanID: UUID)` | Deep links: one entry point for notification taps and agrix://scan/&lt;id&gt; URLs |
 | [Agrix/Features/Profile/NotificationSettingsSection.swift:5](Agrix/Features/Profile/NotificationSettingsSection.swift#L5) | `struct NotificationSettingsSection: View` | Notifications: settings for reminders and follow-ups, plus test and simulated-alert buttons |
 | [Agrix/Services/Notifications/NotificationService.swift:5](Agrix/Services/Notifications/NotificationService.swift#L5) | `final class NotificationService: NSObject, UNUserNotificationCenterDelegate` | Notifications (mock): local notifications for follow-ups, watering, test and simulated alerts |
 | [Agrix/Services/Notifications/NotificationService.swift:26](Agrix/Services/Notifications/NotificationService.swift#L26) | `func scheduleFollowUp(for scanID: UUID, diseaseName: String, after seconds: Int) async` | Notifications: treatment follow-up after a disease scan, deep-linking back to the scan |
@@ -95,7 +95,7 @@ Kingfisher (Swift Package Manager) ги презема, намалува и ке
 
 **Повеќе прикази (views)**
 
-Пет таба (Home, Scan, Map, Library, Profile) и дополнителни екрани: воведување, најава, регистрација, заклучен екран, резултат, историја, детали за скенирање, детали за култура и уредување на профилот.
+Пет таба (Home, Scan, Map, Library, Profile) и дополнителни екрани: воведување, најава, регистрација, заклучен екран, резултат, историја, статистика со графикон, детали за скенирање, детали за култура и уредување на профилот.
 
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
@@ -111,6 +111,7 @@ Kingfisher (Swift Package Manager) ги презема, намалува и ке
 | [Agrix/Features/Profile/ProfileView.swift:5](Agrix/Features/Profile/ProfileView.swift#L5) | `struct ProfileView: View` | Multiple views: profile, settings and sign-out |
 | [Agrix/Features/Results/ResultView.swift:5](Agrix/Features/Results/ResultView.swift#L5) | `struct ResultView: View` | Multiple views: result screen for a new scan, with Save and Favourite |
 | [Agrix/Features/Scan/ScanView.swift:5](Agrix/Features/Scan/ScanView.swift#L5) | `struct ScanView: View` | Multiple views: scan screen (mode, plant part, photo source) |
+| [Agrix/Features/Statistics/StatisticsView.swift:6](Agrix/Features/Statistics/StatisticsView.swift#L6) | `struct StatisticsView: View` | Multiple views: statistics of saved scans (Swift Charts) |
 
 ## REQ-8
 
@@ -120,7 +121,7 @@ SwiftData ги чува скенирањата (фотографија, резу
 
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
-| [Agrix/Features/History/HistoryView.swift:55](Agrix/Features/History/HistoryView.swift#L55) | `private struct HistoryList: View` | SwiftData: @Query with a #Predicate built from the chosen filter |
+| [Agrix/Features/History/HistoryView.swift:61](Agrix/Features/History/HistoryView.swift#L61) | `private struct HistoryList: View` | SwiftData: @Query with a #Predicate built from the chosen filter |
 | [Agrix/Features/Profile/EditProfileView.swift:5](Agrix/Features/Profile/EditProfileView.swift#L5) | `struct EditProfileView: View` | SwiftData: edit the local profile |
 | [Agrix/Features/Results/ResultView.swift:76](Agrix/Features/Results/ResultView.swift#L76) | `private func save() async` | SwiftData: insert the scan (photo, matches, coordinates, favourite) into the store |
 | [Agrix/Models/Crop.swift:18](Agrix/Models/Crop.swift#L18) | `final class Crop` | SwiftData: crop library entry, seeded from crops.json, with a favourite flag |

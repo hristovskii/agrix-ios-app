@@ -6,6 +6,7 @@ extension View {
         navigationDestination(for: Route.self) { route in
             switch route {
             case .history: HistoryView()
+            case .statistics: StatisticsView()
             case .scan(let id): ScanDetailView(scanID: id)
             case .crop(let id): CropDetailView(cropID: id)
             }

@@ -16,6 +16,8 @@ final class ScanRecord {
     var longitude: Double?
     var matches: [IdentificationMatch]
     var isFavorite: Bool
+    /// The default value lets SwiftData add this column to stores saved by earlier versions.
+    var notes: String = ""
     /// True when the result came from bundled mock data instead of Pl@ntNet.
     var usedMock: Bool
 

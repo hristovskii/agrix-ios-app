@@ -37,3 +37,5 @@
 | 33 | 2026-12-21 | The optional Agrix server mirrors Pl@ntNet's paths and JSON, and is off by default. | The app reuses its request and decoding code, and building or running it never depends on a server. |
 | 34 | 2026-12-21 | A disease scan below 30 % is "Disease uncertain" (grey "?"), not green. | Pl@ntNet always names a disease, so a weak match proves neither illness nor health; green read as "healthy". |
 | 35 | 2026-12-21 | Scans within about 10 m share one map pin with a count and a menu. | Scans from one garden covered each other, so only one could be opened. |
+| 36 | 2026-12-21 | Charts use one green with every bar named and numbered; no colour-coded series. | The app's green and orange are too close for red-green colour blindness (delta E 5.1; 8 is the target). |
+| 37 | 2026-12-21 | The PDF is one page that grows with long notes, and is only rendered when the user picks a share target. | Nothing is cut off, and opening a scan stays fast. |

@@ -63,14 +63,15 @@ Steps:
 4. **Save**. The app asks for notification permission, and the scan is stored with GPS coordinates (REQ-8, REQ-1).
 5. Wait about 10 s: the follow-up notification appears as a banner. Tap it to open that scan (REQ-2).
 6. **Map**: the orange pin is the saved scan; tap it for details. Toggle **Nearby agro stores** (REQ-1).
-7. **Library**: browse fruits and vegetables, open a crop, mark it as a favourite (REQ-7, REQ-8).
-8. **Profile › Settings**:
+7. **History › Statistics**: charts of your scans. Open a scan to add a note, or share it as a PDF report.
+8. **Library**: browse fruits and vegetables, open a crop, mark it as a favourite (REQ-7, REQ-8).
+9. **Profile › Settings**:
    - Turn on the Face ID lock.
    - Send the app to the background (⇧⌘H), then reopen it.
    - Choose **Features › Face ID › Matching Face** to unlock (REQ-3). **Non-matching Face** keeps it locked.
    - From the terminal instead: `xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit_Sim.pearl.match` (or `.nomatch`).
    - Try **Send test notification** and **Simulate disease alert nearby**.
-9. Deep link from the terminal: `xcrun simctl openurl booted agrix://scan/<uuid>`, then confirm "Open in Agrix". The scan id can be read from the app's SwiftData store (`hex(ZID)` in `ZSCANRECORD`).
+10. Deep link from the terminal: `xcrun simctl openurl booted agrix://scan/<uuid>`, then confirm "Open in Agrix". The scan id can be read from the app's SwiftData store (`hex(ZID)` in `ZSCANRECORD`).
 
 ## Requirements map
 

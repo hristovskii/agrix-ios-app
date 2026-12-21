@@ -27,6 +27,7 @@ struct ScanDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 details(scan)
+                ScanNotes(scan: scan)
                 ScanResultContent(kind: scan.kind, imageData: scan.imageData, matches: scan.matches, usedMock: scan.usedMock)
                 Button("Delete scan", systemImage: "trash", role: .destructive) {
                     confirmDelete = true
@@ -49,9 +50,15 @@ struct ScanDetailView: View {
             .padding(Spacing.md)
         }
         .background(Color.agrixBackground)
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle(scan.kind == .plant ? "Plant scan" : "Disease scan")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                let report = ScanReport(scan: scan)
+                ShareLink(item: report, preview: SharePreview(report.title, image: Image("Logo")))
+                    .accessibilityLabel("Share report as PDF")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     scan.isFavorite.toggle()

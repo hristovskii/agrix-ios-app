@@ -24,6 +24,9 @@ struct ProfileView: View {
                     NavigationLink(value: Route.history) {
                         Label("Scan history", systemImage: "clock.arrow.circlepath")
                     }
+                    NavigationLink(value: Route.statistics) {
+                        Label("Statistics", systemImage: "chart.bar")
+                    }
                     if let profile {
                         NavigationLink {
                             EditProfileView(profile: profile)
