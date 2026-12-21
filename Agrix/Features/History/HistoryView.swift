@@ -93,6 +93,7 @@ private struct HistoryList: View {
                                     modelContext.delete(scan)
                                     modelContext.saveNow()
                                 }
+                                .tint(Color.agrixError)  // the app tint would make it green
                             }
                         }
                     } header: {

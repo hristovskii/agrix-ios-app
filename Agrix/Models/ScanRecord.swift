@@ -51,8 +51,8 @@ final class ScanRecord {
 
     var topMatch: IdentificationMatch? { matches.max { $0.score < $1.score } }
 
-    /// A disease scan whose best match is confident enough to treat as a real finding.
-    var isDiseased: Bool {
-        kind == .disease && (topMatch?.score ?? 0) >= IdentificationMatch.uncertainThreshold
+    var finding: ScanFinding {
+        guard kind == .disease else { return .plant }
+        return topMatch?.isUncertain == false ? .disease : .uncertainDisease
     }
 }

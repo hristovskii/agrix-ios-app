@@ -13,4 +13,11 @@ nonisolated struct IdentificationMatch: Codable, Hashable, Sendable {
     static let uncertainThreshold = 0.3
 
     var isUncertain: Bool { score < Self.uncertainThreshold }
+
+    /// The best match plus up to two more, without those that would show as 0 %.
+    static func displayed(_ matches: [Self]) -> [Self] {
+        matches.sorted { $0.score > $1.score }.enumerated()
+            .filter { $0.offset == 0 || $0.element.score >= 0.01 }
+            .prefix(3).map(\.element)
+    }
 }

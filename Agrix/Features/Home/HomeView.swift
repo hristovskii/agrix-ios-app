@@ -78,6 +78,12 @@ struct HomeView: View {
                         container.location.requestPermission()
                     }
                     .font(.agrixLabel)
+                } else if !container.location.isAuthorized, let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+                    Link(destination: settingsURL) {
+                        Label("Turn on location for local weather", systemImage: "location.slash")
+                    }
+                    .font(.agrixLabel)
+                    .accessibilityHint("Opens iOS Settings")
                 }
             }
         case .failed(let message):
@@ -115,7 +121,7 @@ struct HomeView: View {
                 VStack(spacing: Spacing.sm) {
                     ForEach(recent) { scan in
                         NavigationLink(value: Route.scan(scan.id)) {
-                            ScanRow(scan: scan)
+                            ScanRow(scan: scan, showsDate: true)
                                 .padding(Spacing.sm)
                                 .background(Color.agrixSurface, in: RoundedRectangle(cornerRadius: Radius.md))
                         }

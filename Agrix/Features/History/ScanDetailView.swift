@@ -32,6 +32,18 @@ struct ScanDetailView: View {
                     confirmDelete = true
                 }
                 .buttonStyle(.bordered)
+                .tint(Color.agrixError)
+                // Attached to the button so the iOS 26 popover points at it.
+                .confirmationDialog("Delete this scan?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive) {
+                        container.notifications.cancelFollowUp(for: scan.id)
+                        modelContext.delete(scan)
+                        modelContext.saveNow()
+                        dismiss()
+                    }
+                } message: {
+                    Text("This cannot be undone.")
+                }
                 .frame(maxWidth: .infinity)
             }
             .padding(Spacing.md)
@@ -50,16 +62,6 @@ struct ScanDetailView: View {
                 }
                 .accessibilityLabel(scan.isFavorite ? "Remove from favourites" : "Add to favourites")
             }
-        }
-        .confirmationDialog("Delete this scan?", isPresented: $confirmDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) {
-                container.notifications.cancelFollowUp(for: scan.id)
-                modelContext.delete(scan)
-                modelContext.saveNow()
-                dismiss()
-            }
-        } message: {
-            Text("This cannot be undone.")
         }
     }
 

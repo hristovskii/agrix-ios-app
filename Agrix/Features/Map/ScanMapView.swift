@@ -31,18 +31,8 @@ struct ScanMapView: View {
         NavigationStack(path: $router.mapPath) {
             Map(position: $position) {
                 UserAnnotation()
-                ForEach(scans) { scan in
-                    if let coordinate = scan.coordinate {
-                        Annotation(scan.topMatch?.title ?? "Scan", coordinate: coordinate) {
-                            Button {
-                                router.mapPath.append(.scan(scan.id))
-                            } label: {
-                                ScanPin(isDiseased: scan.isDiseased, kind: scan.kind)
-                            }
-                            .accessibilityLabel("\(scan.topMatch?.title ?? "Scan"), \(scan.kind.title)")
-                            .accessibilityHint("Opens the scan")
-                        }
-                    }
+                ForEach(ScanPlace.group(scans)) { place in
+                    Annotation(title(of: place), coordinate: place.coordinate) { pin(for: place) }
                 }
                 if showStores {
                     ForEach(stores) { store in
@@ -105,10 +95,43 @@ struct ScanMapView: View {
         .padding(Spacing.md)
     }
 
+    private func title(of place: ScanPlace) -> String {
+        place.scans.count == 1 ? place.scans[0].topMatch?.title ?? "Scan" : "\(place.scans.count) scans"
+    }
+
+    @ViewBuilder
+    private func pin(for place: ScanPlace) -> some View {
+        if place.scans.count == 1 {
+            Button {
+                router.mapPath.append(.scan(place.scans[0].id))
+            } label: {
+                ScanPin(finding: place.finding)
+            }
+            .accessibilityLabel("\(title(of: place)), \(place.finding.title)")
+            .accessibilityHint("Opens the scan")
+        } else {
+            Menu {
+                ForEach(place.scans) { scan in
+                    Button {
+                        router.mapPath.append(.scan(scan.id))
+                    } label: {
+                        Label(scan.topMatch?.title ?? "Scan", systemImage: scan.finding.symbol)
+                        Text(scan.createdAt, format: .dateTime.day().month().hour().minute())
+                    }
+                }
+            } label: {
+                ScanPin(finding: place.finding, count: place.scans.count)
+            }
+            .accessibilityLabel("\(title(of: place)) here, \(place.finding.title)")
+            .accessibilityHint("Lists the scans saved at this place")
+        }
+    }
+
     @ViewBuilder
     private var legend: some View {
-        legendItem(color: .agrixAccent, symbol: "leaf.fill", text: "Plant or healthy")
-        legendItem(color: .agrixDisease, symbol: "exclamationmark", text: "Disease found")
+        ForEach(ScanFinding.allCases, id: \.self) { finding in
+            legendItem(color: finding.color, symbol: finding.symbol, text: finding.title)
+        }
         if showStores {
             legendItem(color: .agrixPrimaryVariant, symbol: "storefront", text: "Store")
         }
@@ -160,16 +183,28 @@ struct ScanMapView: View {
 
 /// Map pin for a scan. The icon differs as well as the colour, so the meaning never relies on colour alone.
 private struct ScanPin: View {
-    let isDiseased: Bool
-    let kind: ScanKind
+    let finding: ScanFinding
+    var count = 1
 
     var body: some View {
-        Image(systemName: isDiseased ? "exclamationmark" : (kind == .plant ? "leaf.fill" : "checkmark"))
+        Image(systemName: finding.symbol)
             .font(.system(size: 14, weight: .bold))
             .foregroundStyle(.white)
             .frame(width: 34, height: 34)
-            .background(isDiseased ? Color.agrixDisease : Color.agrixAccent, in: Circle())
+            .background(finding.color, in: Circle())
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(radius: 2)
+            .overlay(alignment: .topTrailing) {
+                if count > 1 {
+                    Text(count, format: .number)
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(Color.agrixTextPrimary)
+                        .padding(.horizontal, 5)
+                        .frame(minWidth: 18, minHeight: 18)
+                        .background(.white, in: Capsule())
+                        .overlay(Capsule().stroke(finding.color, lineWidth: 1.5))
+                        .offset(x: 8, y: -6)
+                }
+            }
     }
 }

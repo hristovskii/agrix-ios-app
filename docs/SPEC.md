@@ -25,7 +25,7 @@ Tabs: **Home · Scan · Map · Library · Profile**. History opens from Home ("V
 | Result | Photo, top 3 matches each with `ConfidenceRingView`, name, scientific name / EPPO code, family; uncertain badge below 30 %; for diseases, treatment + prevention text; reference images (Kingfisher); mock banner when Mock is in use | Save (stores the scan with GPS, schedules the follow-up for diseases), Favourite, Scan again. |
 | History | List grouped by day, filter All / Plants / Diseases, favourites toggle, swipe to delete | Opens Scan detail. |
 | Scan detail | Same layout as Result, read-only, plus date and location | Favourite, Delete (confirmation), "Show on map". |
-| Map | `Map` with user location, one pin per scan that has coordinates (green = healthy/plant, orange = disease ≥ 30 %), "Nearby agro stores" toggle | Tap a pin → Scan detail. Store results come from `MKLocalSearch`. |
+| Map | `Map` with user location, one pin per scan that has coordinates (green = plant, orange = disease ≥ 30 %, grey "?" = disease below 30 %), "Nearby agro stores" toggle | Tap a pin → Scan detail. Store results come from `MKLocalSearch`. |
 | Library | Segmented Fruits / Vegetables / Favourites, search, crop cards | Opens Crop detail. |
 | Crop detail | Image, scientific name, Info & Care rows (watering, planting/harvest season, sunlight, family, origin, nutrition), description, culinary uses | Favourite; "Check for disease" opens Scan in disease mode. |
 | Profile | Avatar initials, name, email, links to History and Edit profile | Sign out (confirmation). |

@@ -4,6 +4,8 @@ import SwiftUI
 struct ScanRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let scan: ScanRecord
+    /// History groups scans by day, so only lists without day headers need the date.
+    var showsDate = false
 
     var body: some View {
         HStack(spacing: Spacing.md) {
@@ -20,10 +22,15 @@ struct ScanRow: View {
                     .foregroundStyle(Color.agrixTextPrimary)
                     // Two lines keep the list scannable; at accessibility sizes the full name matters more.
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
-                Label(scan.kind.title, systemImage: scan.kind == .plant ? "leaf" : "cross.case")
-                    .font(.agrixCaption)
-                    .foregroundStyle(scan.isDiseased ? Color.agrixError : Color.agrixAccent)
-                Text(scan.createdAt, format: .dateTime.hour().minute())
+                // Not a Label: inside a List that would indent the text past a wide icon column.
+                HStack(spacing: Spacing.xs) {
+                    Image(systemName: scan.finding.symbol)
+                        .accessibilityHidden(true)
+                    Text(scan.finding.title)
+                }
+                .font(.agrixCaption)
+                .foregroundStyle(scan.finding.color)
+                Text(scan.createdAt, format: showsDate ? .dateTime.day().month().hour().minute() : .dateTime.hour().minute())
                     .font(.agrixCaption)
                     .foregroundStyle(Color.agrixTextMuted)
             }

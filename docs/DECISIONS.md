@@ -35,3 +35,5 @@
 | 31 | 2026-12-21 | `REQUIREMENTS_MAP.md` is generated, never edited: it points at the declaration under each `// [REQ-n]` comment. | Line numbers then stay right after every change; the script fails on a requirement with no marker. |
 | 32 | 2026-12-21 | `LocationService` no longer reads `manager.authorizationStatus` in `init`; the delegate callback supplies it. | That getter is a synchronous call to the location daemon on the main thread; in the simulator it froze launch on a white screen for 15+ s. |
 | 33 | 2026-12-21 | The optional Agrix server mirrors Pl@ntNet's paths and JSON, and is off by default. | The app reuses its request and decoding code, and building or running it never depends on a server. |
+| 34 | 2026-12-21 | A disease scan below 30 % is "Disease uncertain" (grey "?"), not green. | Pl@ntNet always names a disease, so a weak match proves neither illness nor health; green read as "healthy". |
+| 35 | 2026-12-21 | Scans within about 10 m share one map pin with a count and a menu. | Scans from one garden covered each other, so only one could be opened. |

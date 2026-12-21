@@ -16,7 +16,7 @@ struct ScanResultContent: View {
                 MockBanner(text: "Demo result from bundled sample data, not an analysis of this photo.")
             }
             section(kind == .plant ? "Top matches" : "Possible diseases") {
-                ForEach(matches.sorted { $0.score > $1.score }.prefix(3), id: \.self) { match in
+                ForEach(IdentificationMatch.displayed(matches), id: \.self) { match in
                     MatchRow(match: match, kind: kind)
                 }
             }

@@ -42,9 +42,9 @@
 | [Agrix/Features/Profile/NotificationSettingsSection.swift:5](Agrix/Features/Profile/NotificationSettingsSection.swift#L5) | `struct NotificationSettingsSection: View` | Notifications: settings for reminders and follow-ups, plus test and simulated-alert buttons |
 | [Agrix/Services/Notifications/NotificationService.swift:5](Agrix/Services/Notifications/NotificationService.swift#L5) | `final class NotificationService: NSObject, UNUserNotificationCenterDelegate` | Notifications (mock): local notifications for follow-ups, watering, test and simulated alerts |
 | [Agrix/Services/Notifications/NotificationService.swift:26](Agrix/Services/Notifications/NotificationService.swift#L26) | `func scheduleFollowUp(for scanID: UUID, diseaseName: String, after seconds: Int) async` | Notifications: treatment follow-up after a disease scan, deep-linking back to the scan |
-| [Agrix/Services/Notifications/NotificationService.swift:41](Agrix/Services/Notifications/NotificationService.swift#L41) | `func scheduleWateringReminder(minutesAfterMidnight minutes: Int) async` | Notifications: repeating daily watering reminder at the chosen time |
-| [Agrix/Services/Notifications/NotificationService.swift:68](Agrix/Services/Notifications/NotificationService.swift#L68) | `func simulateDiseaseAlertNearby(relatedScanID: UUID?) async` | Notifications: simulated "disease nearby" alert (no server; demo only) |
-| [Agrix/Services/Notifications/NotificationService.swift:98](Agrix/Services/Notifications/NotificationService.swift#L98) | `nonisolated func userNotificationCenter(` | Notifications: tapping a notification deep-links to the related scan |
+| [Agrix/Services/Notifications/NotificationService.swift:43](Agrix/Services/Notifications/NotificationService.swift#L43) | `func scheduleWateringReminder(minutesAfterMidnight minutes: Int) async` | Notifications: repeating daily watering reminder at the chosen time |
+| [Agrix/Services/Notifications/NotificationService.swift:70](Agrix/Services/Notifications/NotificationService.swift#L70) | `func simulateDiseaseAlertNearby(relatedScanID: UUID?) async` | Notifications: simulated "disease nearby" alert (no server; demo only) |
+| [Agrix/Services/Notifications/NotificationService.swift:100](Agrix/Services/Notifications/NotificationService.swift#L100) | `nonisolated func userNotificationCenter(` | Notifications: tapping a notification deep-links to the related scan |
 
 ## REQ-3
 

@@ -35,6 +35,8 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
 
     func cancelFollowUp(for scanID: UUID) {
         center.removePendingNotificationRequests(withIdentifiers: [Self.followUpID(scanID)])
+        // One that already arrived would only open "Scan not found".
+        center.removeDeliveredNotifications(withIdentifiers: [Self.followUpID(scanID)])
     }
 
     // [REQ-2] Notifications: repeating daily watering reminder at the chosen time

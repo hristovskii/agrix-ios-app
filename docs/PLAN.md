@@ -95,3 +95,10 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] "Use Agrix server" setting, off by default; falls back to demo data with a banner
 - [x] Checked in the simulator: server in demo mode, stopped, with an invalid key, and switched off
 - [x] Real plant and disease identification with a valid Pl@ntNet key, directly and through the server
+
+## Phase 10 — Improvements
+- [x] Polish: uncertain diseases no longer look healthy, scans at one spot share a pin with a menu, dates on Home, no 0 % matches, red delete buttons, a way to turn location on, no page jump when the weather refreshes
+- [x] Checked in the simulator: favourites filter, both ways to delete, deleted scans send no reminder, location denied
+- [ ] Statistics, notes and report sharing
+- [ ] Macedonian
+- [ ] Dark mode

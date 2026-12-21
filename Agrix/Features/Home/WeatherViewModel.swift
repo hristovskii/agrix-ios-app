@@ -15,16 +15,18 @@ final class WeatherViewModel {
     private(set) var usesDeviceLocation = false
 
     func load(using container: AppContainer) async {
-        state = .loading
+        // Keep showing the last weather while refreshing, so returning to Home does not make the page jump.
+        if case .loaded = state {} else { state = .loading }
         var coordinate = LocationService.fallbackCoordinate
-        usesDeviceLocation = false
+        var foundLocation = false
         // Never prompts here: the card offers a button for that instead of asking at launch.
         if container.location.isAuthorized, let location = await container.location.currentLocation() {
             coordinate = location.coordinate
-            usesDeviceLocation = true
+            foundLocation = true
         }
         do {
             let weather = try await container.weather.current(latitude: coordinate.latitude, longitude: coordinate.longitude)
+            usesDeviceLocation = foundLocation
             state = .loaded(weather)
         } catch is CancellationError {
             // A newer load replaced this one.
