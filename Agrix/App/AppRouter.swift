@@ -26,6 +26,15 @@ final class AppRouter {
     /// Set by "Show on map"; the Map tab centres on this scan once and clears it.
     var mapFocusScanID: UUID?
 
+    /// Back to Home with every tab at its root (after sign-out).
+    func reset() {
+        homePath = []
+        mapPath = []
+        libraryPath = []
+        profilePath = []
+        selectedTab = .home
+    }
+
     func showOnMap(scanID: UUID) {
         mapFocusScanID = scanID
         mapPath = []

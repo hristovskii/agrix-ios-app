@@ -52,6 +52,10 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         center.removePendingNotificationRequests(withIdentifiers: [Self.wateringID])
     }
 
+    func cancelAll() {
+        center.removeAllPendingNotificationRequests()
+    }
+
     func sendTestNotification() async {
         let content = UNMutableNotificationContent()
         content.title = "Agrix notifications work"

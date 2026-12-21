@@ -26,3 +26,7 @@
 | 22 | 2026-12-21 | Notification permission is requested after the first disease scan is saved; afterwards the in-app "Notifications" switch decides. | The follow-up is the first moment a notification clearly helps the user. |
 | 23 | 2026-12-21 | Notification delegate methods are `nonisolated` and hop to the main actor with plain values (scan id, route). | The system may call them off the main thread; `UNNotificationResponse` is not Sendable. |
 | 24 | 2026-12-21 | Location requests time out after 5 s and reuse a fix under 2 minutes old. | Core Location's own timeout is ~10 s, which blocked Save. |
+| 25 | 2026-12-21 | The app locks on `.background` only, and the lock screen prompts once the scene is `.active`. | The Face ID sheet makes the scene `.inactive`; prompting while in the background fails at once. |
+| 26 | 2026-12-21 | The lock is a `ZStack` overlay over the tabs, not a replacement view. | An unfinished scan or open screen survives the lock; tabs are hidden from VoiceOver meanwhile. |
+| 27 | 2026-12-21 | Password fields have no `.password`/`.newPassword` content type. | The mock password is never used; iOS should not offer to generate a strong password for it. iOS may still offer "Save Password?" after sign-in, which the user can decline. |
+| 28 | 2026-12-21 | Turning the Face ID lock on asks for Face ID first. | Proves it works before the user can be locked out. |

@@ -69,11 +69,13 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build gate, commit
 
 ## Phase 7 — Onboarding, auth, Face ID, Profile
-- [ ] Onboarding pages
-- [ ] Login / Register (mock), sign out
-- [ ] `BiometricService` + `LockView`, lock on launch and on return from background
-- [ ] Profile, edit profile, settings (all toggles and buttons)
-- [ ] Build gate, commit
+- [x] Onboarding pages
+- [x] Login / Register (mock), sign out
+- [x] `BiometricService` + `LockView`, lock on launch and on return from background
+- [x] Profile, edit profile, settings (all toggles and buttons)
+- [x] Checked in the simulator: onboarding → register (short password rejected) → Home greets by name; Face ID lock on launch and after the background, wrong face stays locked; simulated alert arrives; sign out → sign in with a mixed-case email; edit profile saved in SwiftData; no password found anywhere in the app container
+- [x] `AppLockTests`: lock only when signed in with Face ID on; background locks; sign-out unlocks and resets navigation
+- [x] Build gate, commit
 
 ## Phase 8 — Polish and delivery
 - [ ] Accessibility pass: labels/hints, Dynamic Type at XXXL, reduce motion, contrast, decorative images hidden

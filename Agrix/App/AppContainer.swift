@@ -10,11 +10,49 @@ final class AppContainer {
     let location = LocationService()
     let auth: any AuthService
     let notifications: NotificationService
+    let biometrics = BiometricService()
+    /// True while the Face ID lock screen covers the app.
+    var isLocked: Bool
 
     init(settings: SettingsStore = SettingsStore()) {
         self.settings = settings
         self.auth = MockAuthService(settings: settings)
         self.notifications = NotificationService(router: router)
+        isLocked = settings.faceIDEnabled && settings.signedInEmail != nil
+    }
+
+    /// Called when the app goes to the background, so it reopens behind the lock
+    /// (and the app-switcher snapshot shows the lock screen, not the user's data).
+    func lockIfEnabled() {
+        if settings.faceIDEnabled && settings.signedInEmail != nil { isLocked = true }
+    }
+
+    func signOut() {
+        auth.signOut()
+        router.reset()
+        isLocked = false
+    }
+
+    /// Asks for permission when needed; returns false if the user has refused notifications.
+    func enableNotifications() async -> Bool {
+        let granted = await notifications.requestPermission()
+        settings.notificationsEnabled = granted
+        await syncWateringReminder()
+        return granted
+    }
+
+    func disableNotifications() {
+        settings.notificationsEnabled = false
+        notifications.cancelAll()
+    }
+
+    /// Schedules or removes the daily reminder to match the current settings.
+    func syncWateringReminder() async {
+        if settings.notificationsEnabled && settings.wateringReminderEnabled {
+            await notifications.scheduleWateringReminder(minutesAfterMidnight: settings.wateringReminderMinutes)
+        } else {
+            notifications.cancelWateringReminder()
+        }
     }
 
     /// Schedules the treatment follow-up for a saved disease scan.

@@ -110,6 +110,10 @@ protocol AuthService {
 - URL: `RootView.onOpenURL` parses `agrix://scan/<uuid>` and calls the same `router.open(scanID:)`. If the app is locked, the route is applied after unlock.
 - Face ID lock: `scenePhase == .background` sets `isLocked = true` when Face ID is enabled; `RootView` shows `LockView`, which calls `BiometricService.authenticate()` on appear.
 
+## Root gate and app lock
+
+`RootView` shows `OnboardingView` until `hasCompletedOnboarding`, then `LoginView` (with `RegisterView` pushed) while `signedInEmail` is nil, then `MainTabView`. `LockView` sits on top in a `ZStack` while `AppContainer.isLocked`, so the tabs keep their state under it and VoiceOver cannot reach them (`accessibilityHidden`). The container starts locked when Face ID is on and someone is signed in, and `lockIfEnabled()` runs when `scenePhase` becomes `.background` (not `.inactive`, which the Face ID sheet itself triggers). `LockView` asks for Face ID once the scene is `.active`; `BiometricService` uses `.deviceOwnerAuthentication`, so the passcode is the fallback.
+
 ## Scan flow
 
 `ScanView` → `ScanViewModel.identify(_:using:)` → `ImagePreparer.jpegData` (`@concurrent`, off the main actor, max 1600 px) → `container.plantIdentifier` / `diseaseIdentifier` → `ScanDraft` (unsaved result, `Hashable` by id) → `navigationDestination(item:)` pushes `ResultView`. Saving asks `LocationService` for a fix (the first save triggers the permission prompt) and inserts a `ScanRecord`. `ScanResultContent` renders the report and is reused by the saved-scan detail screen.

@@ -1,11 +1,139 @@
+import SwiftData
 import SwiftUI
 
+// [REQ-7] Multiple views: profile, settings and sign-out
 struct ProfileView: View {
+    @Environment(AppContainer.self) private var container
+    @Environment(AppRouter.self) private var router
+    @Environment(SettingsStore.self) private var settings
+    @Query private var profiles: [UserProfile]
+    @State private var confirmSignOut = false
+
+    private var profile: UserProfile? {
+        profiles.first { $0.email == settings.signedInEmail }
+    }
+
     var body: some View {
-        NavigationStack {
-            ContentUnavailableView("Profile", systemImage: "person.crop.circle", description: Text("Your profile and settings."))
-                .navigationTitle("Profile")
-                .background(Color.agrixBackground)
+        @Bindable var router = router
+        @Bindable var settings = settings
+        NavigationStack(path: $router.profilePath) {
+            List {
+                Section {
+                    header
+                    NavigationLink(value: Route.history) {
+                        Label("Scan history", systemImage: "clock.arrow.circlepath")
+                    }
+                    if let profile {
+                        NavigationLink {
+                            EditProfileView(profile: profile)
+                        } label: {
+                            Label("Edit profile", systemImage: "person.text.rectangle")
+                        }
+                    }
+                }
+
+                securitySection
+                NotificationSettingsSection()
+
+                Section {
+                    Toggle(isOn: $settings.useMockServices) {
+                        Label("Use demo data", systemImage: "shippingbox")
+                    }
+                } header: {
+                    Text("Data")
+                } footer: {
+                    Text(dataFooter)
+                }
+
+                Section("About") {
+                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
+                    LabeledContent("Plant and disease ID", value: "Pl@ntNet")
+                    LabeledContent("Weather", value: "Open-Meteo")
+                }
+
+                Section {
+                    Button("Sign out", role: .destructive) { confirmSignOut = true }
+                        // Attached to the button so the iOS 26 popover points at it.
+                        .confirmationDialog("Sign out of Agrix?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                            Button("Sign out", role: .destructive) { container.signOut() }
+                        } message: {
+                            Text("Your scans stay on this device.")
+                        }
+                }
+            }
+            .font(.agrixBody)
+            .scrollContentBackground(.hidden)
+            .background(Color.agrixBackground)
+            .navigationTitle("Profile")
+            .navigationBarTitleDisplayMode(.inline)
+            .agrixDestinations()
         }
+    }
+
+    private var header: some View {
+        HStack(spacing: Spacing.md) {
+            Text(initials)
+                .font(.agrixTitle3)
+                .foregroundStyle(.white)
+                .frame(width: 56, height: 56)
+                .background(Color.agrixAccent, in: Circle())
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(profile?.displayName ?? "Grower")
+                    .font(.agrixHeadline)
+                    .foregroundStyle(Color.agrixTextPrimary)
+                Text(settings.signedInEmail ?? "")
+                    .font(.agrixCallout)
+                    .foregroundStyle(Color.agrixTextSecondary)
+            }
+        }
+        .padding(.vertical, Spacing.xs)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var initials: String {
+        let words = (profile?.displayName ?? "Grower").split(separator: " ")
+        return words.prefix(2).compactMap(\.first).map(String.init).joined().uppercased()
+    }
+
+    // MARK: Face ID
+
+    private var securitySection: some View {
+        let method = container.biometrics.biometryName ?? "passcode"
+        return Section {
+            Toggle(isOn: faceIDBinding) {
+                Label("Lock with \(method)", systemImage: method == "Face ID" ? "faceid" : "lock")
+            }
+            .disabled(!container.biometrics.canAuthenticate && !settings.faceIDEnabled)
+        } header: {
+            Text("Security")
+        } footer: {
+            Text(container.biometrics.canAuthenticate
+                 ? "Agrix asks for \(method) when it opens and when you come back to it."
+                 : "Set up Face ID or a passcode in iOS Settings to lock Agrix.")
+        }
+    }
+
+    /// Turning the lock on asks for Face ID first, so nobody locks themselves out by mistake.
+    private var faceIDBinding: Binding<Bool> {
+        Binding {
+            settings.faceIDEnabled
+        } set: { isOn in
+            guard isOn else { settings.faceIDEnabled = false; return }
+            Task {
+                if await container.biometrics.authenticate(reason: "Turn on the app lock") {
+                    settings.faceIDEnabled = true
+                }
+            }
+        }
+    }
+
+    private var dataFooter: String {
+        if settings.useMockServices {
+            return "Identification and weather use bundled sample data, so the app works offline and without an API key."
+        }
+        return container.isUsingMockFallback
+            ? "Weather is live. No Pl@ntNet API key is set, so identification still uses sample data."
+            : "Identification uses Pl@ntNet and weather uses Open-Meteo."
     }
 }
