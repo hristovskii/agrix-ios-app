@@ -409,6 +409,16 @@
         }
       }
     },
+    "Change profile photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смени профилна фотографија"
+          }
+        }
+      }
+    },
     "Check for disease": {
       "localizations": {
         "mk": {
@@ -445,6 +455,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Се проверува за болести…"
+          }
+        }
+      }
+    },
+    "Choose a profile photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Избери профилна фотографија"
+          }
+        }
+      }
+    },
+    "Choose another photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Избери друга фотографија"
           }
         }
       }
@@ -1079,22 +1109,22 @@
         }
       }
     },
-    "Identifies this sample photo": {
-      "localizations": {
-        "mk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ја препознава оваа фотографија"
-          }
-        }
-      }
-    },
     "Identify plants": {
       "localizations": {
         "mk": {
           "stringUnit": {
             "state": "translated",
             "value": "Препознајте растенија"
+          }
+        }
+      }
+    },
+    "Identify the plant": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Препознај го растението"
           }
         }
       }
@@ -1145,6 +1175,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Информации и нега"
+          }
+        }
+      }
+    },
+    "Is the affected part sharp and easy to see?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дали заболениот дел е јасен и добро се гледа?"
+          }
+        }
+      }
+    },
+    "Is the plant sharp and easy to see?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дали растението е јасно и добро се гледа?"
           }
         }
       }
@@ -1829,6 +1879,16 @@
         }
       }
     },
+    "Remember my email": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запомни ја е-поштата"
+          }
+        }
+      }
+    },
     "Reminder time": {
       "localizations": {
         "mk": {
@@ -1845,6 +1905,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отстрани од омилени"
+          }
+        }
+      }
+    },
+    "Remove profile photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отстрани профилна фотографија"
           }
         }
       }
@@ -2165,6 +2235,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прикажи лозинка"
+          }
+        }
+      }
+    },
+    "Shows the photo before identifying it": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ја прикажува фотографијата пред препознавање"
           }
         }
       }

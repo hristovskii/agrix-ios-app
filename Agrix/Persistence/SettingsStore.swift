@@ -13,6 +13,10 @@ final class SettingsStore {
     var signedInEmail: String? {
         didSet { defaults.set(signedInEmail, forKey: Key.signedInEmail) }
     }
+    /// Filled in on the sign-in screen after signing out; nil when the user does not want that.
+    var rememberedEmail: String? {
+        didSet { defaults.set(rememberedEmail, forKey: Key.rememberedEmail) }
+    }
     var useMockServices: Bool {
         didSet { defaults.set(useMockServices, forKey: Key.useMockServices) }
     }
@@ -55,6 +59,7 @@ final class SettingsStore {
         ])
         hasCompletedOnboarding = defaults.bool(forKey: Key.hasCompletedOnboarding)
         signedInEmail = defaults.string(forKey: Key.signedInEmail)
+        rememberedEmail = defaults.string(forKey: Key.rememberedEmail)
         useMockServices = defaults.bool(forKey: Key.useMockServices)
         useAgrixServer = defaults.bool(forKey: Key.useAgrixServer)
         faceIDEnabled = defaults.bool(forKey: Key.faceIDEnabled)
@@ -69,6 +74,7 @@ final class SettingsStore {
     private enum Key {
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let signedInEmail = "signedInEmail"
+        static let rememberedEmail = "rememberedEmail"
         static let useMockServices = "useMockServices"
         static let useAgrixServer = "useAgrixServer"
         static let faceIDEnabled = "faceIDEnabled"

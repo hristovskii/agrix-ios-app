@@ -51,6 +51,7 @@ struct MockAuthService: AuthService {
         context.insert(profile)
         try context.save()
         settings.signedInEmail = profile.email
+        settings.rememberedEmail = profile.email
         return profile
     }
 

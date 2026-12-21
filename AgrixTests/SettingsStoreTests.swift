@@ -29,6 +29,10 @@ struct SettingsStoreTests {
         #expect(!reloaded.useMockServices)
         #expect(reloaded.signedInEmail == "ana@example.com")
 
+        reloaded.rememberedEmail = "ana@example.com"
+        #expect(SettingsStore(defaults: defaults).rememberedEmail == "ana@example.com")
+        reloaded.rememberedEmail = nil
+        #expect(SettingsStore(defaults: defaults).rememberedEmail == nil)
         reloaded.signedInEmail = nil
         #expect(SettingsStore(defaults: defaults).signedInEmail == nil)
     }

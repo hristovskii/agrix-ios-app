@@ -63,7 +63,7 @@ Steps:
 
 1. **Onboarding → Register** with any name and email and a password of at least 6 characters.
 2. **Home**: the weather card for your location shows **High** fungal risk in mock mode (REQ-4, REQ-1).
-3. **Scan → Disease ID → organ Leaf → Sample images → Tomato**. The pulse animation runs (REQ-5), then results appear with confidence rings (REQ-5), reference images via Kingfisher (REQ-6), treatment and prevention text, and the AI analysis.
+3. **Scan → Disease ID → organ Leaf → Sample images → Tomato → Check for disease**. The pulse animation runs (REQ-5), then results appear with confidence rings (REQ-5), reference images via Kingfisher (REQ-6), treatment and prevention text, and the AI analysis.
    - **Take a photo** appears only when the device reports a camera (REQ-3). The iOS 26.5 simulator reports one; for a reliable demo use the sample photos or the photo library.
 4. **Save**. The app asks for notification permission, and the scan is stored with GPS coordinates (REQ-8, REQ-1).
 5. Wait about 10 s: the follow-up notification appears as a banner. Tap it to open that scan (REQ-2).

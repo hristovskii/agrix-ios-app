@@ -91,12 +91,7 @@ struct ProfileView: View {
 
     private var header: some View {
         HStack(spacing: Spacing.md) {
-            Text(initials)
-                .font(.agrixTitle3)
-                .foregroundStyle(.white)
-                .frame(width: avatarSize, height: avatarSize)
-                .background(Color.agrixAccentFill, in: Circle())
-                .accessibilityHidden(true)
+            ProfileAvatar(photo: profile?.photo, name: profile?.displayName ?? String(localized: "Grower"), size: avatarSize)
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(profile?.displayName ?? String(localized: "Grower"))
                     .font(.agrixHeadline)
@@ -108,11 +103,6 @@ struct ProfileView: View {
         }
         .padding(.vertical, Spacing.xs)
         .accessibilityElement(children: .combine)
-    }
-
-    private var initials: String {
-        let words = (profile?.displayName ?? String(localized: "Grower")).split(separator: " ")
-        return words.prefix(2).compactMap(\.first).map(String.init).joined().uppercased()
     }
 
     // MARK: Face ID

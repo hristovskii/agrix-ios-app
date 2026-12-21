@@ -17,7 +17,7 @@ Tabs: **Home · Scan · Map · Library · Profile**. History opens from Home ("V
 | Screen | Contents | Actions |
 |---|---|---|
 | Onboarding | 3 pages: Identify plants · Detect diseases · Get reminders. Logo, PublicSans headings. | Next / Skip / Get started. Sets `hasCompletedOnboarding`. |
-| Login | Email, password (show/hide), "Create account" link | Mock sign-in: email must match a local `UserProfile`, password ≥ 6 chars (not stored). |
+| Login | Email, password (show/hide), "Remember my email" switch, "Create account" link | Mock sign-in: email must match a local `UserProfile`, password ≥ 6 chars (not stored). |
 | Register | Name, email, phone, password | Creates a `UserProfile`, signs in. |
 | Lock | Logo, "Unlock with Face ID" | `LAContext` evaluation; device-passcode fallback. |
 | Home | Greeting "Hi, {name}", weather + fungal-risk card, quick Scan button, 3 recent scans, "View all" | Opens Scan, a scan detail, History. |
@@ -43,7 +43,7 @@ States on every data screen: loading (`ProgressView` or `ScanPulseView`), empty 
 |---|---|
 | `ScanRecord` | `id: UUID`, `kindRaw: String` (`ScanKind` plant/disease, raw so `#Predicate` can filter), `organ: Organ`, `createdAt: Date`, `imageData: Data` (`.externalStorage`), `latitude: Double?`, `longitude: Double?`, `matches: [IdentificationMatch]`, `isFavorite: Bool`, `notes: String`, `analysis: [AnalysisSection]`, `usedMock: Bool` |
 | `Crop` | `id: Int`, `name`, `categoryRaw: String` (`CropCategory` fruit/vegetable), `summary`, `scientificName`, `family`, `originRegion`, `harvestSeason`, `watering`, `sunlight`, `nutritionalInfo`, `culinaryUses: [String]`, `localImageName: String?`, `remoteImageURL: String?`, `isFavorite: Bool` |
-| `UserProfile` | `email` (unique), `displayName`, `phone`, `createdAt` |
+| `UserProfile` | `email` (unique), `displayName`, `phone`, `createdAt`, `photo: Data?` (`.externalStorage`, max 512 px) |
 
 `IdentificationMatch` (Codable value stored inside `ScanRecord`): `title` (common name or disease label), `subtitle` (scientific name or EPPO code), `family: String?`, `score: Double`, `referenceImageURLs: [String]`.
 
@@ -55,6 +55,7 @@ Derived: `ScanRecord.topMatch`, `isDiseased` (`kind == .disease && topMatch.scor
 |---|---|---|
 | `hasCompletedOnboarding` | Bool | false |
 | `signedInEmail` | String? | nil |
+| `rememberedEmail` | String? (filled in at sign-in; set when registering or by the switch) | nil |
 | `useMockServices` | Bool | true |
 | `useAgrixServer` | Bool | false |
 | `librarySeedLanguage` | String (language of the crop texts in SwiftData) | en |

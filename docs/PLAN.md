@@ -104,3 +104,4 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Dark mode following iOS; `ContrastTests` measures every text, icon and fill pairing in both modes
 - [x] AI analysis with Gemini: demo text, no key and an invalid key checked in the simulator
 - [x] AI analysis with a valid Gemini key: real plant and disease scans, English and Macedonian, saved scan and PDF
+- [x] From the updated Flutter app: photo preview, profile photo (saved, unlike the original), remembered email

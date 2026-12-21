@@ -6,6 +6,8 @@ import UIKit
 final class ScanViewModel {
     enum Phase {
         case idle
+        /// Waiting for the user to confirm the photo, so a bad one does not cost an identification.
+        case previewing(UIImage)
         case identifying(UIImage)
         case failed(String)
     }
@@ -22,6 +24,10 @@ final class ScanViewModel {
     var isIdentifying: Bool {
         if case .identifying = phase { return true }
         return false
+    }
+
+    func preview(_ image: UIImage) {
+        phase = .previewing(image)
     }
 
     func identify(_ image: UIImage, using container: AppContainer) {

@@ -8,6 +8,8 @@ final class UserProfile {
     var displayName: String
     var phone: String
     var createdAt: Date
+    /// Small JPEG; nil shows the initials.
+    @Attribute(.externalStorage) var photo: Data?
 
     init(email: String, displayName: String, phone: String, createdAt: Date = .now) {
         self.email = email

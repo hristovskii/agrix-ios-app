@@ -123,7 +123,7 @@ SwiftData ги чува скенирањата (фотографија, резу
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
 | [Agrix/Features/History/HistoryView.swift:67](Agrix/Features/History/HistoryView.swift#L67) | `private struct HistoryList: View` | SwiftData: @Query with a #Predicate built from the chosen filter |
-| [Agrix/Features/Profile/EditProfileView.swift:5](Agrix/Features/Profile/EditProfileView.swift#L5) | `struct EditProfileView: View` | SwiftData: edit the local profile |
+| [Agrix/Features/Profile/EditProfileView.swift:6](Agrix/Features/Profile/EditProfileView.swift#L6) | `struct EditProfileView: View` | SwiftData: edit the local profile |
 | [Agrix/Features/Results/ResultView.swift:85](Agrix/Features/Results/ResultView.swift#L85) | `private func save() async` | SwiftData: insert the scan (photo, matches, coordinates, favourite) into the store |
 | [Agrix/Models/Crop.swift:18](Agrix/Models/Crop.swift#L18) | `final class Crop` | SwiftData: crop library entry, seeded from crops.json, with a favourite flag |
 | [Agrix/Models/ScanRecord.swift:7](Agrix/Models/ScanRecord.swift#L7) | `final class ScanRecord` | SwiftData: a saved scan with its photo, results and GPS position |

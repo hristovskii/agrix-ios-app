@@ -7,6 +7,7 @@ struct LoginView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var email = ""
     @State private var password = ""
+    @State private var remembersEmail = false
     @State private var error: String?
 
     var body: some View {
@@ -32,6 +33,9 @@ struct LoginView: View {
                     AuthField(label: "Password", text: $password, isSecure: true)
                         .submitLabel(.go)
                         .onSubmit(signIn)
+                    Toggle("Remember my email", isOn: $remembersEmail)
+                        .font(.agrixBody)
+                        .foregroundStyle(Color.agrixTextPrimary)
                     AuthErrorText(message: error)
                     Button {
                         signIn()
@@ -59,12 +63,18 @@ struct LoginView: View {
             }
             .background(Color.agrixBackground)
             .scrollDismissesKeyboard(.interactively)
+            .onAppear {
+                guard email.isEmpty, let remembered = container.settings.rememberedEmail else { return }
+                email = remembered
+                remembersEmail = true
+            }
         }
     }
 
     private func signIn() {
         do {
-            _ = try container.auth.signIn(email: email, password: password, in: modelContext)
+            let profile = try container.auth.signIn(email: email, password: password, in: modelContext)
+            container.settings.rememberedEmail = remembersEmail ? profile.email : nil
         } catch {
             self.error = error.localizedDescription
         }

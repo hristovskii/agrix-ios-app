@@ -10,6 +10,7 @@ struct ScanView: View {
 
     @Environment(AppContainer.self) private var container
     @Environment(AppRouter.self) private var router
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var model = ScanViewModel()
     @State private var showCamera = false
     @State private var libraryItem: PhotosPickerItem?
@@ -32,16 +33,20 @@ struct ScanView: View {
                 .padding(Spacing.md)
             }
             .background(Color.agrixBackground)
+            .accessibilityHidden(isCovered)
             .navigationTitle("Scan")
             .overlay {
-                if case .identifying(let image) = model.phase {
-                    identifyingOverlay(image)
+                switch model.phase {
+                case .previewing(let image): previewOverlay(image)
+                case .identifying(let image): identifyingOverlay(image)
+                case .idle, .failed: EmptyView()
                 }
             }
             .navigationDestination(item: $model.draft) { draft in
                 ResultView(draft: draft)
             }
             .fullScreenCover(isPresented: $showCamera) {
+                // No preview here: the camera has its own Retake / Use Photo step.
                 CameraPicker { model.identify($0, using: container) }
                     .ignoresSafeArea()
             }
@@ -116,7 +121,7 @@ struct ScanView: View {
                     ForEach(Self.samplePhotos, id: \.image) { photo in
                         Button {
                             if let image = UIImage(named: photo.image) {
-                                model.identify(image, using: container)
+                                model.preview(image)
                             }
                         } label: {
                             Image(photo.image)
@@ -126,7 +131,7 @@ struct ScanView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: Radius.md))
                         }
                         .accessibilityLabel("Sample photo: \(String(localized: photo.name))")
-                        .accessibilityHint("Identifies this sample photo")
+                        .accessibilityHint("Shows the photo before identifying it")
                     }
                 }
             }
@@ -144,6 +149,67 @@ struct ScanView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Spacing.md)
         .background(Color.agrixSurface, in: RoundedRectangle(cornerRadius: Radius.md))
+    }
+
+    /// True while an overlay hides the form, so VoiceOver does not read what is underneath.
+    private var isCovered: Bool {
+        switch model.phase {
+        case .previewing, .identifying: true
+        case .idle, .failed: false
+        }
+    }
+
+    private func previewOverlay(_ image: UIImage) -> some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                // The photo and the large text do not fit on one screen.
+                ScrollView { previewContent(image) }
+            } else {
+                previewContent(image)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.agrixBackground)
+    }
+
+    private func previewContent(_ image: UIImage) -> some View {
+        VStack(spacing: Spacing.md) {
+            // The whole photo, uncropped: this is what gets analysed.
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
+                .frame(maxWidth: .infinity, maxHeight: dynamicTypeSize.isAccessibilitySize ? 300 : .infinity)
+                .accessibilityLabel("Your photo")
+            Text(model.kind == .plant
+                 ? "Is the plant sharp and easy to see?"
+                 : "Is the affected part sharp and easy to see?")
+                .font(.agrixCallout)
+                .foregroundStyle(Color.agrixTextSecondary)
+                .multilineTextAlignment(.center)
+            VStack(spacing: Spacing.sm) {
+                Button {
+                    model.identify(image, using: container)
+                } label: {
+                    Label(
+                        model.kind == .plant ? "Identify the plant" : "Check for disease",
+                        systemImage: model.kind == .plant ? "leaf" : "cross.case"
+                    )
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.agrixButtonFill)
+                Button {
+                    model.cancel()
+                } label: {
+                    Text("Choose another photo").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
+            .font(.agrixHeadline)
+            .controlSize(.large)
+        }
+        .padding(Spacing.md)
     }
 
     private func identifyingOverlay(_ image: UIImage) -> some View {
@@ -174,7 +240,7 @@ struct ScanView: View {
     private func loadFromLibrary(_ item: PhotosPickerItem) async {
         defer { libraryItem = nil }
         if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
-            model.identify(image, using: container)
+            model.preview(image)
         } else {
             model.fail(String(localized: "That photo could not be opened. Try another one."))
         }

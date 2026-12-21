@@ -25,6 +25,7 @@ struct PersistenceTests {
 
         auth.signOut()
         #expect(settings.signedInEmail == nil)
+        #expect(settings.rememberedEmail == "ana@example.com")
 
         _ = try auth.signIn(email: "ana@example.com", password: "anything", in: context)
         #expect(settings.signedInEmail == "ana@example.com")

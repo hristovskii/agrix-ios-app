@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftData
 import SwiftUI
 
@@ -8,12 +9,32 @@ struct EditProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var phone = ""
+    @State private var photo: Data?
+    @State private var pickedItem: PhotosPickerItem?
+    @State private var photoFailed = false
+    @ScaledMetric(relativeTo: .title3) private var avatarSize = 96
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
         Form {
             Group {
+                Section {
+                    ProfileAvatar(photo: photo, name: name, size: avatarSize)
+                        .frame(maxWidth: .infinity)
+                        .listRowSeparator(.hidden)
+                    PhotosPicker(selection: $pickedItem, matching: .images) {
+                        Label(photo == nil ? "Choose a profile photo" : "Change profile photo", systemImage: "photo.on.rectangle")
+                    }
+                    if photo != nil {
+                        Button("Remove profile photo", systemImage: "trash", role: .destructive) { photo = nil }
+                            .foregroundStyle(Color.agrixError)
+                    }
+                    if photoFailed {
+                        Label("That photo could not be opened. Try another one.", systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(Color.agrixError)
+                    }
+                }
                 Section {
                     LabeledContent("Name") {
                         TextField("Name", text: $name, prompt: Text(""))
@@ -46,6 +67,7 @@ struct EditProfileView: View {
                 Button("Save") {
                     profile.displayName = trimmedName
                     profile.phone = phone.trimmingCharacters(in: .whitespaces)
+                    profile.photo = photo
                     modelContext.saveNow()
                     dismiss()
                 }
@@ -55,6 +77,22 @@ struct EditProfileView: View {
         .onAppear {
             name = profile.displayName
             phone = profile.phone
+            photo = profile.photo
+        }
+        .onChange(of: pickedItem) { _, item in
+            guard let item else { return }
+            Task { await load(item) }
+        }
+    }
+
+    private func load(_ item: PhotosPickerItem) async {
+        defer { pickedItem = nil }
+        if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data),
+           let jpeg = await ImagePreparer.jpegData(from: image, maxDimension: 512) {
+            photo = jpeg
+            photoFailed = false
+        } else {
+            photoFailed = true
         }
     }
 }
