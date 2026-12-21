@@ -15,10 +15,10 @@ A native SwiftUI app that identifies plants and crop diseases from a photo, give
 1. Open `Agrix.xcodeproj`. Xcode resolves the Kingfisher package on first open.
 2. Choose the `Agrix` scheme and the **iPhone 17 Pro** simulator, then press Run.
 
-From the terminal (workspace root):
+From the terminal (repo root):
 
 ```bash
-xcodebuild -project agrix-ios-app/Agrix.xcodeproj -scheme Agrix -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' -quiet build
+xcodebuild -project Agrix.xcodeproj -scheme Agrix -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' -quiet build
 ```
 
 ## Pl@ntNet API key (optional)
@@ -71,7 +71,7 @@ Steps:
 `REQUIREMENTS_MAP.md` (in Macedonian) lists the file and line of every place a requirement is implemented. It is generated from the `// [REQ-n]` comments in the code; regenerate it after code changes:
 
 ```bash
-agrix-ios-app/scripts/generate_requirements_map.sh
+scripts/generate_requirements_map.sh
 ```
 
 The script fails if a requirement has no marker or a marker is not directly above a declaration.
