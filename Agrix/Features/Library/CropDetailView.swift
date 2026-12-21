@@ -89,7 +89,7 @@ struct CropDetailView: View {
         }
     }
 
-    private func heading(_ text: String) -> some View {
+    private func heading(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.agrixTitle3)
             .foregroundStyle(Color.agrixTextPrimary)
@@ -100,7 +100,7 @@ struct CropDetailView: View {
 /// A labelled fact with an icon (the Flutter `InfoRow`).
 private struct InfoRow: View {
     let symbol: String
-    let label: String
+    let label: LocalizedStringKey
     let value: String
 
     var body: some View {

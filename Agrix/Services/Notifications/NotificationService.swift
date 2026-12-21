@@ -25,8 +25,8 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     // [REQ-2] Notifications: treatment follow-up after a disease scan, deep-linking back to the scan
     func scheduleFollowUp(for scanID: UUID, diseaseName: String, after seconds: Int) async {
         let content = UNMutableNotificationContent()
-        content.title = "Check your plant: \(diseaseName)"
-        content.body = "Time for the follow-up. Look at the leaves again and repeat the treatment if the spots have spread."
+        content.title = String(localized: "Check your plant: \(diseaseName)")
+        content.body = String(localized: "Time for the follow-up. Look at the leaves again and repeat the treatment if the spots have spread.")
         content.sound = .default
         content.userInfo = ["scanID": scanID.uuidString]
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(max(seconds, 1)), repeats: false)
@@ -42,8 +42,8 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     // [REQ-2] Notifications: repeating daily watering reminder at the chosen time
     func scheduleWateringReminder(minutesAfterMidnight minutes: Int) async {
         let content = UNMutableNotificationContent()
-        content.title = "Time to water"
-        content.body = "Check the soil first: water when the top 2–3 cm feel dry."
+        content.title = String(localized: "Time to water")
+        content.body = String(localized: "Check the soil first: water when the top 2–3 cm feel dry.")
         content.sound = .default
         let time = DateComponents(hour: minutes / 60, minute: minutes % 60)
         let trigger = UNCalendarNotificationTrigger(dateMatching: time, repeats: true)
@@ -60,8 +60,8 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
 
     func sendTestNotification() async {
         let content = UNMutableNotificationContent()
-        content.title = "Agrix notifications work"
-        content.body = "This is a test. Follow-ups and reminders will look like this."
+        content.title = String(localized: "Agrix notifications work")
+        content.body = String(localized: "This is a test. Follow-ups and reminders will look like this.")
         content.sound = .default
         await add(id: "test", content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false))
     }
@@ -69,9 +69,9 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
     // [REQ-2] Notifications: simulated "disease nearby" alert (no server; demo only)
     func simulateDiseaseAlertNearby(relatedScanID: UUID?) async {
         let content = UNMutableNotificationContent()
-        content.title = "Disease alert nearby"
-        content.subtitle = "Simulated alert"
-        content.body = "Late blight was reported about 2 km from you. Humid weather helps it spread, so check your tomatoes and potatoes."
+        content.title = String(localized: "Disease alert nearby")
+        content.subtitle = String(localized: "Simulated alert")
+        content.body = String(localized: "Late blight was reported about 2 km from you. Humid weather helps it spread, so check your tomatoes and potatoes.")
         content.sound = .default
         // Opens the related scan if there is one, otherwise the map.
         content.userInfo = relatedScanID.map { ["scanID": $0.uuidString] } ?? ["route": "map"]

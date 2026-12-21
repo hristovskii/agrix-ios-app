@@ -46,7 +46,7 @@ extension ScanReport {
     @MainActor
     init(scan: ScanRecord) {
         isDisease = scan.kind == .disease
-        title = scan.topMatch?.title ?? "Scan"
+        title = scan.topMatch?.title ?? String(localized: "Scan")
         date = scan.createdAt
         organ = scan.organ.title
         location = scan.coordinate.map { String(format: "%.4f, %.4f", $0.latitude, $0.longitude) }
@@ -94,7 +94,7 @@ private struct ScanReportPage: View {
                     HStack(alignment: .firstTextBaseline, spacing: Spacing.md) {
                         Text(match.score, format: .percent.precision(.fractionLength(0)))
                             .font(.agrixLabel).frame(width: 44, alignment: .leading)
-                        Text(match.title + (match.isUncertain ? " (uncertain)" : ""))
+                        Text(match.isUncertain ? String(localized: "\(match.title) (uncertain)") : match.title)
                         Spacer()
                         Text(match.subtitle).foregroundStyle(Color.agrixTextSecondary)
                     }
@@ -119,7 +119,7 @@ private struct ScanReportPage: View {
         .environment(\.colorScheme, .light)
     }
 
-    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+    private func section(_ title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title).font(.agrixHeadline)
             content().font(.agrixCallout)

@@ -1,0 +1,2824 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    "%@ %@": {
+      "shouldTranslate": false
+    },
+    "%@ (uncertain)": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (несигурно)"
+          }
+        }
+      }
+    },
+    "%@ here, %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ овде, %@"
+          }
+        }
+      }
+    },
+    "%@ mm": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ мм"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "shouldTranslate": false
+    },
+    "%lld km/h": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld км/ч"
+          }
+        }
+      }
+    },
+    "%lld percent": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld проценти"
+          }
+        }
+      }
+    },
+    "%lld scans": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld scan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld scans"
+                }
+              }
+            }
+          }
+        },
+        "mk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld скенирање"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld скенирања"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stores in this area.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld store in this area."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stores in this area."
+                }
+              }
+            }
+          }
+        },
+        "mk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld продавница во оваа област."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld продавници во оваа област."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "shouldTranslate": false
+    },
+    "1 day": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ден"
+          }
+        }
+      }
+    },
+    "1 minute": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 минута"
+          }
+        }
+      }
+    },
+    "10 seconds (demo)": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 секунди (демо)"
+          }
+        }
+      }
+    },
+    "3 days": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 дена"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За апликацијата"
+          }
+        }
+      }
+    },
+    "Add to favourites": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додај во омилени"
+          }
+        }
+      }
+    },
+    "Agrix": {
+      "shouldTranslate": false
+    },
+    "Agrix asks for %@ when it opens and when you come back to it.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrix бара %@ кога ќе ја отворите и кога ќе се вратите во неа."
+          }
+        }
+      }
+    },
+    "Agrix is locked": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrix е заклучена"
+          }
+        }
+      }
+    },
+    "Agrix is still locked. Try again.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrix сè уште е заклучена. Обидете се повторно."
+          }
+        }
+      }
+    },
+    "Agrix notifications work": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известувањата на Agrix работат"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сите"
+          }
+        }
+      }
+    },
+    "All scans": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сите скенирања"
+          }
+        }
+      }
+    },
+    "An account with this email already exists. Sign in instead.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Веќе постои сметка со оваа е-пошта. Најавете се."
+          }
+        }
+      }
+    },
+    "At least %lld characters. It is checked, never saved.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Најмалку %lld знаци. Се проверува, но никогаш не се зачувува."
+          }
+        }
+      }
+    },
+    "Auto": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авто"
+          }
+        }
+      }
+    },
+    "Banana": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Банана"
+          }
+        }
+      }
+    },
+    "Bark": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кора"
+          }
+        }
+      }
+    },
+    "Broccoli": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Брокула"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откажи"
+          }
+        }
+      }
+    },
+    "Carrot": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Морков"
+          }
+        }
+      }
+    },
+    "Catch late blight, early blight and other diseases early, with treatment and prevention tips.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откријте пламеница, црна дамкавост и други болести навреме, со совети за третман и превенција."
+          }
+        }
+      }
+    },
+    "Category": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Категорија"
+          }
+        }
+      }
+    },
+    "Check for disease": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провери за болест"
+          }
+        }
+      }
+    },
+    "Check the soil first: water when the top 2–3 cm feel dry.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прво проверете ја почвата: наводнувајте кога горните 2–3 см се суви."
+          }
+        }
+      }
+    },
+    "Check your plant: %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверете го растението: %@"
+          }
+        }
+      }
+    },
+    "Checking for diseases…": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Се проверува за болести…"
+          }
+        }
+      }
+    },
+    "Choose from library": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Избери фотографија"
+          }
+        }
+      }
+    },
+    "Clear sky": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ведро"
+          }
+        }
+      }
+    },
+    "Close Agrix in the app switcher, then open it again.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затворете ја Agrix во прегледот на апликации, па отворете ја повторно."
+          }
+        }
+      }
+    },
+    "Conditions are unfavourable for fungal diseases right now.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Условите моментално не се поволни за габични болести."
+          }
+        }
+      }
+    },
+    "Confidence": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сигурност"
+          }
+        }
+      }
+    },
+    "Could not save the scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирањето не може да се зачува"
+          }
+        }
+      }
+    },
+    "Create account": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Креирај сметка"
+          }
+        }
+      }
+    },
+    "Create an account": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Креирајте сметка"
+          }
+        }
+      }
+    },
+    "Create your account": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Креирајте сметка"
+          }
+        }
+      }
+    },
+    "Crop not found": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Културата не е пронајдена"
+          }
+        }
+      }
+    },
+    "Daily identification quota reached. Try again tomorrow or turn on demo data.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дневниот лимит за препознавање е исполнет. Обидете се утре или вклучете демо-податоци."
+          }
+        }
+      }
+    },
+    "Daily watering reminder": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дневен потсетник за наводнување"
+          }
+        }
+      }
+    },
+    "Data": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Податоци"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Избриши"
+          }
+        }
+      }
+    },
+    "Delete scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Избриши скенирање"
+          }
+        }
+      }
+    },
+    "Delete this scan?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да се избрише скенирањето?"
+          }
+        }
+      }
+    },
+    "Demo app: your account exists only on this device.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демо-апликација: сметката постои само на овој уред."
+          }
+        }
+      }
+    },
+    "Demo result from bundled sample data, not an analysis of this photo.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демо-резултат од вградени примероци, а не анализа на оваа фотографија."
+          }
+        }
+      }
+    },
+    "Demo result from sample data, not an analysis of this photo.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демо-резултат од примероци, а не анализа на оваа фотографија."
+          }
+        }
+      }
+    },
+    "Detect diseases": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откријте болести"
+          }
+        }
+      }
+    },
+    "Disease ID": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Болест"
+          }
+        }
+      }
+    },
+    "Disease alert nearby": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Болест во близина"
+          }
+        }
+      }
+    },
+    "Disease follow-up after": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторна проверка по"
+          }
+        }
+      }
+    },
+    "Disease follow-ups open the scan they belong to.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известувањето за повторна проверка го отвора соодветното скенирање."
+          }
+        }
+      }
+    },
+    "Disease found": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откриена болест"
+          }
+        }
+      }
+    },
+    "Disease report": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Извештај за болест"
+          }
+        }
+      }
+    },
+    "Disease scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирање за болест"
+          }
+        }
+      }
+    },
+    "Disease uncertain": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Несигурна болест"
+          }
+        }
+      }
+    },
+    "Diseases": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Болести"
+          }
+        }
+      }
+    },
+    "Diseases found most often": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Најчесто откриени болести"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        }
+      }
+    },
+    "Drizzle": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ситен дожд"
+          }
+        }
+      }
+    },
+    "EPPO code %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPPO-код %@"
+          }
+        }
+      }
+    },
+    "Each bar is one week, labelled with its first day.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Секој столб е една недела, означена со нејзиниот прв ден."
+          }
+        }
+      }
+    },
+    "Edit profile": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уреди профил"
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Е-пошта"
+          }
+        }
+      }
+    },
+    "Family": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фамилија"
+          }
+        }
+      }
+    },
+    "Family: %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фамилија: %@"
+          }
+        }
+      }
+    },
+    "Favourite": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Омилено"
+          }
+        }
+      }
+    },
+    "Favourites": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Омилени"
+          }
+        }
+      }
+    },
+    "Favourites only": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Само омилени"
+          }
+        }
+      }
+    },
+    "Flower": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цвет"
+          }
+        }
+      }
+    },
+    "Fog": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Магла"
+          }
+        }
+      }
+    },
+    "Follow-up checks after a disease, a daily watering reminder and a fungal-risk forecast from the weather.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторна проверка по болест, дневен потсетник за наводнување и ризик од габични болести според времето."
+          }
+        }
+      }
+    },
+    "For example: sprayed on Monday": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На пример: прскано во понеделник"
+          }
+        }
+      }
+    },
+    "Fruit": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плод"
+          }
+        }
+      }
+    },
+    "Fruits": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Овошје"
+          }
+        }
+      }
+    },
+    "Fungal disease risk": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ризик од габични болести"
+          }
+        }
+      }
+    },
+    "Get reminders": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добивајте потсетници"
+          }
+        }
+      }
+    },
+    "Get started": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Започнете"
+          }
+        }
+      }
+    },
+    "Grower": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одгледувач"
+          }
+        }
+      }
+    },
+    "Hi, %@ 👋": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здраво, %@ 👋"
+          }
+        }
+      }
+    },
+    "Hide password": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сокриј лозинка"
+          }
+        }
+      }
+    },
+    "High": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Висок"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Историја"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почетна"
+          }
+        }
+      }
+    },
+    "Humid and mild: check leaves for spots today and avoid wetting foliage.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Влажно и умерено топло: проверете ги листовите за дамки денес и не ги мокрете."
+          }
+        }
+      }
+    },
+    "Humidity": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Влажност"
+          }
+        }
+      }
+    },
+    "Identification and weather use bundled sample data, so the app works offline and without an API key.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Препознавањето и времето користат вградени примероци, па апликацијата работи без интернет и без API-клуч."
+          }
+        }
+      }
+    },
+    "Identification uses Pl@ntNet and weather uses Open-Meteo.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Препознавањето користи Pl@ntNet, а времето Open-Meteo."
+          }
+        }
+      }
+    },
+    "Identifies this sample photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ја препознава оваа фотографија"
+          }
+        }
+      }
+    },
+    "Identify plants": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Препознајте растенија"
+          }
+        }
+      }
+    },
+    "Identifying the plant…": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Се препознава растението…"
+          }
+        }
+      }
+    },
+    "Identifying, please wait": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Се препознава, почекајте"
+          }
+        }
+      }
+    },
+    "In the kitchen": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во кујната"
+          }
+        }
+      }
+    },
+    "Includes demo results: %lld of %lld.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вклучува демо-резултати: %lld од %lld."
+          }
+        }
+      }
+    },
+    "Info & care": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Информации и нега"
+          }
+        }
+      }
+    },
+    "It may have been deleted.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можеби е избришано."
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Јазик"
+          }
+        }
+      }
+    },
+    "Late blight was reported about 2 km from you. Humid weather helps it spread, so check your tomatoes and potatoes.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пријавена е пламеница на околу 2 км од вас. Влажното време го помага нејзиното ширење, па проверете ги доматите и компирите."
+          }
+        }
+      }
+    },
+    "Leaf": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лист"
+          }
+        }
+      }
+    },
+    "Library": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Библиотека"
+          }
+        }
+      }
+    },
+    "Lists the scans saved at this place": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ги прикажува скенирањата зачувани на ова место"
+          }
+        }
+      }
+    },
+    "Loading weather…": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Се вчитува времето…"
+          }
+        }
+      }
+    },
+    "Location saved": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локацијата е зачувана"
+          }
+        }
+      }
+    },
+    "Location: %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локација: %@"
+          }
+        }
+      }
+    },
+    "Lock with %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заклучи со %@"
+          }
+        }
+      }
+    },
+    "Low": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Низок"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мапа"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среден"
+          }
+        }
+      }
+    },
+    "My notes": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мои белешки"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Име"
+          }
+        }
+      }
+    },
+    "Nearby agro stores": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агро-продавници во близина"
+          }
+        }
+      }
+    },
+    "New to Agrix?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нови сте на Agrix?"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следно"
+          }
+        }
+      }
+    },
+    "No Pl@ntNet API key is set, so scans use demo data.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не е поставен API-клуч за Pl@ntNet, па скенирањата користат демо-податоци."
+          }
+        }
+      }
+    },
+    "No account with this email on this device. Create one first.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нема сметка со оваа е-пошта на овој уред. Прво креирајте сметка."
+          }
+        }
+      }
+    },
+    "No agro or garden stores found in this area.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нема пронајдено агро-продавници во оваа област."
+          }
+        }
+      }
+    },
+    "No confident disease results yet.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сè уште нема сигурни резултати за болести."
+          }
+        }
+      }
+    },
+    "No confident plant results yet.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сè уште нема сигурни резултати за растенија."
+          }
+        }
+      }
+    },
+    "No favourites yet": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сè уште нема омилени"
+          }
+        }
+      }
+    },
+    "No location saved": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нема зачувана локација"
+          }
+        }
+      }
+    },
+    "No match": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нема совпаѓање"
+          }
+        }
+      }
+    },
+    "No matching scans": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нема такви скенирања"
+          }
+        }
+      }
+    },
+    "No plant recognised. Try a closer, well-lit photo of one leaf, flower or fruit.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не е препознаено растение. Обидете се со поблиска, добро осветлена фотографија на еден лист, цвет или плод."
+          }
+        }
+      }
+    },
+    "No scans yet": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сè уште нема скенирања"
+          }
+        }
+      }
+    },
+    "No scans yet. Tap \"Scan a plant\" to identify your first one.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сè уште нема скенирања. Допрете „Скенирај растение“ за да го препознаете првото."
+          }
+        }
+      }
+    },
+    "No statistics yet": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сè уште нема статистика"
+          }
+        }
+      }
+    },
+    "Notification sent": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известувањето е испратено"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известувања"
+          }
+        }
+      }
+    },
+    "Notifications are turned off for Agrix in iOS Settings.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Известувањата за Agrix се исклучени во поставките на iOS."
+          }
+        }
+      }
+    },
+    "Nutrition": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хранлива вредност"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во ред"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исклучено"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вклучено"
+          }
+        }
+      }
+    },
+    "Open iOS Settings": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отвори поставки на iOS"
+          }
+        }
+      }
+    },
+    "Opens iOS Settings": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ги отвора поставките на iOS"
+          }
+        }
+      }
+    },
+    "Opens the Scan tab in disease mode": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Го отвора скенирањето за болести"
+          }
+        }
+      }
+    },
+    "Opens the scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Го отвора скенирањето"
+          }
+        }
+      }
+    },
+    "Origin": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потекло"
+          }
+        }
+      }
+    },
+    "Overcast": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Облачно"
+          }
+        }
+      }
+    },
+    "Partly cloudy": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делумно облачно"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лозинка"
+          }
+        }
+      }
+    },
+    "Phone": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Телефон"
+          }
+        }
+      }
+    },
+    "Phone (optional)": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Телефон (незадолжително)"
+          }
+        }
+      }
+    },
+    "Photograph a leaf, flower or fruit and Agrix tells you which plant it is, with a confidence score.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фотографирајте лист, цвет или плод и Agrix ќе ви каже кое растение е тоа, со процент на сигурност."
+          }
+        }
+      }
+    },
+    "Plant": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Растение"
+          }
+        }
+      }
+    },
+    "Plant ID": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Растение"
+          }
+        }
+      }
+    },
+    "Plant and disease ID": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Растенија и болести"
+          }
+        }
+      }
+    },
+    "Plant part": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дел од растението"
+          }
+        }
+      }
+    },
+    "Plant part: %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дел од растението: %@"
+          }
+        }
+      }
+    },
+    "Plant report": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Извештај за растение"
+          }
+        }
+      }
+    },
+    "Plant scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирање на растение"
+          }
+        }
+      }
+    },
+    "Plants": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Растенија"
+          }
+        }
+      }
+    },
+    "Plants scanned most often": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Најчесто скенирани растенија"
+          }
+        }
+      }
+    },
+    "Please enter a valid email address.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Внесете важечка е-пошта."
+          }
+        }
+      }
+    },
+    "Please enter your name.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Внесете го вашето име."
+          }
+        }
+      }
+    },
+    "Possible diseases": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можни болести"
+          }
+        }
+      }
+    },
+    "Precipitation": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Врнежи"
+          }
+        }
+      }
+    },
+    "Prevention": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Превенција"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Профил"
+          }
+        }
+      }
+    },
+    "Rain": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дожд"
+          }
+        }
+      }
+    },
+    "Recent scans": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последни скенирања"
+          }
+        }
+      }
+    },
+    "Reference photo of %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Референтна фотографија: %@"
+          }
+        }
+      }
+    },
+    "Reference photos": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Референтни фотографии"
+          }
+        }
+      }
+    },
+    "Reminder time": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време на потсетникот"
+          }
+        }
+      }
+    },
+    "Remove from favourites": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отстрани од омилени"
+          }
+        }
+      }
+    },
+    "Reopen Agrix to change the language": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворете ја Agrix повторно за да се смени јазикот"
+          }
+        }
+      }
+    },
+    "Results are estimates. Confirm important decisions with an agronomist.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резултатите се проценки. Важните одлуки потврдете ги со агроном."
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обиди се повторно"
+          }
+        }
+      }
+    },
+    "Sample photo: %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Примерна фотографија: %@"
+          }
+        }
+      }
+    },
+    "Sample photos": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Примерни фотографии"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зачувај"
+          }
+        }
+      }
+    },
+    "Save a scan and its results are counted here.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зачувајте скенирање и резултатите ќе се појават тука."
+          }
+        }
+      }
+    },
+    "Save scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зачувај"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зачувано"
+          }
+        }
+      }
+    },
+    "Saved scans appear here as pins.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зачуваните скенирања се појавуваат тука како пинови."
+          }
+        }
+      }
+    },
+    "Saving…": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Се зачувува…"
+          }
+        }
+      }
+    },
+    "Scan": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирање"
+          }
+        }
+      }
+    },
+    "Scan a plant": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирај растение"
+          }
+        }
+      }
+    },
+    "Scan again": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нов обид"
+          }
+        }
+      }
+    },
+    "Scan history": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Историја на скенирања"
+          }
+        }
+      }
+    },
+    "Scan not found": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирањето не е пронајдено"
+          }
+        }
+      }
+    },
+    "Scan type": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вид на скенирање"
+          }
+        }
+      }
+    },
+    "Scans": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирања"
+          }
+        }
+      }
+    },
+    "Scans per week": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирања по недела"
+          }
+        }
+      }
+    },
+    "Search crops": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пребарај култури"
+          }
+        }
+      }
+    },
+    "Searching this area…": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Се пребарува областа…"
+          }
+        }
+      }
+    },
+    "Season": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сезона"
+          }
+        }
+      }
+    },
+    "Security": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безбедност"
+          }
+        }
+      }
+    },
+    "Send test notification": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Испрати пробно известување"
+          }
+        }
+      }
+    },
+    "Sends a made-up alert about a disease near you": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Испраќа измислено предупредување за болест во близина"
+          }
+        }
+      }
+    },
+    "Sent. It arrives in about 3 seconds.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Испратено. Стигнува за околу 3 секунди."
+          }
+        }
+      }
+    },
+    "Set up Face ID or a passcode in iOS Settings to lock Agrix.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поставете Face ID или шифра во поставките на iOS за да ја заклучите Agrix."
+          }
+        }
+      }
+    },
+    "Share report as PDF": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сподели извештај како PDF"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи"
+          }
+        }
+      }
+    },
+    "Show on map": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи на мапа"
+          }
+        }
+      }
+    },
+    "Show password": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи лозинка"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Најави се"
+          }
+        }
+      }
+    },
+    "Sign in to see your scans and reminders.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Најавете се за да ги видите скенирањата и потсетниците."
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одјави се"
+          }
+        }
+      }
+    },
+    "Sign out of Agrix?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да се одјавите од Agrix?"
+          }
+        }
+      }
+    },
+    "Simple estimate from humidity and temperature, not agronomic advice.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Едноставна проценка според влажност и температура, а не агрономски совет."
+          }
+        }
+      }
+    },
+    "Simulate disease alert nearby": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симулирај болест во близина"
+          }
+        }
+      }
+    },
+    "Simulated alert": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симулирано предупредување"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прескокни"
+          }
+        }
+      }
+    },
+    "Skips the introduction": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Го прескокнува воведот"
+          }
+        }
+      }
+    },
+    "Skopje (default)": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопје (стандардно)"
+          }
+        }
+      }
+    },
+    "Snow": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снег"
+          }
+        }
+      }
+    },
+    "Some risk: water at the base and keep an eye on lower leaves.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одреден ризик: наводнувајте во коренот и следете ги долните листови."
+          }
+        }
+      }
+    },
+    "Something went wrong. Check your connection and retry.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нешто тргна наопаку. Проверете ја врската и обидете се повторно."
+          }
+        }
+      }
+    },
+    "Spinach": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спанаќ"
+          }
+        }
+      }
+    },
+    "Statistics": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Статистика"
+          }
+        }
+      }
+    },
+    "Store": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продавница"
+          }
+        }
+      }
+    },
+    "Sunlight": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сончева светлина"
+          }
+        }
+      }
+    },
+    "Take a photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фотографирај"
+          }
+        }
+      }
+    },
+    "Take your first photo in the Scan tab to get started.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За почеток, направете ја првата фотографија во „Скенирање“."
+          }
+        }
+      }
+    },
+    "Tap the heart on a crop to keep it here.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Допрете го срцето кај некоја култура за да ја зачувате тука."
+          }
+        }
+      }
+    },
+    "That photo could not be opened. Try another one.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фотографијата не може да се отвори. Обидете се со друга."
+          }
+        }
+      }
+    },
+    "The Agrix server has no Pl@ntNet API key, so scans use demo data.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Серверот на Agrix нема API-клуч за Pl@ntNet, па скенирањата користат демо-податоци."
+          }
+        }
+      }
+    },
+    "The Agrix server is not running, so scans use demo data.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Серверот на Agrix не работи, па скенирањата користат демо-податоци."
+          }
+        }
+      }
+    },
+    "The Pl@ntNet API key is missing or invalid.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-клучот за Pl@ntNet недостига или не е важечки."
+          }
+        }
+      }
+    },
+    "The camera isn't available on this device. Choose a photo from your library or try a sample.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камерата не е достапна на овој уред. Изберете фотографија или пробајте со пример."
+          }
+        }
+      }
+    },
+    "The email is your sign-in name and cannot be changed.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Со е-поштата се најавувате и таа не може да се промени."
+          }
+        }
+      }
+    },
+    "The password must have at least %lld characters.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лозинката мора да има најмалку %lld знаци."
+          }
+        }
+      }
+    },
+    "The photo could not be processed. Try another one.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фотографијата не може да се обработи. Обидете се со друга."
+          }
+        }
+      }
+    },
+    "The photo is too large.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фотографијата е преголема."
+          }
+        }
+      }
+    },
+    "The service is having trouble (error %lld). Please retry.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Услугата има проблем (грешка %lld). Обидете се повторно."
+          }
+        }
+      }
+    },
+    "The service sent a response Agrix could not read.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Услугата испрати одговор што Agrix не може да го прочита."
+          }
+        }
+      }
+    },
+    "This cannot be undone.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ова не може да се врати."
+          }
+        }
+      }
+    },
+    "This is a test. Follow-ups and reminders will look like this.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ова е проба. Вака ќе изгледаат проверките и потсетниците."
+          }
+        }
+      }
+    },
+    "Thunderstorm": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Грмотевици"
+          }
+        }
+      }
+    },
+    "Time for the follow-up. Look at the leaves again and repeat the treatment if the spots have spread.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време е за повторна проверка. Погледнете ги листовите и повторете го третманот ако дамките се прошириле."
+          }
+        }
+      }
+    },
+    "Time to water": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време за наводнување"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Денес"
+          }
+        }
+      }
+    },
+    "Tomato": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Домат"
+          }
+        }
+      }
+    },
+    "Top matches": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Најдобри совпаѓања"
+          }
+        }
+      }
+    },
+    "Treatment": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Третман"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обиди се повторно"
+          }
+        }
+      }
+    },
+    "Try another filter.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробајте со друг филтер."
+          }
+        }
+      }
+    },
+    "Turn on location for local weather": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вклучете локација за локално време"
+          }
+        }
+      }
+    },
+    "Turn on the app lock": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вклучете го заклучувањето"
+          }
+        }
+      }
+    },
+    "Uncertain: confirm with an agronomist": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Несигурно: потврдете со агроном"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Непознато"
+          }
+        }
+      }
+    },
+    "Unlock with %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отклучи со %@"
+          }
+        }
+      }
+    },
+    "Unlock your plant scans": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отклучете ги вашите скенирања"
+          }
+        }
+      }
+    },
+    "Use Agrix server": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користи сервер на Agrix"
+          }
+        }
+      }
+    },
+    "Use demo data": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користи демо-податоци"
+          }
+        }
+      }
+    },
+    "Use my location": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користи ја мојата локација"
+          }
+        }
+      }
+    },
+    "Vegetables": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зеленчук"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Верзија"
+          }
+        }
+      }
+    },
+    "View all": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи сè"
+          }
+        }
+      }
+    },
+    "Watering": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наводнување"
+          }
+        }
+      }
+    },
+    "Weather": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време"
+          }
+        }
+      }
+    },
+    "Weather is live. Identification goes through the Agrix server on your Mac (localhost:8080). If it is not running, scans use sample data.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Времето е во живо. Препознавањето оди преку серверот на Agrix на вашиот Mac (localhost:8080). Ако не работи, се користат примероци."
+          }
+        }
+      }
+    },
+    "Weather is live. No Pl@ntNet API key is set, so identification still uses sample data.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Времето е во живо. Не е поставен API-клуч за Pl@ntNet, па препознавањето сè уште користи примероци."
+          }
+        }
+      }
+    },
+    "Week starting": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недела од"
+          }
+        }
+      }
+    },
+    "Week starting %@": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недела од %@"
+          }
+        }
+      }
+    },
+    "Welcome back": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добре дојдовте"
+          }
+        }
+      }
+    },
+    "What are you growing today?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Што одгледувате денес?"
+          }
+        }
+      }
+    },
+    "What do you want to check?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Што сакате да проверите?"
+          }
+        }
+      }
+    },
+    "Which part of the plant is in the photo?": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кој дел од растението е на фотографијата?"
+          }
+        }
+      }
+    },
+    "Wind": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ветер"
+          }
+        }
+      }
+    },
+    "Yesterday": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вчера"
+          }
+        }
+      }
+    },
+    "Your location": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваша локација"
+          }
+        }
+      }
+    },
+    "Your photo": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваша фотографија"
+          }
+        }
+      }
+    },
+    "Your scans and profile are protected.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вашите скенирања и профил се заштитени."
+          }
+        }
+      }
+    },
+    "Your scans stay on this device.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скенирањата остануваат на овој уред."
+          }
+        }
+      }
+    },
+    "grower": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "одгледувачу"
+          }
+        }
+      }
+    },
+    "passcode": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "шифра"
+          }
+        }
+      }
+    },
+    "your plant": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вашето растение"
+          }
+        }
+      }
+    },
+    "°C": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

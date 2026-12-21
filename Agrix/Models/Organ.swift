@@ -11,6 +11,12 @@ nonisolated enum Organ: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: Self { self }
 
     var title: String {
-        self == .auto ? "Auto" : rawValue.capitalized
+        switch self {
+        case .auto: String(localized: "Auto")
+        case .leaf: String(localized: "Leaf")
+        case .flower: String(localized: "Flower")
+        case .fruit: String(localized: "Fruit")
+        case .bark: String(localized: "Bark")
+        }
     }
 }

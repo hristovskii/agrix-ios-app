@@ -11,13 +11,19 @@ nonisolated enum FungalRisk: String, Sendable {
         return .low
     }
 
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .high: String(localized: "High")
+        case .medium: String(localized: "Medium")
+        case .low: String(localized: "Low")
+        }
+    }
 
     var advice: String {
         switch self {
-        case .high: "Humid and mild: check leaves for spots today and avoid wetting foliage."
-        case .medium: "Some risk: water at the base and keep an eye on lower leaves."
-        case .low: "Conditions are unfavourable for fungal diseases right now."
+        case .high: String(localized: "Humid and mild: check leaves for spots today and avoid wetting foliage.")
+        case .medium: String(localized: "Some risk: water at the base and keep an eye on lower leaves.")
+        case .low: String(localized: "Conditions are unfavourable for fungal diseases right now.")
         }
     }
 }

@@ -59,7 +59,7 @@ struct HomeView: View {
     }
 
     private var displayName: String {
-        profiles.first { $0.email == settings.signedInEmail }?.displayName ?? "grower"
+        profiles.first { $0.email == settings.signedInEmail }?.displayName ?? String(localized: "grower")
     }
 
     @ViewBuilder
@@ -72,7 +72,7 @@ struct HomeView: View {
                 .background(Color.agrixSurfaceAlt, in: RoundedRectangle(cornerRadius: Radius.lg))
         case .loaded(let current):
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                WeatherRiskCard(weather: current, placeName: weather.usesDeviceLocation ? "Your location" : "Skopje (default)")
+                WeatherRiskCard(weather: current, placeName: weather.usesDeviceLocation ? String(localized: "Your location") : String(localized: "Skopje (default)"))
                 if container.location.authorizationStatus == .notDetermined {
                     Button("Use my location", systemImage: "location") {
                         container.location.requestPermission()

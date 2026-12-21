@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Text field with a visible label above it (placeholders alone vanish while typing).
 struct AuthField: View {
-    let label: String
+    let label: LocalizedStringKey
     @Binding var text: String
     var contentType: UITextContentType?
     var keyboard: UIKeyboardType = .default

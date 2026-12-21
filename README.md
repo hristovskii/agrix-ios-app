@@ -83,6 +83,10 @@ scripts/generate_requirements_map.sh
 
 The script fails if a requirement has no marker or a marker is not directly above a declaration.
 
+## Language
+
+The app is in English and Macedonian. It follows the iPhone's language, or choose one in **Profile › About › Language** and reopen the app. Names in live results come from Pl@ntNet, which has no Macedonian.
+
 ## Accessibility
 
 - Every icon-only button has a VoiceOver label; decorative images are hidden; the weather card and list rows read as one sentence each.

@@ -13,7 +13,7 @@ struct MatchRow: View {
                 Text(match.title)
                     .font(.agrixHeadline)
                     .foregroundStyle(Color.agrixTextPrimary)
-                Text(kind == .plant ? match.subtitle : "EPPO code \(match.subtitle)")
+                Text(kind == .plant ? match.subtitle : String(localized: "EPPO code \(match.subtitle)"))
                     .font(.agrixCallout)
                     .italic(kind == .plant)
                     .foregroundStyle(Color.agrixTextSecondary)

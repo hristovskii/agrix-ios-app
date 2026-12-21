@@ -10,11 +10,11 @@ nonisolated enum AuthError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .missingName: "Please enter your name."
-        case .invalidEmail: "Please enter a valid email address."
-        case .passwordTooShort: "The password must have at least \(MockAuthService.minimumPasswordLength) characters."
-        case .accountNotFound: "No account with this email on this device. Create one first."
-        case .accountExists: "An account with this email already exists. Sign in instead."
+        case .missingName: String(localized: "Please enter your name.")
+        case .invalidEmail: String(localized: "Please enter a valid email address.")
+        case .passwordTooShort: String(localized: "The password must have at least \(MockAuthService.minimumPasswordLength) characters.")
+        case .accountNotFound: String(localized: "No account with this email on this device. Create one first.")
+        case .accountExists: String(localized: "An account with this email already exists. Sign in instead.")
         }
     }
 }

@@ -60,6 +60,45 @@ struct PersistenceTests {
         #expect(crops[0].isFavorite)
     }
 
+    @Test func macedonianCropsMatchTheEnglishOnes() throws {
+        let english = try BundleJSON.decode([CropSeed].self, named: "crops")
+        let macedonian = try BundleJSON.decode([CropSeed].self, named: "crops_mk")
+        #expect(macedonian.map(\.id) == english.map(\.id))
+        #expect(macedonian.map(\.category) == english.map(\.category))
+        #expect(macedonian.map(\.culinaryUses.count) == english.map(\.culinaryUses.count))
+
+        let care = try BundleJSON.decode([String: DiseaseCare].self, named: "disease_care")
+        let careInMacedonian = try BundleJSON.decode([String: DiseaseCare].self, named: "disease_care_mk")
+        #expect(care.keys.sorted() == careInMacedonian.keys.sorted())
+    }
+
+    @Test func changingLanguageRefreshesCropsButKeepsFavourites() throws {
+        let context = container.mainContext
+        try LibrarySeeder.seedIfNeeded(context: context, settings: settings, language: "en")
+        let crop = try #require(try context.fetch(FetchDescriptor<Crop>()).first)
+        let name = crop.name
+        crop.isFavorite = true
+        crop.name = "text in the previous language"
+
+        try LibrarySeeder.seedIfNeeded(context: context, settings: settings, language: "en")
+        #expect(crop.name == "text in the previous language")
+        try LibrarySeeder.seedIfNeeded(context: context, settings: settings, language: "mk")
+        #expect(crop.name == name)
+        #expect(crop.isFavorite)
+        #expect(try context.fetchCount(FetchDescriptor<Crop>()) == 8)
+    }
+
+    @Test func macedonianTextsAndPluralsAreInTheApp() throws {
+        let path = try #require(Bundle.main.path(forResource: "mk", ofType: "lproj"))
+        let macedonian = try #require(Bundle(path: path))
+        #expect(macedonian.localizedString(forKey: "Scan a plant", value: nil, table: nil) == "Скенирај растение")
+        let format = macedonian.localizedString(forKey: "%lld scans", value: nil, table: nil)
+        let locale = Locale(identifier: "mk")
+        #expect(String(format: format, locale: locale, 1) == "1 скенирање")
+        #expect(String(format: format, locale: locale, 11) == "11 скенирања")
+        #expect(String(format: format, locale: locale, 21) == "21 скенирање")
+    }
+
     @Test func displayedMatchesDropZeroPercentButKeepTheBest() {
         func match(_ score: Double) -> IdentificationMatch {
             IdentificationMatch(title: "\(score)", subtitle: "", family: nil, score: score, referenceImageURLs: [])

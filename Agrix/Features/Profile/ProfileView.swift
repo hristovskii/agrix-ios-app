@@ -55,6 +55,7 @@ struct ProfileView: View {
                 }
 
                 Section {
+                    LanguagePicker()
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
                     LabeledContent("Plant and disease ID", value: "Pl@ntNet")
                     LabeledContent("Weather", value: "Open-Meteo")
@@ -64,6 +65,7 @@ struct ProfileView: View {
 
                 Section {
                     Button("Sign out", role: .destructive) { confirmSignOut = true }
+                        .foregroundStyle(Color.agrixError)  // the list-wide text style would hide the red
                         // Attached to the button so the iOS 26 popover points at it.
                         .confirmationDialog("Sign out of Agrix?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                             Button("Sign out", role: .destructive) { container.signOut() }
@@ -92,7 +94,7 @@ struct ProfileView: View {
                 .background(Color.agrixAccent, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(profile?.displayName ?? "Grower")
+                Text(profile?.displayName ?? String(localized: "Grower"))
                     .font(.agrixHeadline)
                     .foregroundStyle(Color.agrixTextPrimary)
                 Text(settings.signedInEmail ?? "")
@@ -105,14 +107,14 @@ struct ProfileView: View {
     }
 
     private var initials: String {
-        let words = (profile?.displayName ?? "Grower").split(separator: " ")
+        let words = (profile?.displayName ?? String(localized: "Grower")).split(separator: " ")
         return words.prefix(2).compactMap(\.first).map(String.init).joined().uppercased()
     }
 
     // MARK: Face ID
 
     private var securitySection: some View {
-        let method = container.biometrics.biometryName ?? "passcode"
+        let method = container.biometrics.biometryName ?? String(localized: "passcode")
         return Section {
             Toggle(isOn: faceIDBinding) {
                 Label("Lock with \(method)", systemImage: method == "Face ID" ? "faceid" : "lock")
@@ -135,7 +137,7 @@ struct ProfileView: View {
         } set: { isOn in
             guard isOn else { settings.faceIDEnabled = false; return }
             Task {
-                if await container.biometrics.authenticate(reason: "Turn on the app lock") {
+                if await container.biometrics.authenticate(reason: String(localized: "Turn on the app lock")) {
                     settings.faceIDEnabled = true
                 }
             }
@@ -144,13 +146,13 @@ struct ProfileView: View {
 
     private var dataFooter: String {
         if settings.useMockServices {
-            return "Identification and weather use bundled sample data, so the app works offline and without an API key."
+            return String(localized: "Identification and weather use bundled sample data, so the app works offline and without an API key.")
         }
         if settings.useAgrixServer {
-            return "Weather is live. Identification goes through the Agrix server on your Mac (localhost:8080). If it is not running, scans use sample data."
+            return String(localized: "Weather is live. Identification goes through the Agrix server on your Mac (localhost:8080). If it is not running, scans use sample data.")
         }
         return AppSecrets.plantNetAPIKey == nil
-            ? "Weather is live. No Pl@ntNet API key is set, so identification still uses sample data."
-            : "Identification uses Pl@ntNet and weather uses Open-Meteo."
+            ? String(localized: "Weather is live. No Pl@ntNet API key is set, so identification still uses sample data.")
+            : String(localized: "Identification uses Pl@ntNet and weather uses Open-Meteo.")
     }
 }

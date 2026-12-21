@@ -4,11 +4,17 @@ import SwiftUI
 // [REQ-7] Multiple views: crop library with categories, favourites and search
 struct LibraryView: View {
     enum Section: String, CaseIterable, Identifiable {
-        case fruits = "Fruits"
-        case vegetables = "Vegetables"
-        case favourites = "Favourites"
+        case fruits, vegetables, favourites
 
         var id: Self { self }
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .fruits: "Fruits"
+            case .vegetables: "Vegetables"
+            case .favourites: "Favourites"
+            }
+        }
     }
 
     @Environment(AppRouter.self) private var router
@@ -22,7 +28,7 @@ struct LibraryView: View {
             List {
                 // Inside the list (not a safe-area inset) so the large title stays visible.
                 Picker("Category", selection: $section) {
-                    ForEach(Section.allCases) { Text($0.rawValue) }
+                    ForEach(Section.allCases) { Text($0.title) }
                 }
                 .pickerStyle(.segmented)
                 .listRowInsets(EdgeInsets())
@@ -74,7 +80,7 @@ struct LibraryView: View {
             .scaledToFill()
             .frame(height: 120)
             .overlay(alignment: .leading) {
-                Text(section.rawValue)
+                Text(section.title)
                     .font(.agrixTitle)
                     .foregroundStyle(.white)
                     .padding(Spacing.md)

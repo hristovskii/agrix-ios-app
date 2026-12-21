@@ -4,7 +4,9 @@ import SwiftUI
 // [REQ-7] Multiple views: scan screen (mode, plant part, photo source)
 struct ScanView: View {
     /// Bundled photos for trying the app on the simulator, which has no camera.
-    private static let samplePhotos = ["tomato", "spinach", "broccoli", "carrot", "banana"]
+    private static let samplePhotos: [(image: String, name: LocalizedStringResource)] = [
+        ("tomato", "Tomato"), ("spinach", "Spinach"), ("broccoli", "Broccoli"), ("carrot", "Carrot"), ("banana", "Banana"),
+    ]
 
     @Environment(AppContainer.self) private var container
     @Environment(AppRouter.self) private var router
@@ -110,19 +112,19 @@ struct ScanView: View {
                 .font(.agrixHeadline)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: Spacing.sm) {
-                    ForEach(Self.samplePhotos, id: \.self) { name in
+                    ForEach(Self.samplePhotos, id: \.image) { photo in
                         Button {
-                            if let image = UIImage(named: name) {
+                            if let image = UIImage(named: photo.image) {
                                 model.identify(image, using: container)
                             }
                         } label: {
-                            Image(name)
+                            Image(photo.image)
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 88, height: 88)
                                 .clipShape(RoundedRectangle(cornerRadius: Radius.md))
                         }
-                        .accessibilityLabel("Sample photo: \(name.capitalized)")
+                        .accessibilityLabel("Sample photo: \(String(localized: photo.name))")
                         .accessibilityHint("Identifies this sample photo")
                     }
                 }
@@ -173,7 +175,7 @@ struct ScanView: View {
         if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
             model.identify(image, using: container)
         } else {
-            model.fail("That photo could not be opened. Try another one.")
+            model.fail(String(localized: "That photo could not be opened. Try another one."))
         }
     }
 }

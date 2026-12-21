@@ -100,5 +100,5 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Polish: uncertain diseases no longer look healthy, scans at one spot share a pin with a menu, dates on Home, no 0 % matches, red delete buttons, a way to turn location on, no page jump when the weather refreshes
 - [x] Checked in the simulator: favourites filter, both ways to delete, deleted scans send no reminder, location denied
 - [x] Statistics (Swift Charts), notes on scans, sharing a report as PDF; stores from earlier versions open with their scans intact
-- [ ] Macedonian
+- [x] Macedonian: every text, crops, disease advice, demo results, notifications and permission messages; language choice in Profile; every main screen checked
 - [ ] Dark mode

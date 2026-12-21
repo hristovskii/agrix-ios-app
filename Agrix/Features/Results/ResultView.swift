@@ -67,8 +67,8 @@ struct ResultView: View {
     }
 
     private var saveTitle: String {
-        if savedRecord != nil { return "Saved" }
-        return isSaving ? "Saving…" : "Save scan"
+        if savedRecord != nil { return String(localized: "Saved") }
+        return isSaving ? String(localized: "Saving…") : String(localized: "Save scan")
     }
 
     // [REQ-1] Location: a saved scan stores the GPS position where it was taken

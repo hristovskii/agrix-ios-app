@@ -57,6 +57,8 @@ Derived: `ScanRecord.topMatch`, `isDiseased` (`kind == .disease && topMatch.scor
 | `signedInEmail` | String? | nil |
 | `useMockServices` | Bool | true |
 | `useAgrixServer` | Bool | false |
+| `librarySeedLanguage` | String (language of the crop texts in SwiftData) | en |
+| `AppleLanguages` | iOS's own key for the app's language, written by the language choice in Profile | not set |
 | `faceIDEnabled` | Bool | false |
 | `notificationsEnabled` | Bool | false |
 | `wateringReminderEnabled` | Bool | false |

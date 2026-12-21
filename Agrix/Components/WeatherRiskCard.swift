@@ -38,9 +38,9 @@ struct WeatherRiskCard: View {
                     .accessibilityHidden(true)
             }
             rowLayout {
-                metric("humidity", "Humidity", "\(Int(weather.humidity))%")
-                metric("wind", "Wind", "\(Int(weather.windKmh.rounded())) km/h")
-                metric("cloud.rain", "Precipitation", "\(weather.precipitationMM.formatted(.number.precision(.fractionLength(1)))) mm")
+                metric("humidity", String(localized: "Humidity"), "\(Int(weather.humidity))%")
+                metric("wind", String(localized: "Wind"), String(localized: "\(Int(weather.windKmh.rounded())) km/h"))
+                metric("cloud.rain", String(localized: "Precipitation"), String(localized: "\(weather.precipitationMM.formatted(.number.precision(.fractionLength(1)))) mm"))
             }
             riskSection
         }

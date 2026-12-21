@@ -13,7 +13,7 @@ struct ScanResultContent: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             photo
             if usedMock {
-                MockBanner(text: "Demo result from bundled sample data, not an analysis of this photo.")
+                MockBanner(text: String(localized: "Demo result from bundled sample data, not an analysis of this photo."))
             }
             section(kind == .plant ? "Top matches" : "Possible diseases") {
                 ForEach(IdentificationMatch.displayed(matches), id: \.self) { match in
@@ -43,7 +43,7 @@ struct ScanResultContent: View {
             .accessibilityLabel("Your photo")
     }
 
-    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+    private func section(_ title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(title)
                 .font(.agrixTitle3)
@@ -74,7 +74,7 @@ struct ScanResultContent: View {
                     RemoteImage(url: URL(string: url))
                         .frame(width: 140, height: 140)
                         .clipShape(RoundedRectangle(cornerRadius: Radius.md))
-                        .accessibilityLabel("Reference photo of \(topMatch?.title ?? "the match")")
+                        .accessibilityLabel("Reference photo of \(topMatch?.title ?? "")")
                 }
             }
         }

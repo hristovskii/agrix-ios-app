@@ -39,3 +39,5 @@
 | 35 | 2026-12-21 | Scans within about 10 m share one map pin with a count and a menu. | Scans from one garden covered each other, so only one could be opened. |
 | 36 | 2026-12-21 | Charts use one green with every bar named and numbered; no colour-coded series. | The app's green and orange are too close for red-green colour blindness (delta E 5.1; 8 is the target). |
 | 37 | 2026-12-21 | The PDF is one page that grows with long notes, and is only rendered when the user picks a share target. | Nothing is cut off, and opening a scan stays fast. |
+| 38 | 2026-12-21 | The language is chosen in Profile and applies after reopening the app. | iOS loads texts at launch, and the link to iOS Settings did not reliably open the app's own page. |
+| 39 | 2026-12-21 | Live plant and disease names stay in English and Latin; a saved scan keeps the names it was saved with. | Pl@ntNet has no Macedonian (`/v2/languages`), and inventing names for a diagnosis would be unsafe. |

@@ -104,7 +104,7 @@ struct StatisticsView: View {
         date.formatted(.dateTime.day().month(.defaultDigits))
     }
 
-    private func ranking(_ title: String, _ items: [ScanStatistics.Ranked], empty: String) -> some View {
+    private func ranking(_ title: LocalizedStringKey, _ items: [ScanStatistics.Ranked], empty: LocalizedStringKey) -> some View {
         card(title) {
             if items.isEmpty {
                 Text(empty)
@@ -132,7 +132,7 @@ struct StatisticsView: View {
         .accessibilityValue("\(count) scans")
     }
 
-    private func card(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+    private func card(_ title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(title)
                 .font(.agrixHeadline)

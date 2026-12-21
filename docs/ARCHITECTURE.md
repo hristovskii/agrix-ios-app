@@ -133,3 +133,7 @@ Photo sources: `CameraPicker` (shown only when `UIImagePickerController.isSource
 
 - `ConfidenceRingView(score:)`: a background ring plus a trimmed `Circle` stroked with an `AngularGradient` (error → accent → confidence fill). `trim(to:)` animates from 0 to the score, and the percentage counts up through an `Animatable` text modifier. Accessibility element: "Confidence 87 percent". With reduce motion, the final value shows with no animation.
 - `ScanPulseView`: three concentric circles scaling and fading in a `TimelineView(.animation)` loop, plus a rotating sweep gradient over a leaf SF Symbol. Labelled "Identifying, please wait". With reduce motion, it shows a static ring and a `ProgressView`.
+
+## Languages
+
+English is the source language, Macedonian the translation. UI texts are in `Resources/Localizable.xcstrings`, permission messages in `InfoPlist.xcstrings`. Views use literals (`Text("…")`, `LocalizedStringKey` parameters); code that returns a `String` uses `String(localized:)`. `BundleJSON` prefers `name_mk.json` over `name.json` when the app runs in Macedonian, which covers crops, disease advice and demo results. `LibrarySeeder` rewrites the crop texts in SwiftData when the language changes and keeps favourites.

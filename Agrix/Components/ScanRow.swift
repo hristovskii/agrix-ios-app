@@ -17,7 +17,7 @@ struct ScanRow: View {
                 .clipShape(RoundedRectangle(cornerRadius: Radius.sm))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(scan.topMatch?.title ?? "No match")
+                Text(scan.topMatch?.title ?? String(localized: "No match"))
                     .font(.agrixHeadline)
                     .foregroundStyle(Color.agrixTextPrimary)
                     // Two lines keep the list scannable; at accessibility sizes the full name matters more.

@@ -4,11 +4,17 @@ import SwiftUI
 // [REQ-7] Multiple views: scan history with filters
 struct HistoryView: View {
     enum Filter: String, CaseIterable, Identifiable {
-        case all = "All"
-        case plants = "Plants"
-        case diseases = "Diseases"
+        case all, plants, diseases
 
         var id: Self { self }
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .all: "All"
+            case .plants: "Plants"
+            case .diseases: "Diseases"
+            }
+        }
 
         var kind: ScanKind? {
             switch self {
@@ -27,7 +33,7 @@ struct HistoryView: View {
         HistoryList(kind: filter.kind, favouritesOnly: favouritesOnly)
             .safeAreaInset(edge: .top) {
                 Picker("Show", selection: $filter) {
-                    ForEach(Filter.allCases) { Text($0.rawValue) }
+                    ForEach(Filter.allCases) { Text($0.title) }
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, Spacing.md)
@@ -120,8 +126,8 @@ private struct HistoryList: View {
     }
 
     private static func title(for day: Date) -> String {
-        if Calendar.current.isDateInToday(day) { return "Today" }
-        if Calendar.current.isDateInYesterday(day) { return "Yesterday" }
+        if Calendar.current.isDateInToday(day) { return String(localized: "Today") }
+        if Calendar.current.isDateInYesterday(day) { return String(localized: "Yesterday") }
         return day.formatted(.dateTime.weekday(.wide).day().month(.wide))
     }
 }

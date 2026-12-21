@@ -1,3 +1,4 @@
+import Foundation
 import MapKit
 
 /// A shop found near the map's visible area.
@@ -23,7 +24,7 @@ enum AgroStoreSearch {
             guard let response = try? await MKLocalSearch(request: request).start() else { continue }
             for item in response.mapItems {
                 let coordinate = item.placemark.coordinate
-                let name = item.name ?? "Store"
+                let name = item.name ?? String(localized: "Store")
                 let id = "\(name)|\(coordinate.latitude)|\(coordinate.longitude)"
                 found[id] = AgroStore(id: id, name: name, coordinate: coordinate)
             }

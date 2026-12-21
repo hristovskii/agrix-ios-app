@@ -7,7 +7,7 @@ struct LockView: View {
     @State private var failed = false
     @State private var isAuthenticating = false
 
-    private var methodName: String { container.biometrics.biometryName ?? "passcode" }
+    private var methodName: String { container.biometrics.biometryName ?? String(localized: "passcode") }
 
     var body: some View {
         VStack(spacing: Spacing.lg) {
@@ -52,7 +52,7 @@ struct LockView: View {
         guard !isAuthenticating else { return }
         isAuthenticating = true
         defer { isAuthenticating = false }
-        if await container.biometrics.authenticate(reason: "Unlock your plant scans") {
+        if await container.biometrics.authenticate(reason: String(localized: "Unlock your plant scans")) {
             container.isLocked = false
         } else {
             failed = true

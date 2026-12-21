@@ -7,8 +7,8 @@ nonisolated enum CropCategory: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .fruit: "Fruits"
-        case .vegetable: "Vegetables"
+        case .fruit: String(localized: "Fruits")
+        case .vegetable: String(localized: "Vegetables")
         }
     }
 }
@@ -35,37 +35,39 @@ final class Crop {
     var remoteImageURL: String?
     var isFavorite: Bool
 
-    init(
-        id: Int,
-        name: String,
-        category: CropCategory,
-        summary: String,
-        scientificName: String,
-        family: String,
-        originRegion: String,
-        harvestSeason: String,
-        watering: String,
-        sunlight: String,
-        nutritionalInfo: String,
-        culinaryUses: [String],
-        localImageName: String?,
-        remoteImageURL: String?
-    ) {
-        self.id = id
-        self.name = name
-        self.categoryRaw = category.rawValue
-        self.summary = summary
-        self.scientificName = scientificName
-        self.family = family
-        self.originRegion = originRegion
-        self.harvestSeason = harvestSeason
-        self.watering = watering
-        self.sunlight = sunlight
-        self.nutritionalInfo = nutritionalInfo
-        self.culinaryUses = culinaryUses
-        self.localImageName = localImageName
-        self.remoteImageURL = remoteImageURL
-        self.isFavorite = false
+    init(seed: CropSeed) {
+        id = seed.id
+        categoryRaw = seed.category.rawValue
+        isFavorite = false
+        name = seed.name
+        summary = seed.summary
+        scientificName = seed.scientificName
+        family = seed.family
+        originRegion = seed.originRegion
+        harvestSeason = seed.harvestSeason
+        watering = seed.watering
+        sunlight = seed.sunlight
+        nutritionalInfo = seed.nutritionalInfo
+        culinaryUses = seed.culinaryUses
+        localImageName = seed.localImageName
+        remoteImageURL = seed.remoteImageURL
+    }
+
+    /// Takes over new texts from crops.json without touching the user's favourite flag.
+    func update(from seed: CropSeed) {
+        categoryRaw = seed.category.rawValue
+        name = seed.name
+        summary = seed.summary
+        scientificName = seed.scientificName
+        family = seed.family
+        originRegion = seed.originRegion
+        harvestSeason = seed.harvestSeason
+        watering = seed.watering
+        sunlight = seed.sunlight
+        nutritionalInfo = seed.nutritionalInfo
+        culinaryUses = seed.culinaryUses
+        localImageName = seed.localImageName
+        remoteImageURL = seed.remoteImageURL
     }
 
     var category: CropCategory { CropCategory(rawValue: categoryRaw) ?? .vegetable }

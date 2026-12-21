@@ -41,6 +41,10 @@ final class SettingsStore {
     var librarySeedVersion: Int {
         didSet { defaults.set(librarySeedVersion, forKey: Key.librarySeedVersion) }
     }
+    /// Language of the crop texts now in SwiftData.
+    var librarySeedLanguage: String {
+        didSet { defaults.set(librarySeedLanguage, forKey: Key.librarySeedLanguage) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -59,6 +63,7 @@ final class SettingsStore {
         wateringReminderMinutes = defaults.integer(forKey: Key.wateringReminderMinutes)
         followUpDelaySeconds = defaults.integer(forKey: Key.followUpDelaySeconds)
         librarySeedVersion = defaults.integer(forKey: Key.librarySeedVersion)
+        librarySeedLanguage = defaults.string(forKey: Key.librarySeedLanguage) ?? "en"
     }
 
     private enum Key {
@@ -72,5 +77,6 @@ final class SettingsStore {
         static let wateringReminderMinutes = "wateringReminderMinutes"
         static let followUpDelaySeconds = "followUpDelaySeconds"
         static let librarySeedVersion = "librarySeedVersion"
+        static let librarySeedLanguage = "librarySeedLanguage"
     }
 }

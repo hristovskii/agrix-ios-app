@@ -34,15 +34,15 @@ nonisolated enum APIError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .badRequest: "The photo could not be processed. Try another one."
-        case .unauthorized: "The Pl@ntNet API key is missing or invalid."
-        case .notFound: "No plant recognised. Try a closer, well-lit photo of one leaf, flower or fruit."
-        case .payloadTooLarge: "The photo is too large."
-        case .rateLimited: "Daily identification quota reached. Try again tomorrow or turn on mock services."
+        case .badRequest: String(localized: "The photo could not be processed. Try another one.")
+        case .unauthorized: String(localized: "The Pl@ntNet API key is missing or invalid.")
+        case .notFound: String(localized: "No plant recognised. Try a closer, well-lit photo of one leaf, flower or fruit.")
+        case .payloadTooLarge: String(localized: "The photo is too large.")
+        case .rateLimited: String(localized: "Daily identification quota reached. Try again tomorrow or turn on demo data.")
         case .service(let reason): reason
-        case .server(let code): "The service is having trouble (error \(code)). Please retry."
-        case .network: "Something went wrong. Check your connection and retry."
-        case .decoding: "The service sent a response Agrix could not read."
+        case .server(let code): String(localized: "The service is having trouble (error \(code)). Please retry.")
+        case .network: String(localized: "Something went wrong. Check your connection and retry.")
+        case .decoding: String(localized: "The service sent a response Agrix could not read.")
         }
     }
 }

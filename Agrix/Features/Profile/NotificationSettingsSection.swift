@@ -20,7 +20,7 @@ struct NotificationSettingsSection: View {
     @State private var permissionDenied = false
     @State private var sentMessage: String?
 
-    private static let followUpChoices = [
+    private static let followUpChoices: [(seconds: Int, label: LocalizedStringKey)] = [
         (seconds: 10, label: "10 seconds (demo)"),
         (seconds: 60, label: "1 minute"),
         (seconds: 86_400, label: "1 day"),
@@ -103,7 +103,7 @@ struct NotificationSettingsSection: View {
 
     private func send(_ schedule: () async -> Void) async {
         await schedule()
-        sentMessage = "Sent. It arrives in about 3 seconds."
-        AccessibilityNotification.Announcement("Notification sent").post()
+        sentMessage = String(localized: "Sent. It arrives in about 3 seconds.")
+        AccessibilityNotification.Announcement(String(localized: "Notification sent")).post()
     }
 }

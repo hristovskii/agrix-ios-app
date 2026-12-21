@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import UserNotifications
 
@@ -74,7 +75,7 @@ final class AppContainer {
         }
         await notifications.scheduleFollowUp(
             for: scan.id,
-            diseaseName: scan.topMatch?.title ?? "your plant",
+            diseaseName: scan.topMatch?.title ?? String(localized: "your plant"),
             after: settings.followUpDelaySeconds
         )
     }
@@ -111,12 +112,12 @@ final class AppContainer {
         if settings.useMockServices { return nil }
         if settings.useAgrixServer {
             return switch serverMode {
-            case .unreachable: "The Agrix server is not running, so scans use demo data."
-            case .demo: "The Agrix server has no Pl@ntNet API key, so scans use demo data."
+            case .unreachable: String(localized: "The Agrix server is not running, so scans use demo data.")
+            case .demo: String(localized: "The Agrix server has no Pl@ntNet API key, so scans use demo data.")
             case .live, nil: nil
             }
         }
-        return AppSecrets.plantNetAPIKey == nil ? "No Pl@ntNet API key is set, so scans use demo data." : nil
+        return AppSecrets.plantNetAPIKey == nil ? String(localized: "No Pl@ntNet API key is set, so scans use demo data.") : nil
     }
 
     func plantIdentifier(for source: IdentificationSource) -> any PlantIdentificationService {

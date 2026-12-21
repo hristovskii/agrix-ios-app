@@ -96,7 +96,7 @@ struct ScanMapView: View {
     }
 
     private func title(of place: ScanPlace) -> String {
-        place.scans.count == 1 ? place.scans[0].topMatch?.title ?? "Scan" : "\(place.scans.count) scans"
+        place.scans.count == 1 ? place.scans[0].topMatch?.title ?? String(localized: "Scan") : String(localized: "\(place.scans.count) scans")
     }
 
     @ViewBuilder
@@ -115,7 +115,7 @@ struct ScanMapView: View {
                     Button {
                         router.mapPath.append(.scan(scan.id))
                     } label: {
-                        Label(scan.topMatch?.title ?? "Scan", systemImage: scan.finding.symbol)
+                        Label(scan.topMatch?.title ?? String(localized: "Scan"), systemImage: scan.finding.symbol)
                         Text(scan.createdAt, format: .dateTime.day().month().hour().minute())
                     }
                 }
@@ -133,7 +133,7 @@ struct ScanMapView: View {
             legendItem(color: finding.color, symbol: finding.symbol, text: finding.title)
         }
         if showStores {
-            legendItem(color: .agrixPrimaryVariant, symbol: "storefront", text: "Store")
+            legendItem(color: .agrixPrimaryVariant, symbol: "storefront", text: String(localized: "Store"))
         }
     }
 
@@ -152,8 +152,8 @@ struct ScanMapView: View {
     }
 
     private var storeStatus: String {
-        if isSearching { return "Searching this area…" }
-        return stores.isEmpty ? "No agro or garden stores found in this area." : "\(stores.count) stores in this area."
+        if isSearching { return String(localized: "Searching this area…") }
+        return stores.isEmpty ? String(localized: "No agro or garden stores found in this area.") : String(localized: "\(stores.count) stores in this area.")
     }
 
     private var storeSearchKey: String {

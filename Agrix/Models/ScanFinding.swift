@@ -9,9 +9,9 @@ enum ScanFinding: CaseIterable {
 
     var title: String {
         switch self {
-        case .plant: "Plant"
-        case .disease: "Disease found"
-        case .uncertainDisease: "Disease uncertain"
+        case .plant: String(localized: "Plant")
+        case .disease: String(localized: "Disease found")
+        case .uncertainDisease: String(localized: "Disease uncertain")
         }
     }
 
