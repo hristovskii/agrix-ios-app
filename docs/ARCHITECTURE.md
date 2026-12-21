@@ -103,7 +103,9 @@ protocol AuthService {
 
 - `RootView` is a gate. It shows `LockView` when Face ID is enabled and the app is locked; otherwise `OnboardingView`, then `AuthView` (until `settings.signedInEmail != nil`), then `MainTabView`.
 - `MainTabView` has a `TabView(selection: $router.selectedTab)`, and each tab owns a `NavigationStack(path:)`. Routes are a `Hashable` enum (`.scan(UUID)`, `.crop(Int)`, `.history`, …) mapped with `navigationDestination(for:)`.
-- `AppRouter` (`@Observable`): `selectedTab`, `homePath`, `mapPath`, … and `open(scanID:)`, which switches to Home and appends `.history` and `.scan(id)`.
+- `AppRouter` (`@Observable`): `selectedTab`, one `[Route]` path per tab (`homePath`, `mapPath`, `libraryPath`, `profilePath`), `startScan(kind:)` for the crop "Check for disease" shortcut, and (Phase 6) `open(scanID:)`, which switches to Home and appends `.history` and `.scan(id)`.
+- `Route` (`history`, `scan(UUID)`, `crop(Int)`) is resolved by `.agrixDestinations()`, so every stack can show every screen. Detail screens take an id and use `@Query` with an id predicate, so a deleted record shows "not found" instead of crashing.
+- History filters with a `#Predicate` on `kindRaw`/`isFavorite` (rebuilt when the filter changes); the Library filters its 8 crops in memory because search needs substring matching anyway.
 - Notification tap: `NotificationService` is the `UNUserNotificationCenterDelegate`. `didReceive` reads `userInfo["scanID"]` and calls `router.open(scanID:)`. `willPresent` returns `[.banner, .sound, .list]`.
 - URL: `RootView.onOpenURL` parses `agrix://scan/<uuid>` and calls the same `router.open(scanID:)`. If the app is locked, the route is applied after unlock.
 - Face ID lock: `scenePhase == .background` sets `isLocked = true` when Face ID is enabled; `RootView` shows `LockView`, which calls `BiometricService.authenticate()` on appear.

@@ -42,11 +42,14 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build gate, commit
 
 ## Phase 4 — History, favourites, Library
-- [ ] History: grouped by day, filter, swipe to delete, favourites
-- [ ] Scan detail
-- [ ] Library list (Fruits / Vegetables / Favourites, search) and crop detail with Kingfisher
-- [ ] Home: recent scans, weather + risk card
-- [ ] Build gate, commit
+- [x] History: grouped by day, filter, swipe to delete, favourites
+- [x] Scan detail
+- [x] Library list (Fruits / Vegetables / Favourites, search) and crop detail with Kingfisher
+- [x] Home: recent scans, weather + risk card
+- [x] `Route` enum + per-tab paths in `AppRouter`; "Check for disease" on a crop opens Scan in disease mode
+- [x] Favourite/delete edits saved immediately (`ModelContext.saveNow`); PublicSans Italic bundled for scientific names
+- [x] Checked in the simulator: Home weather card, History, scan detail with location, Library (Kingfisher images), crop favourite stored
+- [x] Build gate, commit
 
 ## Phase 5 — Map
 - [ ] `Map` with `UserAnnotation`, scan pins coloured by health, tap → detail

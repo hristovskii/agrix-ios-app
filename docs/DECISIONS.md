@@ -19,3 +19,6 @@
 | 15 | 2026-12-21 | Light appearance only (`.preferredColorScheme(.light)`); iPhone only, portrait. | The Flutter palette has no dark variant; it keeps contrast predictable. |
 | 16 | 2026-12-21 | `textMuted` is #6B6B6B instead of Flutter's #9A9A9A. | #9A9A9A is 2.6:1 on the background; #6B6B6B is about 4.9:1 (WCAG AA). |
 | 17 | 2026-12-21 | Enums used in queries (`ScanRecord.kindRaw`, `Crop.categoryRaw`) are stored as raw strings; value types are marked `nonisolated`. | `#Predicate` cannot reliably compare enum properties; with MainActor default isolation, value types used by SwiftData must not be actor-isolated. |
+| 18 | 2026-12-21 | Favourite toggles and deletes call `ModelContext.saveNow()` instead of relying on autosave. | In testing, a favourite was lost when the app was killed before autosave ran. |
+| 19 | 2026-12-21 | Home never triggers the location prompt: it shows Skopje weather with a "Use my location" button until permission is granted; the first prompt otherwise comes from saving a scan. | Ask for permission when its benefit is visible, not at launch. |
+| 20 | 2026-12-21 | Segmented filters sit inside the List (Library) or use an inline title (History). | A `safeAreaInset` bar hid the large navigation title on iOS 26. |

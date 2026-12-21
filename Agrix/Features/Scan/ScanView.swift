@@ -7,6 +7,7 @@ struct ScanView: View {
     private static let samplePhotos = ["tomato", "spinach", "broccoli", "carrot", "banana"]
 
     @Environment(AppContainer.self) private var container
+    @Environment(AppRouter.self) private var router
     @State private var model = ScanViewModel()
     @State private var showCamera = false
     @State private var libraryItem: PhotosPickerItem?
@@ -41,6 +42,13 @@ struct ScanView: View {
             .fullScreenCover(isPresented: $showCamera) {
                 CameraPicker { model.identify($0, using: container) }
                     .ignoresSafeArea()
+            }
+            .onChange(of: router.requestedScanKind, initial: true) { _, kind in
+                // "Check for disease" on a crop preselects the mode.
+                guard let kind else { return }
+                model.kind = kind
+                model.organ = .leaf
+                router.requestedScanKind = nil
             }
             .onChange(of: libraryItem) { _, item in
                 guard let item else { return }

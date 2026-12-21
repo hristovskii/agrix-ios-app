@@ -1,6 +1,14 @@
+import Foundation
 import Observation
 
-/// App-wide navigation state: the selected tab now, deep-link routes in later phases.
+/// Screens that can be pushed onto any tab's navigation stack.
+enum Route: Hashable {
+    case history
+    case scan(UUID)
+    case crop(Int)
+}
+
+/// App-wide navigation state: the selected tab, each tab's stack, and cross-tab requests.
 @Observable
 final class AppRouter {
     enum Tab: Hashable {
@@ -8,4 +16,15 @@ final class AppRouter {
     }
 
     var selectedTab: Tab = .home
+    var homePath: [Route] = []
+    var mapPath: [Route] = []
+    var libraryPath: [Route] = []
+    var profilePath: [Route] = []
+    /// Set by "Check for disease" on a crop; the Scan tab applies it once and clears it.
+    var requestedScanKind: ScanKind?
+
+    func startScan(kind: ScanKind) {
+        requestedScanKind = kind
+        selectedTab = .scan
+    }
 }

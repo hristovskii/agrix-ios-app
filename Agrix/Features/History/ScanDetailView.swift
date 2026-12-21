@@ -1,0 +1,79 @@
+import SwiftData
+import SwiftUI
+
+// [REQ-7] Multiple views: detail of a saved scan (also the deep-link target)
+struct ScanDetailView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Query private var matches: [ScanRecord]
+    @State private var confirmDelete = false
+
+    init(scanID: UUID) {
+        _matches = Query(filter: #Predicate<ScanRecord> { $0.id == scanID })
+    }
+
+    var body: some View {
+        if let scan = matches.first {
+            content(scan)
+        } else {
+            ContentUnavailableView("Scan not found", systemImage: "questionmark.folder", description: Text("It may have been deleted."))
+        }
+    }
+
+    private func content(_ scan: ScanRecord) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                details(scan)
+                ScanResultContent(kind: scan.kind, imageData: scan.imageData, matches: scan.matches, usedMock: scan.usedMock)
+                Button("Delete scan", systemImage: "trash", role: .destructive) {
+                    confirmDelete = true
+                }
+                .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity)
+            }
+            .padding(Spacing.md)
+        }
+        .background(Color.agrixBackground)
+        .navigationTitle(scan.kind == .plant ? "Plant scan" : "Disease scan")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    scan.isFavorite.toggle()
+                    modelContext.saveNow()
+                } label: {
+                    Image(systemName: scan.isFavorite ? "heart.fill" : "heart")
+                        .foregroundStyle(scan.isFavorite ? Color.agrixError : Color.agrixPrimary)
+                }
+                .accessibilityLabel(scan.isFavorite ? "Remove from favourites" : "Add to favourites")
+            }
+        }
+        .confirmationDialog("Delete this scan?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                modelContext.delete(scan)
+                modelContext.saveNow()
+                dismiss()
+            }
+        } message: {
+            Text("This cannot be undone.")
+        }
+    }
+
+    private func details(_ scan: ScanRecord) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Label(scan.createdAt.formatted(date: .long, time: .shortened), systemImage: "calendar")
+            Label("Plant part: \(scan.organ.title)", systemImage: "leaf")
+            if let latitude = scan.latitude, let longitude = scan.longitude {
+                Label(String(format: "%.4f, %.4f", latitude, longitude), systemImage: "location")
+                    .accessibilityLabel("Location saved")
+            } else {
+                Label("No location saved", systemImage: "location.slash")
+            }
+        }
+        .font(.agrixCallout)
+        .foregroundStyle(Color.agrixTextSecondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Spacing.md)
+        .background(Color.agrixSurfaceAlt, in: RoundedRectangle(cornerRadius: Radius.md))
+    }
+}

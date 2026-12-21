@@ -31,6 +31,7 @@ struct ResultView: View {
                 Button {
                     isFavorite.toggle()
                     savedRecord?.isFavorite = isFavorite
+                    modelContext.saveNow()
                 } label: {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
                         .foregroundStyle(isFavorite ? Color.agrixError : Color.agrixPrimary)
