@@ -1,0 +1,73 @@
+# Agrix iOS — Plan
+
+Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a commit, and a report.
+
+## Phase 0 — Recon and docs
+- [x] Read the Flutter app, backend models/controllers, and website copy
+- [x] Check the Pl@ntNet and Open-Meteo docs
+- [x] Record Xcode 27.3 and the iPhone 17 Pro (iOS 26.5) simulator
+- [x] CLAUDE.md, SPEC, ARCHITECTURE, API_CONTRACTS, PLAN, DECISIONS, README
+
+## Phase 1 — Foundation
+- [x] `git init`, `.gitignore` (Secrets.xcconfig, DerivedData, build/, xcuserdata, .DS_Store)
+- [x] Hand-written `Agrix.xcodeproj` (template Swift settings, folder-synchronized groups, app + test target, shared scheme)
+- [x] Kingfisher SPM reference (check the current version with Context7), resolve packages
+- [x] `Config/Secrets.example.xcconfig` + gitignored `Secrets.xcconfig`, `Info.plist` with `PlantNetAPIKey`, `UIAppFonts`
+- [x] `INFOPLIST_KEY_*` usage descriptions (camera, photo library, location when in use, Face ID) for Debug and Release
+- [x] Theme: colours, PublicSans fonts (Dynamic Type), spacing, radius
+- [x] Asset catalog: logo, crop images, AppIcon, accent colour
+- [x] `AgrixApp`, `ModelContainer`, `SettingsStore`, `AppContainer`, `AppRouter`, `MainTabView` with placeholder screens
+- [x] SwiftData models moved here from Phase 2 (`ModelContainer` needs a schema)
+- [x] Verify that a new file under `Agrix/` is compiled without pbxproj edits
+- [x] Build gate, commit
+
+## Phase 2 — Services and data
+- [ ] `crops.json` (8 crops), `disease_care.json`, `LibrarySeeder`
+- [ ] Mock JSON files (identical to API_CONTRACTS)
+- [ ] `APIClient`, `MultipartFormData`, `APIError`, `AppSecrets`
+- [ ] Plant / Disease identification: protocol + Mock + Live
+- [ ] Weather: protocol + Mock + Live, `FungalRisk`
+- [ ] `LocationService`, `AuthService` (mock)
+- [ ] Tests: decoding fixtures, fungal risk, multipart body
+- [ ] Build + test gate, commit
+
+## Phase 3 — Scan flow
+- [ ] Mode + organ picker, camera availability check
+- [ ] `CameraPicker` (UIImagePickerController), PhotosPicker, sample images
+- [ ] `ScanPulseView` (REQ-5)
+- [ ] Result screen with `ConfidenceRingView` (REQ-5), Kingfisher reference images, care text, mock banner
+- [ ] Save with GPS coordinates, favourite
+- [ ] Build gate, commit
+
+## Phase 4 — History, favourites, Library
+- [ ] History: grouped by day, filter, swipe to delete, favourites
+- [ ] Scan detail
+- [ ] Library list (Fruits / Vegetables / Favourites, search) and crop detail with Kingfisher
+- [ ] Home: recent scans, weather + risk card
+- [ ] Build gate, commit
+
+## Phase 5 — Map
+- [ ] `Map` with `UserAnnotation`, scan pins coloured by health, tap → detail
+- [ ] "Nearby agro stores" toggle via `MKLocalSearch`
+- [ ] Build gate, commit
+
+## Phase 6 — Notifications and deep links
+- [ ] `NotificationService` with permission request, foreground banners, tap handling
+- [ ] Disease follow-up, daily watering reminder, test notification, simulated disease alert
+- [ ] `agrix://scan/<uuid>` with `onOpenURL`, routed through `AppRouter`
+- [ ] Build gate, commit
+
+## Phase 7 — Onboarding, auth, Face ID, Profile
+- [ ] Onboarding pages
+- [ ] Login / Register (mock), sign out
+- [ ] `BiometricService` + `LockView`, lock on launch and on return from background
+- [ ] Profile, edit profile, settings (all toggles and buttons)
+- [ ] Build gate, commit
+
+## Phase 8 — Polish and delivery
+- [ ] Accessibility pass: labels/hints, Dynamic Type at XXXL, reduce motion, contrast, decorative images hidden
+- [ ] Empty, error and loading states everywhere
+- [ ] `scripts/generate_requirements_map.sh` → `REQUIREMENTS_MAP.md` (Macedonian), with line numbers spot-checked
+- [ ] README and CLAUDE.md refresh, no TODOs or dead code
+- [ ] Clean build + tests, `simctl` boot/install/launch, screenshot, check the app stays alive
+- [ ] Final commit

@@ -1,0 +1,21 @@
+# Agrix iOS — Decisions
+
+| # | Date | Decision | Why |
+|---|---|---|---|
+| 1 | 2026-12-21 | Local-first: SwiftData is the only database; the backend is not used. | The backend only implements Pl@ntNet proxying and `/User/me`. History, favourites and the crop catalogue the Flutter app calls do not exist there. |
+| 2 | 2026-12-21 | Pl@ntNet is called directly; the key comes from the gitignored `Secrets.xcconfig` → Info.plist → `AppSecrets`. | No server to run during grading; the key never enters git. |
+| 3 | 2026-12-21 | Mock/Live per service, chosen at call time from `useMockServices` (default on). Live without a key falls back to Mock with a banner. | The demo works offline and without a key, and the toggle needs no restart. |
+| 4 | 2026-12-21 | Open-Meteo for weather. | No key, so REQ-4 works in Live mode today. |
+| 5 | 2026-12-21 | `Agrix.xcodeproj` is hand-written, mirroring the Xcode 27.3 App template settings (Swift 5 mode, MainActor default isolation, approachable concurrency). | The project folder did not exist; the user asked Claude Code to create everything. |
+| 6 | 2026-12-21 | Mock JSON follows the documented Pl@ntNet/Open-Meteo shapes, not the Flutter app. | The Flutter app has no mock layer and renders the raw response as Markdown. |
+| 7 | 2026-12-21 | Disease treatment/prevention text comes from a bundled `disease_care.json` keyed by EPPO code, with a default entry. | Pl@ntNet returns only an EPPO code, a label and a score. |
+| 8 | 2026-12-21 | `AuthService` has only a local mock implementation; `useMockServices` does not affect it. No password is stored anywhere; sign-in checks that the email exists and the password has at least 6 characters. | Firebase is out of scope; the protocol lets it be added later without touching views. |
+| 9 | 2026-12-21 | Crop library: 8 crops written by us into `crops.json` (the FAQ list). Local photos for 5; Apple, Strawberry and Mango load from the Flutter app's Wikimedia URLs with Kingfisher. | There is no seed data in any repo. |
+| 10 | 2026-12-21 | Confidence below 30 % is labelled "Uncertain". Map pins: orange for disease scans with top score ≥ 30 %, green otherwise. | The threshold is the website's own rule. |
+| 11 | 2026-12-21 | Fungal risk is a simple humidity/temperature rule, shown with a disclaimer. | Enough for the demo; honest about its limits. |
+| 12 | 2026-12-21 | Deep links: notification `scanID` and `agrix://scan/<uuid>` both go through `AppRouter.open(scanID:)`. | One code path; the URL makes the demo testable with `simctl openurl`. |
+| 13 | 2026-12-21 | Simulator: iPhone 17 Pro on iOS 26.5, destination pinned with `OS=26.5`. | Its name exists on several installed runtimes. |
+| 14 | 2026-12-21 | The Pl@ntNet key flows `Config/Agrix.xcconfig` (committed, empty key) → `#include? "Secrets.xcconfig"` (optional, gitignored) → Info.plist `PlantNetAPIKey`. | A clean clone builds without the secrets file. |
+| 15 | 2026-12-21 | Light appearance only (`.preferredColorScheme(.light)`); iPhone only, portrait. | The Flutter palette has no dark variant; it keeps contrast predictable. |
+| 16 | 2026-12-21 | `textMuted` is #6B6B6B instead of Flutter's #9A9A9A. | #9A9A9A is 2.6:1 on the background; #6B6B6B is about 4.9:1 (WCAG AA). |
+| 17 | 2026-12-21 | Enums used in queries (`ScanRecord.kindRaw`, `Crop.categoryRaw`) are stored as raw strings; value types are marked `nonisolated`. | `#Predicate` cannot reliably compare enum properties; with MainActor default isolation, value types used by SwiftData must not be actor-isolated. |

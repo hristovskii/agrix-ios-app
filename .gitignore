@@ -1,0 +1,12 @@
+# Secrets (copy Config/Secrets.example.xcconfig to Config/Secrets.xcconfig)
+Config/Secrets.xcconfig
+
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+
+# macOS
+.DS_Store
