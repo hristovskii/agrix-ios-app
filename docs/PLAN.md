@@ -102,3 +102,5 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Statistics (Swift Charts), notes on scans, sharing a report as PDF; stores from earlier versions open with their scans intact
 - [x] Macedonian: every text, crops, disease advice, demo results, notifications and permission messages; language choice in Profile; every main screen checked
 - [x] Dark mode following iOS; `ContrastTests` measures every text, icon and fill pairing in both modes
+- [x] AI analysis with Gemini: demo text, no key and an invalid key checked in the simulator
+- [ ] AI analysis with a valid Gemini key (needs a key)

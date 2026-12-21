@@ -287,3 +287,14 @@ WMO `weather_code` → label and SF Symbol:
 - **Low**: otherwise
 
 It is a simplified rule of thumb, based on the fact that leaf wetness and mild temperatures favour blights and mildews. The UI says so: "Simple estimate from humidity and temperature — not agronomic advice". With the mock sample (18.4 °C, 88 %), the result is **High**.
+
+## 6. Google Gemini — explanation of a result
+
+`POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent`, key in the `x-goog-api-key` header.
+
+- **Sent:** a prompt with the names, codes and scores of up to three matches. Not the photo, the location or the notes.
+- **Requested:** `generationConfig.responseFormat.text` with a JSON schema that has one string per topic. Diseases: `overview`, `cause`, `symptoms`, `treatment`, `prevention`. Plants: `overview`, `growing`, `water`, `sunlight`, `harvest`, `kitchen`.
+- **Received:** the JSON is text inside `candidates[0].content.parts[].text`. Blocked, cut-off or empty answers count as errors.
+- **Errors:** an invalid key gives 400 (`API_KEY_INVALID`), a used-up quota 429. The scan and the stored advice stay on screen either way.
+
+Sample texts for demo mode: `ai_analysis.json` and `ai_analysis_mk.json`.

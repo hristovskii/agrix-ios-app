@@ -141,3 +141,7 @@ English is the source language, Macedonian the translation. UI texts are in `Res
 ## Light and dark
 
 The app follows iOS. `AgrixColor` gives each colour a light and a dark value: foregrounds for text and icons, `…Fill` colours behind white content. PDF reports are always light. `ContrastTests` fails if a pairing drops below WCAG AA in either mode.
+
+## AI analysis
+
+`AnalysisCard` asks `container.analysisService(isDemo:)`: the sample text for demo results, `LiveScanAnalysisService` (Gemini) for real ones, or nothing without a key. New results are analysed right away, saved scans only on request. `AnalysisTopic` owns the headings and the instruction for each part, so headings are always in the app's language. The result is stored in `ScanRecord.analysis`, also when the scan was saved before the answer arrived.

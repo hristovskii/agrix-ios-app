@@ -40,6 +40,9 @@
     "%@, %@": {
       "shouldTranslate": false
     },
+    "%@: %@": {
+      "shouldTranslate": false
+    },
     "%lld km/h": {
       "localizations": {
         "mk": {
@@ -179,6 +182,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "3 дена"
+          }
+        }
+      }
+    },
+    "AI analysis": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-анализа"
+          }
+        }
+      }
+    },
+    "AI analysis (sample text)": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-анализа (пример-текст)"
+          }
+        }
+      }
+    },
+    "AI analysis by Google Gemini, may contain mistakes": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-анализа од Google Gemini, може да има грешки"
           }
         }
       }
@@ -362,6 +395,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Категорија"
+          }
+        }
+      }
+    },
+    "Cause": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Причина"
           }
         }
       }
@@ -766,6 +809,16 @@
         }
       }
     },
+    "Explain with AI": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Објасни со AI"
+          }
+        }
+      }
+    },
     "Family": {
       "localizations": {
         "mk": {
@@ -886,6 +939,16 @@
         }
       }
     },
+    "Gemini did not accept the request. Check the Gemini API key.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini не го прифати барањето. Проверете го API-клучот за Gemini."
+          }
+        }
+      }
+    },
     "Get reminders": {
       "localizations": {
         "mk": {
@@ -912,6 +975,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Одгледувач"
+          }
+        }
+      }
+    },
+    "Harvest": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Берба"
           }
         }
       }
@@ -1826,6 +1899,16 @@
         }
       }
     },
+    "Sample text, not written by the AI for this photo.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пример-текст, кој не е напишан од AI за оваа фотографија."
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "mk": {
@@ -2256,6 +2339,16 @@
         }
       }
     },
+    "Symptoms": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симптоми"
+          }
+        }
+      }
+    },
     "Take a photo": {
       "localizations": {
         "mk": {
@@ -2292,6 +2385,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Фотографијата не може да се отвори. Обидете се со друга."
+          }
+        }
+      }
+    },
+    "The AI analysis is not available right now.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-анализата моментално не е достапна."
+          }
+        }
+      }
+    },
+    "The AI could not be reached. Check your connection and retry.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нема врска со AI. Проверете го интернетот и обидете се повторно."
+          }
+        }
+      }
+    },
+    "The AI is writing an explanation…": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вештачката интелигенција пишува објаснување…"
           }
         }
       }
@@ -2342,6 +2465,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Со е-поштата се најавувате и таа не може да се промени."
+          }
+        }
+      }
+    },
+    "The free AI limit is used up for now. Try again later.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатниот лимит за AI засега е потрошен. Обидете се подоцна."
           }
         }
       }
@@ -2716,6 +2849,26 @@
         }
       }
     },
+    "What it is": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Што е тоа"
+          }
+        }
+      }
+    },
+    "Where it grows": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каде расте"
+          }
+        }
+      }
+    },
     "Which part of the plant is in the photo?": {
       "localizations": {
         "mk": {
@@ -2732,6 +2885,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ветер"
+          }
+        }
+      }
+    },
+    "Written by Google Gemini from the result above, not from your photo. It can be wrong: check any treatment with an agronomist.": {
+      "localizations": {
+        "mk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напишано од Google Gemini според резултатот погоре, а не според вашата фотографија. Може да има грешки: секој третман проверете го со агроном."
           }
         }
       }

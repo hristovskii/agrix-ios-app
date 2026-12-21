@@ -1,4 +1,5 @@
 // Base build settings for the Agrix app target.
-// The Pl@ntNet key is empty by default; Secrets.xcconfig (gitignored, optional) overrides it.
+// The API keys are empty by default; Secrets.xcconfig (gitignored, optional) overrides them.
 PLANTNET_API_KEY =
+GEMINI_API_KEY =
 #include? "Secrets.xcconfig"

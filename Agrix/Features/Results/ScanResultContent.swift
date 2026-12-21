@@ -6,6 +6,8 @@ struct ScanResultContent: View {
     let imageData: Data
     let matches: [IdentificationMatch]
     let usedMock: Bool
+    let startsAnalysis: Bool
+    @Binding var analysis: [AnalysisSection]
 
     private var topMatch: IdentificationMatch? { matches.max { $0.score < $1.score } }
 
@@ -20,10 +22,13 @@ struct ScanResultContent: View {
                     MatchRow(match: match, kind: kind)
                 }
             }
-            if kind == .disease, let topMatch, let care = DiseaseCareGuide.care(forEPPOCode: topMatch.subtitle) {
+            // The general advice is only a stand-in for the AI's text about this disease.
+            if kind == .disease, let topMatch, let care = DiseaseCareGuide.care(forEPPOCode: topMatch.subtitle),
+               analysis.isEmpty || DiseaseCareGuide.hasSpecificCare(forEPPOCode: topMatch.subtitle) {
                 section("Treatment") { careText(care.treatment, symbol: "cross.case") }
                 section("Prevention") { careText(care.prevention, symbol: "shield.lefthalf.filled") }
             }
+            AnalysisCard(kind: kind, matches: matches, isDemo: usedMock, startsAutomatically: startsAnalysis, sections: $analysis)
             if let urls = topMatch?.referenceImageURLs, !urls.isEmpty {
                 section("Reference photos") { referencePhotos(urls) }
             }

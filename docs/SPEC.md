@@ -22,7 +22,7 @@ Tabs: **Home · Scan · Map · Library · Profile**. History opens from Home ("V
 | Lock | Logo, "Unlock with Face ID" | `LAContext` evaluation; device-passcode fallback. |
 | Home | Greeting "Hi, {name}", weather + fungal-risk card, quick Scan button, 3 recent scans, "View all" | Opens Scan, a scan detail, History. |
 | Scan | Mode segmented control (Plant ID / Disease ID), organ picker (auto, leaf, flower, fruit, bark), image source buttons: Camera (when available), Photo library, Sample images | Picking an image starts identification. `ScanPulseView` runs while it waits. |
-| Result | Photo, top 3 matches each with `ConfidenceRingView`, name, scientific name / EPPO code, family; uncertain badge below 30 %; for diseases, treatment + prevention text; reference images (Kingfisher); mock banner when Mock is in use | Save (stores the scan with GPS, schedules the follow-up for diseases), Favourite, Scan again. |
+| Result | Photo, top 3 matches each with `ConfidenceRingView`, name, scientific name / EPPO code, family; uncertain badge below 30 %; for diseases, treatment + prevention text; AI analysis (labelled as such; sample text in demo mode, hidden without a Gemini key); reference images (Kingfisher); mock banner when Mock is in use | Save (stores the scan with GPS, schedules the follow-up for diseases), Favourite, Scan again. |
 | History | List grouped by day, filter All / Plants / Diseases, favourites toggle, swipe to delete | Opens Scan detail. |
 | Scan detail | Same layout as Result, plus date, location and "My notes" | Favourite, Delete (confirmation), "Show on map", share the report as PDF. |
 | Statistics | Totals per result, scans per week (last 8 weeks), most frequent confident diseases and plants, how many are demo results | Opens from History and Profile. |
@@ -41,7 +41,7 @@ States on every data screen: loading (`ProgressView` or `ScanPulseView`), empty 
 
 | Model | Fields |
 |---|---|
-| `ScanRecord` | `id: UUID`, `kindRaw: String` (`ScanKind` plant/disease, raw so `#Predicate` can filter), `organ: Organ`, `createdAt: Date`, `imageData: Data` (`.externalStorage`), `latitude: Double?`, `longitude: Double?`, `matches: [IdentificationMatch]`, `isFavorite: Bool`, `notes: String`, `usedMock: Bool` |
+| `ScanRecord` | `id: UUID`, `kindRaw: String` (`ScanKind` plant/disease, raw so `#Predicate` can filter), `organ: Organ`, `createdAt: Date`, `imageData: Data` (`.externalStorage`), `latitude: Double?`, `longitude: Double?`, `matches: [IdentificationMatch]`, `isFavorite: Bool`, `notes: String`, `analysis: [AnalysisSection]`, `usedMock: Bool` |
 | `Crop` | `id: Int`, `name`, `categoryRaw: String` (`CropCategory` fruit/vegetable), `summary`, `scientificName`, `family`, `originRegion`, `harvestSeason`, `watering`, `sunlight`, `nutritionalInfo`, `culinaryUses: [String]`, `localImageName: String?`, `remoteImageURL: String?`, `isFavorite: Bool` |
 | `UserProfile` | `email` (unique), `displayName`, `phone`, `createdAt` |
 

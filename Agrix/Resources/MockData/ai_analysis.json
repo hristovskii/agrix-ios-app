@@ -1,0 +1,17 @@
+{
+  "disease": {
+    "overview": "Late blight is a fast-moving disease of tomatoes and potatoes. In cool, wet weather it can destroy a planting within a week or two.",
+    "cause": "It is caused by Phytophthora infestans, a water mould that behaves like a fungus. Its spores travel on wind and rain and need wet leaves to infect a plant.",
+    "symptoms": "Look for dark, greasy-looking patches on the leaves, often with a pale edge and white fuzz underneath in damp weather. Stems turn brown, and fruit gets firm brown areas.",
+    "treatment": "Remove infected parts at once and do not compost them. Keep the leaves dry by watering at the base. If the weather stays wet, use only a product registered for late blight on your crop and follow its label.",
+    "prevention": "Choose resistant varieties, leave space between plants and support them so air can move. Do not grow tomatoes or potatoes in the same bed for three years."
+  },
+  "plant": {
+    "overview": "The tomato is a warm-season plant from the nightshade family, grown all over the world for its juicy fruit. Botanically the fruit is a berry.",
+    "growing": "It comes from western South America and grows in most warm and temperate climates. It does not survive frost.",
+    "water": "Water deeply once or twice a week, at the base. Even moisture helps prevent cracked fruit.",
+    "sunlight": "Give it full sun, at least six to eight hours a day.",
+    "harvest": "In a temperate climate the fruit ripens from July to September.",
+    "kitchen": "The taste is sweet and slightly sour. It is eaten raw in salads and cooked in sauces and soups; the leaves and stems should not be eaten."
+  }
+}

@@ -18,6 +18,8 @@ final class ScanRecord {
     var isFavorite: Bool
     /// The default value lets SwiftData add this column to stores saved by earlier versions.
     var notes: String = ""
+    /// The AI analysis; empty until it has been written.
+    var analysis: [AnalysisSection] = []
     /// True when the result came from bundled mock data instead of Pl@ntNet.
     var usedMock: Bool
 

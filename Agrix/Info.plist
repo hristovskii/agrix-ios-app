@@ -18,6 +18,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>GeminiAPIKey</key>
+	<string>$(GEMINI_API_KEY)</string>
 	<key>PlantNetAPIKey</key>
 	<string>$(PLANTNET_API_KEY)</string>
 	<key>UIAppFonts</key>

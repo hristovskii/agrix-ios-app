@@ -59,6 +59,7 @@ struct ProfileView: View {
                         LanguagePicker()
                         LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
                         LabeledContent("Plant and disease ID", value: "Pl@ntNet")
+                        LabeledContent("AI analysis", value: "Google Gemini")
                         LabeledContent("Weather", value: "Open-Meteo")
                     } header: {
                         Text("About").foregroundStyle(Color.agrixTextSecondary)

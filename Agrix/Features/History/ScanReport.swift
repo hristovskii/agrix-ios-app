@@ -12,6 +12,7 @@ nonisolated struct ScanReport: Transferable, Sendable {
     let imageData: Data
     let matches: [IdentificationMatch]
     let care: DiseaseCare?
+    let analysis: [AnalysisSection]
     let notes: String
     let usedMock: Bool
 
@@ -52,7 +53,11 @@ extension ScanReport {
         location = scan.coordinate.map { String(format: "%.4f, %.4f", $0.latitude, $0.longitude) }
         imageData = scan.imageData
         matches = IdentificationMatch.displayed(scan.matches)
-        care = isDisease ? scan.topMatch.flatMap { DiseaseCareGuide.care(forEPPOCode: $0.subtitle) } : nil
+        analysis = scan.analysis
+        care = isDisease ? scan.topMatch.flatMap { match in
+            scan.analysis.isEmpty || DiseaseCareGuide.hasSpecificCare(forEPPOCode: match.subtitle)
+                ? DiseaseCareGuide.care(forEPPOCode: match.subtitle) : nil
+        } : nil
         notes = scan.notes.trimmingCharacters(in: .whitespacesAndNewlines)
         usedMock = scan.usedMock
     }
@@ -103,6 +108,13 @@ private struct ScanReportPage: View {
             if let care = report.care {
                 section("Treatment") { Text(care.treatment) }
                 section("Prevention") { Text(care.prevention) }
+            }
+            if !report.analysis.isEmpty {
+                section(report.usedMock ? "AI analysis (sample text)" : "AI analysis by Google Gemini, may contain mistakes") {
+                    ForEach(report.analysis, id: \.topic) { part in
+                        Text("\(Text(part.title).font(.agrixLabel)): \(part.text)")
+                    }
+                }
             }
             if !report.notes.isEmpty {
                 section("My notes") { Text(report.notes) }

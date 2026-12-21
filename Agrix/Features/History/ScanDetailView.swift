@@ -28,7 +28,11 @@ struct ScanDetailView: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 details(scan)
                 ScanNotes(scan: scan)
-                ScanResultContent(kind: scan.kind, imageData: scan.imageData, matches: scan.matches, usedMock: scan.usedMock)
+                ScanResultContent(
+                    kind: scan.kind, imageData: scan.imageData, matches: scan.matches, usedMock: scan.usedMock,
+                    startsAnalysis: false,
+                    analysis: Binding { scan.analysis } set: { scan.analysis = $0; modelContext.saveNow() }
+                )
                 Button("Delete scan", systemImage: "trash", role: .destructive) {
                     confirmDelete = true
                 }

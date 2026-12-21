@@ -136,6 +136,13 @@ final class AppContainer {
         }
     }
 
+    /// Explains results in words; nil when a real result cannot be analysed because no Gemini key is set.
+    func analysisService(isDemo: Bool) -> (any ScanAnalysisService)? {
+        // Demo results get the matching sample text; there is nothing real to analyse.
+        if isDemo { return MockScanAnalysisService() }
+        return AppSecrets.geminiAPIKey.map { LiveScanAnalysisService(apiKey: $0) }
+    }
+
     var weather: any WeatherService {
         settings.useMockServices ? MockWeatherService() : LiveWeatherService()
     }

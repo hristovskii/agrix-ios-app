@@ -31,9 +31,13 @@ The app works without a key in Mock mode. To use real identification:
 
 If Live mode is on but the key is missing, the app falls back to mock results and shows a banner saying so.
 
+## Gemini API key (optional)
+
+After a scan, Google Gemini can explain the Pl@ntNet result in words. Get a free key at https://aistudio.google.com/apikey and set `GEMINI_API_KEY` in `Config/Secrets.xcconfig`. Only the names and scores of the matches are sent, never the photo or location. Without the key, live results show the advice stored in the app; demo mode shows a sample text.
+
 ## Backend
 
-**No backend is needed.** The app calls Pl@ntNet and Open-Meteo directly and stores its data on the device.
+**No backend is needed.** The app calls Pl@ntNet, Gemini and Open-Meteo directly and stores its data on the device.
 
 There is an optional companion server, [agrix-server](https://github.com/hristovskii/agrix-server), which keeps the Pl@ntNet key out of the app. To try it, start it with `swift run`, then in the simulator open **Profile › Data**, turn **Use demo data** off and **Use Agrix server** on.
 
@@ -43,6 +47,7 @@ There is an optional companion server, [agrix-server](https://github.com/hristov
 |---|---|---|
 | Plant ID | `MockData/plantnet_identify.json`, 1.5 s delay | Pl@ntNet `/v2/identify/all` |
 | Disease ID | `MockData/plantnet_diseases.json`, 1.5 s delay | Pl@ntNet `/v2/diseases/identify` |
+| AI analysis | `MockData/ai_analysis.json`, 1 s delay | Gemini `generateContent` |
 | Weather | `MockData/openmeteo_current.json`, 0.6 s delay | Open-Meteo `/v1/forecast` |
 
 The toggle in Settings takes effect immediately. Notifications, maps, location and Face ID always use the real system frameworks.
@@ -58,7 +63,7 @@ Steps:
 
 1. **Onboarding → Register** with any name and email and a password of at least 6 characters.
 2. **Home**: the weather card for your location shows **High** fungal risk in mock mode (REQ-4, REQ-1).
-3. **Scan → Disease ID → organ Leaf → Sample images → Tomato**. The pulse animation runs (REQ-5), then results appear with confidence rings (REQ-5), reference images via Kingfisher (REQ-6), and treatment and prevention text.
+3. **Scan → Disease ID → organ Leaf → Sample images → Tomato**. The pulse animation runs (REQ-5), then results appear with confidence rings (REQ-5), reference images via Kingfisher (REQ-6), treatment and prevention text, and the AI analysis.
    - **Take a photo** appears only when the device reports a camera (REQ-3). The iOS 26.5 simulator reports one; for a reliable demo use the sample photos or the photo library.
 4. **Save**. The app asks for notification permission, and the scan is stored with GPS coordinates (REQ-8, REQ-1).
 5. Wait about 10 s: the follow-up notification appears as a banner. Tap it to open that scan (REQ-2).

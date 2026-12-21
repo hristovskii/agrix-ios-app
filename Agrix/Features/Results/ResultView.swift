@@ -9,6 +9,7 @@ struct ResultView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var isFavorite = false
+    @State private var analysis: [AnalysisSection] = []
     @State private var isSaving = false
     @State private var savedRecord: ScanRecord?
     @State private var errorMessage: String?
@@ -19,7 +20,9 @@ struct ResultView: View {
                 kind: draft.kind,
                 imageData: draft.imageData,
                 matches: draft.matches,
-                usedMock: draft.usedMock
+                usedMock: draft.usedMock,
+                startsAnalysis: true,
+                analysis: $analysis
             )
             .padding(Spacing.md)
         }
@@ -38,6 +41,11 @@ struct ResultView: View {
                 }
                 .accessibilityLabel(isFavorite ? "Remove from favourites" : "Add to favourites")
             }
+        }
+        .onChange(of: analysis) {
+            // The scan may have been saved before the AI finished.
+            savedRecord?.analysis = analysis
+            modelContext.saveNow()
         }
         .safeAreaInset(edge: .bottom) { actions }
         .alert("Could not save the scan", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
@@ -89,6 +97,7 @@ struct ResultView: View {
             usedMock: draft.usedMock
         )
         record.isFavorite = isFavorite
+        record.analysis = analysis
         modelContext.insert(record)
         do {
             try modelContext.save()

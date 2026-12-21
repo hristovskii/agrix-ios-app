@@ -11,7 +11,7 @@
 | [REQ-1](#req-1) | Мапи и локациски сервиси | 4 |
 | [REQ-2](#req-2) | Нотификации (mock) | 7 |
 | [REQ-3](#req-3) | Камера и уште еден сензор (Face ID) | 3 |
-| [REQ-4](#req-4) | Повик до надворешен API и приказ на резултатот | 3 |
+| [REQ-4](#req-4) | Повик до надворешен API и приказ на резултатот | 4 |
 | [REQ-5](#req-5) | Сопствен приказ со изглед и анимација дефинирани во код | 2 |
 | [REQ-6](#req-6) | Библиотека од трета страна | 1 |
 | [REQ-7](#req-7) | Повеќе прикази (views) | 13 |
@@ -26,7 +26,7 @@
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
 | [Agrix/Features/Map/ScanMapView.swift:6](Agrix/Features/Map/ScanMapView.swift#L6) | `struct ScanMapView: View` | Maps: SwiftUI Map with the user's location, a pin per saved scan and nearby agro stores |
-| [Agrix/Features/Results/ResultView.swift:77](Agrix/Features/Results/ResultView.swift#L77) | `private func save() async` | Location: a saved scan stores the GPS position where it was taken |
+| [Agrix/Features/Results/ResultView.swift:85](Agrix/Features/Results/ResultView.swift#L85) | `private func save() async` | Location: a saved scan stores the GPS position where it was taken |
 | [Agrix/Services/Location/AgroStoreSearch.swift:12](Agrix/Services/Location/AgroStoreSearch.swift#L12) | `enum AgroStoreSearch` | Maps: find nearby agro and garden stores with MKLocalSearch |
 | [Agrix/Services/Location/LocationService.swift:6](Agrix/Services/Location/LocationService.swift#L6) | `final class LocationService: NSObject, CLLocationManagerDelegate` | Location services: one-shot current position with CLLocationManager (when-in-use permission) |
 
@@ -62,10 +62,11 @@
 
 **Повик до надворешен API и приказ на резултатот**
 
-Pl@ntNet API за препознавање растенија и болести (multipart прикачување на фотографија) и Open-Meteo API за моменталното време, од кое се пресметува ризикот од габични болести. Без API клуч апликацијата користи вградени демо-податоци и тоа јасно го прикажува.
+Pl@ntNet API за препознавање растенија и болести (multipart прикачување на фотографија), Google Gemini API за објаснување на резултатот (по избор) и Open-Meteo API за моменталното време, од кое се пресметува ризикот од габични болести. Без API клуч апликацијата користи вградени демо-податоци и тоа јасно го прикажува.
 
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
+| [Agrix/Services/Analysis/ScanAnalysisService.swift:21](Agrix/Services/Analysis/ScanAnalysisService.swift#L21) | `struct LiveScanAnalysisService: ScanAnalysisService` | External API: Google Gemini explains the Pl@ntNet result (only names and scores are sent) |
 | [Agrix/Services/Identification/DiseaseIdentificationService.swift:17](Agrix/Services/Identification/DiseaseIdentificationService.swift#L17) | `struct LiveDiseaseIdentificationService: DiseaseIdentificationService` | External API: Pl@ntNet disease identification (multipart image upload) |
 | [Agrix/Services/Identification/PlantIdentificationService.swift:17](Agrix/Services/Identification/PlantIdentificationService.swift#L17) | `struct LivePlantIdentificationService: PlantIdentificationService` | External API: Pl@ntNet plant identification (multipart image upload) |
 | [Agrix/Services/Weather/WeatherService.swift:30](Agrix/Services/Weather/WeatherService.swift#L30) | `struct LiveWeatherService: WeatherService` | External API: Open-Meteo current weather for the user's location (no key needed) |
@@ -123,7 +124,7 @@ SwiftData ги чува скенирањата (фотографија, резу
 |---|---|---|
 | [Agrix/Features/History/HistoryView.swift:67](Agrix/Features/History/HistoryView.swift#L67) | `private struct HistoryList: View` | SwiftData: @Query with a #Predicate built from the chosen filter |
 | [Agrix/Features/Profile/EditProfileView.swift:5](Agrix/Features/Profile/EditProfileView.swift#L5) | `struct EditProfileView: View` | SwiftData: edit the local profile |
-| [Agrix/Features/Results/ResultView.swift:77](Agrix/Features/Results/ResultView.swift#L77) | `private func save() async` | SwiftData: insert the scan (photo, matches, coordinates, favourite) into the store |
+| [Agrix/Features/Results/ResultView.swift:85](Agrix/Features/Results/ResultView.swift#L85) | `private func save() async` | SwiftData: insert the scan (photo, matches, coordinates, favourite) into the store |
 | [Agrix/Models/Crop.swift:18](Agrix/Models/Crop.swift#L18) | `final class Crop` | SwiftData: crop library entry, seeded from crops.json, with a favourite flag |
 | [Agrix/Models/ScanRecord.swift:7](Agrix/Models/ScanRecord.swift#L7) | `final class ScanRecord` | SwiftData: a saved scan with its photo, results and GPS position |
 | [Agrix/Models/UserProfile.swift:6](Agrix/Models/UserProfile.swift#L6) | `final class UserProfile` | SwiftData: local user profile for mock sign-in (no password is stored) |

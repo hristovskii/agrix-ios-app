@@ -42,3 +42,6 @@
 | 38 | 2026-12-21 | The language is chosen in Profile and applies after reopening the app. | iOS loads texts at launch, and the link to iOS Settings did not reliably open the app's own page. |
 | 39 | 2026-12-21 | Live plant and disease names stay in English and Latin; a saved scan keeps the names it was saved with. | Pl@ntNet has no Macedonian (`/v2/languages`), and inventing names for a diagnosis would be unsafe. |
 | 40 | 2026-12-21 | Colours are split into foregrounds (lighter in dark mode) and fills behind white text (`…Fill`, `agrixCard…`). | One green cannot be both readable text on a dark page and a readable background for white text. |
+| 41 | 2026-12-21 | Gemini explains results, as in the original project, but it is optional and called from the app. | The course needs no backend, and a scan must work without a second key. Like the Pl@ntNet key, this one is inside a built app, so builds with keys are not for distribution. |
+| 42 | 2026-12-21 | Gemini is told when a match is weak and must not give doses or brand names; specific stored advice stays visible beside it. | People may act on treatment advice, and a language model can sound certain when it is wrong. |
+| 43 | 2026-12-21 | Model `gemini-3.8-flash` instead of the original `gemini-2.5-flash`. | Google limits the 2.5 models to existing users and recommends 3.8 Flash for new projects. |

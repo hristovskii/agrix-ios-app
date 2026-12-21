@@ -11,6 +11,9 @@ enum DiseaseCareGuide {
     private static let entries: [String: DiseaseCare] =
         (try? BundleJSON.decode([String: DiseaseCare].self, named: "disease_care")) ?? [:]
 
+    /// True when there is advice for this very disease, not just the general text.
+    static func hasSpecificCare(forEPPOCode code: String) -> Bool { entries[code] != nil }
+
     /// Advice for the code, or the general `default` advice for codes not in the file.
     static func care(forEPPOCode code: String) -> DiseaseCare? {
         entries[code] ?? entries["default"]
