@@ -33,12 +33,13 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] Build + test gate, commit
 
 ## Phase 3 — Scan flow
-- [ ] Mode + organ picker, camera availability check
-- [ ] `CameraPicker` (UIImagePickerController), PhotosPicker, sample images
-- [ ] `ScanPulseView` (REQ-5)
-- [ ] Result screen with `ConfidenceRingView` (REQ-5), Kingfisher reference images, care text, mock banner
-- [ ] Save with GPS coordinates, favourite
-- [ ] Build gate, commit
+- [x] Mode + organ picker, camera availability check
+- [x] `CameraPicker` (UIImagePickerController), PhotosPicker, sample images
+- [x] `ScanPulseView` (REQ-5)
+- [x] Result screen with `ConfidenceRingView` (REQ-5), Kingfisher reference images, care text, mock banner
+- [x] Save with GPS coordinates, favourite
+- [x] Checked in the simulator: disease scan of a sample photo, Kingfisher reference image, save stored GPS 41.9981, 21.4254 in SwiftData
+- [x] Build gate, commit
 
 ## Phase 4 — History, favourites, Library
 - [ ] History: grouped by day, filter, swipe to delete, favourites

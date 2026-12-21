@@ -108,6 +108,12 @@ protocol AuthService {
 - URL: `RootView.onOpenURL` parses `agrix://scan/<uuid>` and calls the same `router.open(scanID:)`. If the app is locked, the route is applied after unlock.
 - Face ID lock: `scenePhase == .background` sets `isLocked = true` when Face ID is enabled; `RootView` shows `LockView`, which calls `BiometricService.authenticate()` on appear.
 
+## Scan flow
+
+`ScanView` → `ScanViewModel.identify(_:using:)` → `ImagePreparer.jpegData` (`@concurrent`, off the main actor, max 1600 px) → `container.plantIdentifier` / `diseaseIdentifier` → `ScanDraft` (unsaved result, `Hashable` by id) → `navigationDestination(item:)` pushes `ResultView`. Saving asks `LocationService` for a fix (the first save triggers the permission prompt) and inserts a `ScanRecord`. `ScanResultContent` renders the report and is reused by the saved-scan detail screen.
+
+Photo sources: `CameraPicker` (shown only when `UIImagePickerController.isSourceTypeAvailable(.camera)`), `PhotosPicker` (no library permission needed, it runs out of process), and bundled sample photos.
+
 ## Custom views (REQ-5)
 
 - `ConfidenceRingView(score:)`: a background ring plus a trimmed `Circle` stroked with an `AngularGradient` (error → accent → confidence fill). `trim(to:)` animates from 0 to the score, and the percentage counts up through an `Animatable` text modifier. Accessibility element: "Confidence 87 percent". With reduce motion, the final value shows with no animation.
