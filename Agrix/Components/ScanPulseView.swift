@@ -32,7 +32,7 @@ struct ScanPulseView: View {
                     .rotationEffect(.degrees(time * sweepSpeed))
                     .opacity(reduceMotion ? 0 : 1)
                 Circle()
-                    .fill(Color.agrixPrimary)
+                    .fill(Color.agrixButtonFill)
                     .frame(width: 64, height: 64)
                     .overlay {
                         Image(systemName: "leaf.fill")

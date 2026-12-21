@@ -58,6 +58,7 @@ struct ResultView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            .tint(Color.agrixButtonFill)
             .disabled(isSaving || savedRecord != nil)
         }
         .font(.agrixHeadline)

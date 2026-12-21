@@ -27,8 +27,7 @@ struct RootView: View {
             }
         }
             .tint(.agrixPrimary)
-            // The brand palette is designed for light backgrounds only (as in the Flutter app).
-            .preferredColorScheme(.light)
+            .toggleStyle(AgrixToggleStyle())
             .onOpenURL { router.open(url: $0) }
             // Only .background locks: the Face ID prompt itself makes the scene briefly .inactive.
             .onChange(of: scenePhase) { _, phase in

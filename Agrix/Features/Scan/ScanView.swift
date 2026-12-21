@@ -90,6 +90,7 @@ struct ScanView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(Color.agrixButtonFill)
             } else {
                 Text("The camera isn't available on this device. Choose a photo from your library or try a sample.")
                     .font(.agrixCallout)

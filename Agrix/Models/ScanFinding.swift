@@ -23,11 +23,21 @@ enum ScanFinding: CaseIterable {
         }
     }
 
+    /// For text and icons on the app's backgrounds.
     var color: Color {
         switch self {
         case .plant: .agrixAccent
         case .disease: .agrixDisease
         case .uncertainDisease: .agrixTextSecondary
+        }
+    }
+
+    /// For map pins and legend dots, behind a white icon.
+    var fill: Color {
+        switch self {
+        case .plant: .agrixAccentFill
+        case .disease: .agrixDiseaseFill
+        case .uncertainDisease: .agrixNeutralFill
         }
     }
 }

@@ -37,7 +37,7 @@ struct ScanMapView: View {
                 if showStores {
                     ForEach(stores) { store in
                         Marker(store.name, systemImage: "storefront", coordinate: store.coordinate)
-                            .tint(Color.agrixPrimaryVariant)
+                            .tint(Color.agrixCardEnd)
                     }
                 }
             }
@@ -73,7 +73,6 @@ struct ScanMapView: View {
                 Label("Nearby agro stores", systemImage: "storefront")
                     .font(.agrixHeadline)
             }
-            .tint(Color.agrixAccent)
             if showStores {
                 Text(storeStatus)
                     .font(.agrixCaption)
@@ -130,10 +129,10 @@ struct ScanMapView: View {
     @ViewBuilder
     private var legend: some View {
         ForEach(ScanFinding.allCases, id: \.self) { finding in
-            legendItem(color: finding.color, symbol: finding.symbol, text: finding.title)
+            legendItem(color: finding.fill, symbol: finding.symbol, text: finding.title)
         }
         if showStores {
-            legendItem(color: .agrixPrimaryVariant, symbol: "storefront", text: String(localized: "Store"))
+            legendItem(color: .agrixCardEnd, symbol: "storefront", text: String(localized: "Store"))
         }
     }
 
@@ -191,18 +190,18 @@ private struct ScanPin: View {
             .font(.system(size: 14, weight: .bold))
             .foregroundStyle(.white)
             .frame(width: 34, height: 34)
-            .background(finding.color, in: Circle())
+            .background(finding.fill, in: Circle())
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(radius: 2)
             .overlay(alignment: .topTrailing) {
                 if count > 1 {
                     Text(count, format: .number)
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(Color.agrixTextPrimary)
+                        .foregroundStyle(.black)
                         .padding(.horizontal, 5)
                         .frame(minWidth: 18, minHeight: 18)
                         .background(.white, in: Capsule())
-                        .overlay(Capsule().stroke(finding.color, lineWidth: 1.5))
+                        .overlay(Capsule().stroke(finding.fill, lineWidth: 1.5))
                         .offset(x: 8, y: -6)
                 }
             }

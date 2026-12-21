@@ -13,23 +13,26 @@ struct EditProfileView: View {
 
     var body: some View {
         Form {
-            Section {
-                LabeledContent("Name") {
-                    TextField("Name", text: $name, prompt: Text(""))
-                        .textContentType(.name)
-                        .multilineTextAlignment(.trailing)
+            Group {
+                Section {
+                    LabeledContent("Name") {
+                        TextField("Name", text: $name, prompt: Text(""))
+                            .textContentType(.name)
+                            .multilineTextAlignment(.trailing)
+                    }
+                    LabeledContent("Phone") {
+                        TextField("Phone", text: $phone, prompt: Text(""))
+                            .textContentType(.telephoneNumber)
+                            .keyboardType(.phonePad)
+                            .multilineTextAlignment(.trailing)
+                    }
+                    LabeledContent("Email", value: profile.email)
+                } footer: {
+                    Text("The email is your sign-in name and cannot be changed.")
+                        .foregroundStyle(Color.agrixTextSecondary)
                 }
-                LabeledContent("Phone") {
-                    TextField("Phone", text: $phone, prompt: Text(""))
-                        .textContentType(.telephoneNumber)
-                        .keyboardType(.phonePad)
-                        .multilineTextAlignment(.trailing)
-                }
-                LabeledContent("Email", value: profile.email)
-            } footer: {
-                Text("The email is your sign-in name and cannot be changed.")
-                    .foregroundStyle(Color.agrixTextSecondary)
             }
+            .listRowBackground(Color.agrixSurface)
         }
         .font(.agrixBody)
         // Row values (LabeledContent) use the secondary style; the system grey fails AA here.

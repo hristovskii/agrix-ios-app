@@ -2,7 +2,7 @@
 
 A native SwiftUI app that identifies plants and crop diseases from a photo, gives treatment and prevention guidance, shows your scans on a map, and reminds you to follow up. It ports the Agrix Flutter app (FINKI Mobile Applications final project).
 
-> Status: complete (Phases 0–8). `docs/PLAN.md` records what was built and checked in each phase.
+> Status: complete (Phases 0–10). `docs/PLAN.md` records what was built and checked in each phase.
 
 ## Requirements
 
@@ -92,7 +92,7 @@ The app is in English and Macedonian. It follows the iPhone's language, or choos
 - Every icon-only button has a VoiceOver label; decorative images are hidden; the weather card and list rows read as one sentence each.
 - Text uses Public Sans through `Font.custom(_:size:relativeTo:)`, so it follows Dynamic Type. At accessibility sizes the weather figures, crop rows and map legend stack vertically instead of squeezing.
 - Animations (confidence ring, scan pulse, onboarding, map zoom) respect Reduce Motion.
-- Text colours meet WCAG AA (4.5:1) on the app's backgrounds; list headings, footers and empty states use the brand grey because the system grey is about 3.4:1 on cream. The disease orange is #B85A00 (not the Flutter #E67E22) so the white "!" on map pins is readable.
+- Light and dark mode. Text colours meet WCAG AA (4.5:1) on the app's backgrounds in both, measured by `ContrastTests`; list headings, footers and empty states use the brand grey because the system grey is about 3.4:1 on cream. Map pins use #B85A00 (not the Flutter #E67E22) so the white "!" on map pins is readable.
 - Meaning never depends on colour alone: pins, risk badges and scan types also differ by icon or text.
 
 ## Project docs

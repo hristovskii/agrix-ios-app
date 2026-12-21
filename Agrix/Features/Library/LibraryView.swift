@@ -26,21 +26,24 @@ struct LibraryView: View {
         @Bindable var router = router
         NavigationStack(path: $router.libraryPath) {
             List {
-                // Inside the list (not a safe-area inset) so the large title stays visible.
-                Picker("Category", selection: $section) {
-                    ForEach(Section.allCases) { Text($0.title) }
-                }
-                .pickerStyle(.segmented)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
-                if section != .favourites && searchText.isEmpty {
-                    header
-                }
-                ForEach(visibleCrops) { crop in
-                    NavigationLink(value: Route.crop(crop.id)) {
-                        CropRow(crop: crop)
+                Group {
+                    // Inside the list (not a safe-area inset) so the large title stays visible.
+                    Picker("Category", selection: $section) {
+                        ForEach(Section.allCases) { Text($0.title) }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    if section != .favourites && searchText.isEmpty {
+                        header
+                    }
+                    ForEach(visibleCrops) { crop in
+                        NavigationLink(value: Route.crop(crop.id)) {
+                            CropRow(crop: crop)
+                        }
                     }
                 }
+                .listRowBackground(Color.agrixSurface)
             }
             .scrollContentBackground(.hidden)
             .background(Color.agrixBackground)
@@ -85,7 +88,7 @@ struct LibraryView: View {
                     .foregroundStyle(.white)
                     .padding(Spacing.md)
                     .frame(maxHeight: .infinity, alignment: .bottomLeading)
-                    .background(LinearGradient(colors: [Color.agrixPrimary.opacity(0.9), .clear], startPoint: .leading, endPoint: .trailing))
+                    .background(LinearGradient(colors: [Color.agrixCardStart.opacity(0.9), .clear], startPoint: .leading, endPoint: .trailing))
             }
             .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
             .listRowInsets(EdgeInsets())

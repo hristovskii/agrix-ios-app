@@ -19,60 +19,63 @@ struct ProfileView: View {
         @Bindable var settings = settings
         NavigationStack(path: $router.profilePath) {
             List {
-                Section {
-                    header
-                    NavigationLink(value: Route.history) {
-                        Label("Scan history", systemImage: "clock.arrow.circlepath")
-                    }
-                    NavigationLink(value: Route.statistics) {
-                        Label("Statistics", systemImage: "chart.bar")
-                    }
-                    if let profile {
-                        NavigationLink {
-                            EditProfileView(profile: profile)
-                        } label: {
-                            Label("Edit profile", systemImage: "person.text.rectangle")
+                Group {
+                    Section {
+                        header
+                        NavigationLink(value: Route.history) {
+                            Label("Scan history", systemImage: "clock.arrow.circlepath")
+                        }
+                        NavigationLink(value: Route.statistics) {
+                            Label("Statistics", systemImage: "chart.bar")
+                        }
+                        if let profile {
+                            NavigationLink {
+                                EditProfileView(profile: profile)
+                            } label: {
+                                Label("Edit profile", systemImage: "person.text.rectangle")
+                            }
                         }
                     }
-                }
 
-                securitySection
-                NotificationSettingsSection()
+                    securitySection
+                    NotificationSettingsSection()
 
-                Section {
-                    Toggle(isOn: $settings.useMockServices) {
-                        Label("Use demo data", systemImage: "shippingbox")
-                    }
-                    if !settings.useMockServices {
-                        Toggle(isOn: $settings.useAgrixServer) {
-                            Label("Use Agrix server", systemImage: "server.rack")
+                    Section {
+                        Toggle(isOn: $settings.useMockServices) {
+                            Label("Use demo data", systemImage: "shippingbox")
                         }
-                    }
-                } header: {
-                    Text("Data").foregroundStyle(Color.agrixTextSecondary)
-                } footer: {
-                    Text(dataFooter).foregroundStyle(Color.agrixTextSecondary)
-                }
-
-                Section {
-                    LanguagePicker()
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
-                    LabeledContent("Plant and disease ID", value: "Pl@ntNet")
-                    LabeledContent("Weather", value: "Open-Meteo")
-                } header: {
-                    Text("About").foregroundStyle(Color.agrixTextSecondary)
-                }
-
-                Section {
-                    Button("Sign out", role: .destructive) { confirmSignOut = true }
-                        .foregroundStyle(Color.agrixError)  // the list-wide text style would hide the red
-                        // Attached to the button so the iOS 26 popover points at it.
-                        .confirmationDialog("Sign out of Agrix?", isPresented: $confirmSignOut, titleVisibility: .visible) {
-                            Button("Sign out", role: .destructive) { container.signOut() }
-                        } message: {
-                            Text("Your scans stay on this device.")
+                        if !settings.useMockServices {
+                            Toggle(isOn: $settings.useAgrixServer) {
+                                Label("Use Agrix server", systemImage: "server.rack")
+                            }
                         }
+                    } header: {
+                        Text("Data").foregroundStyle(Color.agrixTextSecondary)
+                    } footer: {
+                        Text(dataFooter).foregroundStyle(Color.agrixTextSecondary)
+                    }
+
+                    Section {
+                        LanguagePicker()
+                        LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
+                        LabeledContent("Plant and disease ID", value: "Pl@ntNet")
+                        LabeledContent("Weather", value: "Open-Meteo")
+                    } header: {
+                        Text("About").foregroundStyle(Color.agrixTextSecondary)
+                    }
+
+                    Section {
+                        Button("Sign out", role: .destructive) { confirmSignOut = true }
+                            .foregroundStyle(Color.agrixError)  // the list-wide text style would hide the red
+                            // Attached to the button so the iOS 26 popover points at it.
+                            .confirmationDialog("Sign out of Agrix?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                                Button("Sign out", role: .destructive) { container.signOut() }
+                            } message: {
+                                Text("Your scans stay on this device.")
+                            }
+                    }
                 }
+                .listRowBackground(Color.agrixSurface)
             }
             .font(.agrixBody)
             // Row values (LabeledContent) use the secondary style; the system grey fails AA here.
@@ -91,7 +94,7 @@ struct ProfileView: View {
                 .font(.agrixTitle3)
                 .foregroundStyle(.white)
                 .frame(width: avatarSize, height: avatarSize)
-                .background(Color.agrixAccent, in: Circle())
+                .background(Color.agrixAccentFill, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(profile?.displayName ?? String(localized: "Grower"))

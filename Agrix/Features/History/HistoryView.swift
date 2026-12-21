@@ -93,26 +93,29 @@ private struct HistoryList: View {
             .agrixEmptyState()
         } else {
             List {
-                ForEach(groupedByDay, id: \.day) { group in
-                    Section {
-                        ForEach(group.scans) { scan in
-                            NavigationLink(value: Route.scan(scan.id)) {
-                                ScanRow(scan: scan)
-                            }
-                            .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) {
-                                    container.notifications.cancelFollowUp(for: scan.id)
-                                    modelContext.delete(scan)
-                                    modelContext.saveNow()
+                Group {
+                    ForEach(groupedByDay, id: \.day) { group in
+                        Section {
+                            ForEach(group.scans) { scan in
+                                NavigationLink(value: Route.scan(scan.id)) {
+                                    ScanRow(scan: scan)
                                 }
-                                .tint(Color.agrixError)  // the app tint would make it green
+                                .swipeActions {
+                                    Button("Delete", systemImage: "trash", role: .destructive) {
+                                        container.notifications.cancelFollowUp(for: scan.id)
+                                        modelContext.delete(scan)
+                                        modelContext.saveNow()
+                                    }
+                                    .tint(Color.agrixErrorFill)  // the app tint would make it green
+                                }
                             }
+                        } header: {
+                            Text(Self.title(for: group.day))
+                                .foregroundStyle(Color.agrixTextSecondary)
                         }
-                    } header: {
-                        Text(Self.title(for: group.day))
-                            .foregroundStyle(Color.agrixTextSecondary)
                     }
                 }
+                .listRowBackground(Color.agrixSurface)
             }
             .scrollContentBackground(.hidden)
             .background(Color.agrixBackground)

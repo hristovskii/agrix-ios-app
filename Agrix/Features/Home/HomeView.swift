@@ -30,6 +30,7 @@ struct HomeView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(Color.agrixButtonFill)
                     .controlSize(.large)
                     .font(.agrixHeadline)
                     recentSection

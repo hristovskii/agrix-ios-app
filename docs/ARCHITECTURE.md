@@ -137,3 +137,7 @@ Photo sources: `CameraPicker` (shown only when `UIImagePickerController.isSource
 ## Languages
 
 English is the source language, Macedonian the translation. UI texts are in `Resources/Localizable.xcstrings`, permission messages in `InfoPlist.xcstrings`. Views use literals (`Text("…")`, `LocalizedStringKey` parameters); code that returns a `String` uses `String(localized:)`. `BundleJSON` prefers `name_mk.json` over `name.json` when the app runs in Macedonian, which covers crops, disease advice and demo results. `LibrarySeeder` rewrites the crop texts in SwiftData when the language changes and keeps favourites.
+
+## Light and dark
+
+The app follows iOS. `AgrixColor` gives each colour a light and a dark value: foregrounds for text and icons, `…Fill` colours behind white content. PDF reports are always light. `ContrastTests` fails if a pairing drops below WCAG AA in either mode.

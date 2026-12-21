@@ -45,6 +45,7 @@ struct CropDetailView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(Color.agrixButtonFill)
                     .controlSize(.large)
                     .font(.agrixHeadline)
                     .accessibilityHint("Opens the Scan tab in disease mode")

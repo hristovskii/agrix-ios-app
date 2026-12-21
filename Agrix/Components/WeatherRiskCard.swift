@@ -46,7 +46,7 @@ struct WeatherRiskCard: View {
         }
         .padding(Spacing.md)
         .background(
-            LinearGradient(colors: [.agrixPrimary, .agrixPrimaryVariant], startPoint: .topLeading, endPoint: .bottomTrailing),
+            LinearGradient(colors: [.agrixCardStart, .agrixCardEnd], startPoint: .topLeading, endPoint: .bottomTrailing),
             in: RoundedRectangle(cornerRadius: Radius.lg)
         )
         .accessibilityElement(children: .combine)
@@ -87,9 +87,9 @@ struct WeatherRiskCard: View {
 
     private var riskColor: Color {
         switch weather.fungalRisk {
-        case .high: .agrixError
-        case .medium: Color(hex: 0xA15C00)
-        case .low: .agrixAccent
+        case .high: .agrixErrorFill
+        case .medium: .agrixWarningFill
+        case .low: .agrixAccentFill
         }
     }
 }

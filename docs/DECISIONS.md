@@ -41,3 +41,4 @@
 | 37 | 2026-12-21 | The PDF is one page that grows with long notes, and is only rendered when the user picks a share target. | Nothing is cut off, and opening a scan stays fast. |
 | 38 | 2026-12-21 | The language is chosen in Profile and applies after reopening the app. | iOS loads texts at launch, and the link to iOS Settings did not reliably open the app's own page. |
 | 39 | 2026-12-21 | Live plant and disease names stay in English and Latin; a saved scan keeps the names it was saved with. | Pl@ntNet has no Macedonian (`/v2/languages`), and inventing names for a diagnosis would be unsafe. |
+| 40 | 2026-12-21 | Colours are split into foregrounds (lighter in dark mode) and fills behind white text (`…Fill`, `agrixCard…`). | One green cannot be both readable text on a dark page and a readable background for white text. |

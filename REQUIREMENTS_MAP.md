@@ -26,7 +26,7 @@
 | Датотека и линија | Декларација | Коментар во кодот |
 |---|---|---|
 | [Agrix/Features/Map/ScanMapView.swift:6](Agrix/Features/Map/ScanMapView.swift#L6) | `struct ScanMapView: View` | Maps: SwiftUI Map with the user's location, a pin per saved scan and nearby agro stores |
-| [Agrix/Features/Results/ResultView.swift:76](Agrix/Features/Results/ResultView.swift#L76) | `private func save() async` | Location: a saved scan stores the GPS position where it was taken |
+| [Agrix/Features/Results/ResultView.swift:77](Agrix/Features/Results/ResultView.swift#L77) | `private func save() async` | Location: a saved scan stores the GPS position where it was taken |
 | [Agrix/Services/Location/AgroStoreSearch.swift:12](Agrix/Services/Location/AgroStoreSearch.swift#L12) | `enum AgroStoreSearch` | Maps: find nearby agro and garden stores with MKLocalSearch |
 | [Agrix/Services/Location/LocationService.swift:6](Agrix/Services/Location/LocationService.swift#L6) | `final class LocationService: NSObject, CLLocationManagerDelegate` | Location services: one-shot current position with CLLocationManager (when-in-use permission) |
 
@@ -123,7 +123,7 @@ SwiftData ги чува скенирањата (фотографија, резу
 |---|---|---|
 | [Agrix/Features/History/HistoryView.swift:67](Agrix/Features/History/HistoryView.swift#L67) | `private struct HistoryList: View` | SwiftData: @Query with a #Predicate built from the chosen filter |
 | [Agrix/Features/Profile/EditProfileView.swift:5](Agrix/Features/Profile/EditProfileView.swift#L5) | `struct EditProfileView: View` | SwiftData: edit the local profile |
-| [Agrix/Features/Results/ResultView.swift:76](Agrix/Features/Results/ResultView.swift#L76) | `private func save() async` | SwiftData: insert the scan (photo, matches, coordinates, favourite) into the store |
+| [Agrix/Features/Results/ResultView.swift:77](Agrix/Features/Results/ResultView.swift#L77) | `private func save() async` | SwiftData: insert the scan (photo, matches, coordinates, favourite) into the store |
 | [Agrix/Models/Crop.swift:18](Agrix/Models/Crop.swift#L18) | `final class Crop` | SwiftData: crop library entry, seeded from crops.json, with a favourite flag |
 | [Agrix/Models/ScanRecord.swift:7](Agrix/Models/ScanRecord.swift#L7) | `final class ScanRecord` | SwiftData: a saved scan with its photo, results and GPS position |
 | [Agrix/Models/UserProfile.swift:6](Agrix/Models/UserProfile.swift#L6) | `final class UserProfile` | SwiftData: local user profile for mock sign-in (no password is stored) |

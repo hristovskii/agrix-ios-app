@@ -39,6 +39,7 @@ struct LoginView: View {
                         Text("Sign in").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(Color.agrixButtonFill)
                     .controlSize(.large)
                     .font(.agrixHeadline)
 
