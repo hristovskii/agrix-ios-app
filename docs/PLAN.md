@@ -94,4 +94,4 @@ Every phase ends with the build gate (`CLAUDE.md`), tests once they exist, a com
 - [x] `agrix-server` (Swift, Hummingbird) in its own repo, with tests
 - [x] "Use Agrix server" setting, off by default; falls back to demo data with a banner
 - [x] Checked in the simulator: server in demo mode, stopped, with an invalid key, and switched off
-- [ ] Real identification with a valid Pl@ntNet key (needs a key)
+- [x] Real plant and disease identification with a valid Pl@ntNet key, directly and through the server
